@@ -71,7 +71,7 @@ export function setupDemo({getLang, handle, status}) {
       recognition = null;
       if (byId('status').textContent === copy[getLang()][3]) status('');
     };
-    try { mic.start(); status(copy[getLang()][3]); }
+    try { status(copy[getLang()][3]); mic.start(); }
     catch { mic.onerror(); }
   }
   function enable() {

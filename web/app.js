@@ -112,6 +112,7 @@ function redFlag(m) {
   $('#redflag').innerHTML = `<div class="rf-pulse"></div>${icon('phone_112')}<b>${esc(m.message || 'Call 112 now')}</b>
     <a class="rf-call" href="tel:${n}">${n}</a><small>Emergency · आपातकाल</small>`;
   $('#redflag').classList.add('show');
+  $('#redflag').scrollIntoView({block:'nearest', behavior:'instant'});
 }
 function handle(msg) {
   if (msg.type === 'hello') { sendMemory(true); return; }

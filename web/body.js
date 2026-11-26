@@ -165,7 +165,7 @@ export class Body {
     const r = REGION[region]; if (!r) return;
     for (let i = 0; i < 3; i++) {
       const c = el('circle', { cx: r[0], cy: r[1], r: r[2] * .5, fill: 'none', stroke: color, 'stroke-width': 3, class: 'ring', style: `animation-delay:${i * .55}s`, 'data-kind': 'scene' }, this.fx);
-      c.style.transformOrigin = `${r[0]}px ${r[1]}px`;
+      c.style.transformOrigin = "center";
     }
     // the pain "spark" at the centre
     el('circle', { cx: r[0], cy: r[1], r: 6, fill: '#fff', class: 'spark', 'data-kind': 'scene' }, this.fx);

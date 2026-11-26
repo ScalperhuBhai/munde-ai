@@ -1,7 +1,7 @@
 """Stateless, deterministic educational scenes. Check danger signs before selecting routine care."""
 import re
 
-from shared.triage import bp_reading, danger
+from shared.triage import EMERGENCY, bp_reading, danger
 
 # Each scenario contains a matcher, anatomy/effect, then English and Hindi copy.
 CASES = {
@@ -14,7 +14,7 @@ CASES = {
          [("water", "पानी पिएँ"), ("food_plate", "समय पर खाएँ"), ("doctor", "दर्द बढ़े तो डॉक्टर")]),
     ),
     "fever": (
-        r"fever|bukha?r|bukhaar|बुखार|बुख़ार|बुखार|तेज तापमान", ["whole_body", "head"], "fever",
+        r"fever|bukha?r|bukhaar|बुखार|बुख़ार|तेज तापमान", ["whole_body", "head"], "fever",
         ("Fever", "Possible infection", "An infection can cause a fever. Check your temperature, rest and drink fluids. Seek medical advice if it gets worse.",
          [("thermometer", "Check temperature"), ("rest", "Rest"), ("water", "Drink fluids")]),
         ("बुखार", "संक्रमण हो सकता है", "संक्रमण से बुखार हो सकता है। तापमान नापें, आराम करें और पानी पिएँ। हालत बिगड़े तो डॉक्टर से मिलें।",
@@ -31,16 +31,15 @@ CASES = {
 
 
 def emergency(lang):
-    message = ("Call 112 now or go to the nearest hospital immediately." if lang == "en"
-               else "अभी 112 पर कॉल करें या तुरंत नज़दीकी अस्पताल जाएँ।")
+    message = EMERGENCY[lang]
     return {"speech": message, "events": [{"type": "red_flag", "message": message}]}
 
 
 def reply(text, lang="en"):
     english = lang == "en"
-    reading = bp_reading(text)
     if danger(text):
         return emergency(lang)
+    reading = bp_reading(text)
     if reading:
         systolic, _, diastolic = reading.partition("/")
         severe = int(systolic) >= 180 or (diastolic and int(diastolic) >= 120)

@@ -1,4 +1,4 @@
-"""Fast affirmative danger signs. Unmatched language still goes through clinical triage in the model."""
+"""Fast affirmative danger signs. The live worker also checks the complete turn with its model."""
 import re
 
 CHEST = r"(?:chest|seene?|seena|chaati|छाती|सीन[ेा]|चेस्ट)"
@@ -23,7 +23,11 @@ URGENT = re.compile(
     r"(?:bleed\w*|खून).{0,35}(?:pregnan\w*|गर्भवती)|pregnancy emergency|"
     r"seizure|दौरा पड़|worst.{0,20}headache|अचानक.{0,10}तेज सिरदर्द|"
     r"vomit\w*.{0,10}blood|blood in (?:my )?stool|stiff neck.{0,30}fever|fever.{0,30}stiff neck|"
-    r"throat.{0,12}swelling|poisoning|(?:chest|seene|छाती|सीने).{0,12}(?:ache|heavin|दबाव)|सीने में जलन के साथ दर्द", re.I)
+    r"(?:pain|दर्द).{0,12}(?:spread|radiat|फैल).{0,20}(?:arm|jaw|बाँह|जबड़)|"
+    r"blood in (?:my )?vomit|(?:fever.{0,30}confus|confus.{0,30}fever)|"
+    r"(?:tongue|throat|lips?).{0,16}(?:swell|swollen)|(?:swollen|swelling).{0,10}(?:tongue|throat|lips?)|"
+    r"bleeding (?:very )?badly|mujhe.{0,10}marna hai|khud ko.{0,15}(?:maar|marna)|"
+    r"poisoning|(?:chest|seene|छाती|सीने).{0,12}(?:ache|heavin|दबाव)|सीने में जलन के साथ दर्द", re.I)
 NEGATIVE = re.compile(r"(?:\bno\b|\bwithout\b|\bdeny\b|\bdenies\b|\bnot (?:having|experiencing)\b)\s*(?:any\s+)?$",re.I)
 DENIED_AFTER = re.compile(r"^\s*(?:bilkul\s+|बिल्कुल\s+)?(?:nahi\w*|nahin|नहीं|नही|मतलब नहीं)",re.I)
 EMERGENCY = {

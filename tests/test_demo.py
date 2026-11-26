@@ -36,7 +36,8 @@ class DemoTests(unittest.TestCase):
 
     def test_danger_interrupts_routine_advice(self):
         cases = [
-            "Fever and chest pain", "My speech is slurred", "My face is drooping",
+            "My throat is swollen", "I have fever and feel confused",
+            "Pain spreading to my jaw", "Fever and chest pain", "My speech is slurred", "My face is drooping",
             "One side of my body feels weak", "I can't breathe", "I passed out",
             "I have heavy bleeding", "I want to end my life",
             "I'm pregnant and have severe abdominal pain", "Bleeding and pregnant",
