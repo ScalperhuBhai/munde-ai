@@ -1,0 +1,9 @@
+**
+!server/
+!server/*.py
+!server/requirements.txt
+!worker/
+!worker/*.py
+!worker/requirements.txt
+!shared/
+!shared/*.py

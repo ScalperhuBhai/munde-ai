@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Munde AI · Your first health partner</title>
+<meta name="description" content="Talk to Munde in Hindi, English or Hinglish. Munde listens, explains what is happening in your body with live animations, and shows what to do. Health information, not a diagnosis.">
+<meta name="theme-color" content="#0b1a2e">
+<meta property="og:title" content="Munde AI · Your first health partner">
+<meta property="og:description" content="Speak your health problem. Watch the cause and the solution come alive.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b5a'/%3E%3Cpath d='M32 48C14 36 12 24 20 18c5-4 10-1 12 3 2-4 7-7 12-3 8 6 6 18-12 30z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css?v=8">
+</head>
+<body data-mode="idle">
+<div class="page">
+  <section class="intro">
+    <header class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 50C12 37 10 24 19 17c6-5 11-1 13 3 2-4 7-8 13-3 9 7 7 20-13 33z"/><path class="beat" d="M14 33h9l4-8 6 15 4-9h13"/></svg></span>
+      <div><h1>Munde AI</h1><p class="tag">Your first health partner</p></div>
+    </header>
+  </section>
+
+  <main class="app">
+    <div class="topbar">
+      <div class="langs" role="group" aria-label="Language">
+        <button data-lang="hinglish">Hinglish</button><button data-lang="en">हिन्दी</button><button data-lang="en">English</button>
+      </div>
+    </div>
+    <div class="viewer">
+    <div class="stage" id="stage">
+      <div id="stage-body" class="stage-body"></div>
+      <div id="gauge" class="gauge" role="status"></div>
+      <div id="cause" class="cause" role="status"></div>
+      <div id="redflag" class="redflag" role="alert"></div>
+      <div id="caption" class="caption" aria-live="polite"></div>
+    </div>
+
+    <div id="steps" class="steps" role="status"></div>
+    </div>
+
+    <div id="memory" class="memory" hidden><span class="mem-dot"></span><span id="memory-text"></span><button id="memory-forget" type="button">Forget</button></div>
+
+    <div class="dock">
+      <section id="demo-panel" hidden aria-labelledby="demo-heading">
+        <p class="demo-banner">Demo mode — add your own keys for live voice (see README)</p>
+        <h2 id="demo-heading">What’s bothering you?</h2>
+        <form class="typebox" id="demo-form">
+          <input id="demo-input" aria-label="Health concern" placeholder="Try “My BP is 160”" maxlength="400" autocomplete="off" required>
+          <button id="demo-send">Send</button>
+        </form>
+        <p id="demo-reply" aria-live="polite"></p>
+      </section>
+      <p id="status" class="status" aria-live="polite"></p>
+      <button hidden id="talk" class="talk" type="button"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></span><span id="talk-label">Talk to Munde</span></button>
+      <div id="controls" class="controls" hidden>
+        <button id="mute" type="button">Mute</button>
+        <button id="kbd" type="button" aria-label="Type">⌨</button>
+        <button id="end" class="end" type="button">End</button>
+      </div>
+      <form id="typebox" class="typebox" hidden><input id="typein" autocomplete="off" maxlength="400"><button id="send">Send</button></form>
+      <p class="hint" id="hint"></p>
+    </div>
+    <p class="disclaimer">Health information, not a diagnosis. Emergency? Call <a href="tel:112">112</a>.</p>
+  </main>
+</div>
+<script type="module" src="/app.js?v=8"></script>
+</body>
+</html>

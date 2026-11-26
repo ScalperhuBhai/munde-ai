@@ -1,0 +1,6 @@
+livekit-agents==1.8.13
+livekit-plugins-openai==1.8.13
+livekit-plugins-sarvam==1.8.13
+livekit-plugins-silero==1.8.13
+livekit-plugins-turn-detector==1.8.13
+openai==3.28.0

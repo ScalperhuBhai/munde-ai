@@ -1,0 +1,55 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      server:
+        condition: service_healthy
+
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      MUNDE_BIND: 0.0.0.0
+      SARVAM_API_KEY: ${SARVAM_API_KEY:+configured}
+      LIVEKIT_API_KEY: devkey
+      LIVEKIT_API_SECRET: secret
+      MUNDE_DAILY_MINUTES: ${MUNDE_DAILY_MINUTES:-300}
+      MUNDE_PER_IP_HOUR: ${MUNDE_PER_IP_HOUR:-3}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+  livekit:
+    profiles: [voice]
+    image: livekit/livekit-server:v1.9.11
+    command: ["--dev", "--bind", "0.0.0.0", "--node-ip", "127.0.0.1", "--udp-port", "7882"]
+    ports:
+      - "127.0.0.1:7880:7880"
+      - "127.0.0.1:7881:7881"
+      - "127.0.0.1:7882:7882/udp"
+
+  worker:
+    profiles: [voice]
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    network_mode: service:livekit
+    depends_on: [livekit]
+    environment:
+      LIVEKIT_URL: ws://127.0.0.1:7880
+      LIVEKIT_API_KEY: devkey
+      LIVEKIT_API_SECRET: secret
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+      MUNDE_TTS_MODEL: ${MUNDE_TTS_MODEL:-bulbul:v3}
+      MUNDE_SPEAKER: ${MUNDE_SPEAKER:-shubh}
+      MUNDE_LLM: ${MUNDE_LLM:-sarvam-105b-conversations}
+      MUNDE_MAX_CALLS: ${MUNDE_MAX_CALLS:-2}
+      MUNDE_DAILY_MINUTES: ${MUNDE_DAILY_MINUTES:-300}
+      MUNDE_BUDGET_DB: /tmp/budget.db
