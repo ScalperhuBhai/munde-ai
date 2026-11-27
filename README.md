@@ -2,6 +2,8 @@
 
 Talk about a health worry in Hindi, English or Hinglish. Munde explains possible causes with simple animations and shows safe next steps.
 
+Live app: [Talk to Munde](https://vixitai.com/munde-ai/)
+
 🎥 Demo video · [YouTube link — owner fills]
 
 ## Run it (one command, no keys)
@@ -36,7 +38,7 @@ Choose a language and type a concern. Try these examples.
 | “My BP is 160” | The gauge shows the reported reading. The cards explain how to recheck it. |
 | “I have chest pain” | The current scene stops, and the first instruction is to call 112 or go to hospital immediately. |
 
-Browsers with speech recognition also offer **Talk to Munde**. Recognition availability and microphone permission depend on the browser. Some browsers send audio to their own recognition service. Replies appear in full as text. When the browser exposes a recognizable male voice for the chosen language, it also reads the reply aloud.
+Tap the microphone to start a continuous conversation. On first use the browser downloads a recognition model for English or Hindi. Hinglish uses the Hindi recognizer and can miss code-switched words. Speech is transcribed on the device. Interim words highlight body regions, and the reply updates the diagram and care steps. Type or dictate into the text field when the microphone is unavailable. The app prefers an installed local voice and includes a portable voice for browsers without one.
 
 ## Safety
 
@@ -48,15 +50,13 @@ Demo requests are processed in memory. Munde stores the last scene and short not
 
 ## Screenshots
 
-| English headache and care steps | Hindi headache on a 390 px phone |
-| --- | --- |
-| ![Headache explanation and care steps](docs/screenshots/desktop-headache.png) | <img src="docs/screenshots/phone-headache.png" width="240" alt="Hindi headache, with Hindi care steps"> |
-| **Blood pressure and recheck steps** | **Emergency on a 390 px phone** |
-| ![Blood pressure gauge showing 160 and recheck steps](docs/screenshots/desktop-bp.png) | <img src="docs/screenshots/phone-emergency.png" width="240" alt="Emergency instruction and 112 call button"> |
+| Home | English voice reply | Hindi voice reply |
+| --- | --- | --- |
+| <img src="docs/screenshots/studio-home.png" width="240" alt="Mobile home with interactive anatomy and microphone"> | <img src="docs/screenshots/studio-english.png" width="240" alt="English voice conversation and body diagram"> | <img src="docs/screenshots/studio-hindi.png" width="240" alt="Hindi voice conversation and body diagram"> |
 
 ## Tech stack
 
-The frontend uses JavaScript, SVG and CSS. nginx serves the page and forwards requests to a Python aiohttp API. The default demo uses deterministic rules. The optional voice stack adds LiveKit, Sarvam and an optional DeepSeek language model fallback.
+The ZIP-derived React Native Web interface is in `web/studio/`. It renders an interactive SVG and runs Vosk recognition in a browser worker. The Python API provides the keyless demo. Set only `DEEPSEEK_API_KEY` on the server for conversational answers. The hosted version uses this mode. Only text from the conversation goes to the model. The original LiveKit and Sarvam profile is also available.
 
 ## Architecture
 

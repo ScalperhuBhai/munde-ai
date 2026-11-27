@@ -1,0 +1,21 @@
+{
+  "name": "munde-voice-studio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@echogarden/espeak-ng-emscripten": "^0.3.5",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^0.546.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-native-web": "^0.21.4",
+    "vosk-browser": "^0.0.8"
+  },
+  "private": true
+}

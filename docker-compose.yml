@@ -12,6 +12,7 @@ services:
       context: .
       dockerfile: server/Dockerfile
     environment:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       MUNDE_BIND: 0.0.0.0
       SARVAM_API_KEY: ${SARVAM_API_KEY:+configured}
       LIVEKIT_API_KEY: devkey

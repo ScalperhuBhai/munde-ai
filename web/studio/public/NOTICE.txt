@@ -1,0 +1,2 @@
+Recognition runs in vosk-browser with the English small US 0.15 and Hindi small 0.22 models from Alpha Cephei. Model and upstream licenses are listed at https://alphacephei.com/vosk/models and https://github.com/ccoreilly/vosk-browser.
+The portable speech voice uses eSpeak NG, GPL v3 or later. Copying terms ship in COPYING. The corresponding Emscripten source and build instructions are available at https://github.com/echogarden-project/espeak-ng-emscripten and https://github.com/echogarden-project/espeak-ng/tree/fork.
