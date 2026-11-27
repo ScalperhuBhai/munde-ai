@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { DEMO_SCENARIOS, SUPPORTED_LANGUAGES } from '../../src/lib/lexicon';
 import { BodyCanvasRN } from '../components/BodyCanvasRN';
+import { SpokenDiagram } from '../components/SpokenDiagram';
 import { StepCardsRN } from '../components/StepCardsRN';
 import { useMunde } from '../context/MundeContext';
 import { FONT_FAMILY, layoutStyles, MUNDE_COLORS } from '../theme/styles';
@@ -41,7 +42,7 @@ export default function HomeScreen() {
     isRtl,
     scene,
     liveUserLine,
-    mundeCaption,
+    mundeCaption, spokenCue,
     voiceLevel,
     errorBanner,
     user, input, setInput, sendText, callActive, mode,
@@ -67,7 +68,7 @@ export default function HomeScreen() {
   const isSpeaking = phase === 'speaking';
   const isHome = phase === 'home';
 
-  const statusText = isListening
+  const statusText = phase === 'connecting' ? (langCode==='en' ? 'Connecting to Munde…' : 'मुंडे से जुड़ रहे हैं…') : isListening
     ? uiCopy.listening
     : isThinking
       ? uiCopy.thinking
@@ -189,6 +190,7 @@ export default function HomeScreen() {
                 isListening={isListening}
                 onRegionTap={handleBodyRegionTap}
               />
+              {callActive && isSpeaking && !scene.redFlag && spokenCue && <SpokenDiagram key={spokenCue[0]} topic={spokenCue} lang={langCode}/>}
             </View>
           </View>
 
@@ -264,7 +266,7 @@ export default function HomeScreen() {
                 </Text>
               ) : !liveUserLine ? (
                 <Text style={[styles.idlePromptText, isRtl && styles.textRight]}>
-                  {mode==='demo' ? 'Try a question in the local demo.' : 'Speak or type. Your words are sent to Munde for a reply.'}
+                  {mode==='demo' ? 'Try a question in the local demo.' : (mode==='voice' ? 'Your microphone streams to Munde during the call.' : 'Speak or type. Your words are sent to Munde for a reply.')}
                 </Text>
               ) : null}
 

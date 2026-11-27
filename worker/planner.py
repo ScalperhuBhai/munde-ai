@@ -98,6 +98,7 @@ class Planner:
     async def generate(self, text, opening):
         content = ""
         stream = await self.client.chat.completions.create(model=self.model, temperature=.1, max_tokens=600, stream=True,
+                    extra_body={"thinking":{"type":"disabled"}} if self.model.startswith("deepseek") else {},
                     messages=[{"role":"system","content":self.system}, *self.history[-6:], {"role":"user","content":text}])
         try:
             async for chunk in stream:

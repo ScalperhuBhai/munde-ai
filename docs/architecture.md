@@ -11,7 +11,8 @@ flowchart LR
   A -->|Voice admission| L[Local LiveKit server]
   B <-->|Optional voice and scene events| L
   L <--> W[Voice worker]
-  W <--> S[Sarvam]
+  W --> P[Worker-side Vosk recognition and Piper synthesis in hosted mode]
+  W <--> S[Sarvam in optional provider mode]
   W <-.->|Optional model fallback| F[DeepSeek]
 ```
 
@@ -23,7 +24,9 @@ The browser updates the SVG body, reveals the care cards and displays the comple
 
 ## Optional live voice
 
-With the voice profile and a Sarvam key, the API issues a short-lived room token. The browser connects to LiveKit on the Docker host. A worker accepts a signed dispatch for the new Munde room. It streams audio through Sarvam for recognition and synthesis, plans the response and sends scene events back over LiveKit. DeepSeek can serve as the model fallback if configured.
+On the hosted site the worker streams partial words from Vosk into body highlights. DeepSeek prepares the answer and the worker plays Piper audio or a prepared opening in the room. LiveKit synchronizes caption chunks with playback. The browser matches those chunks to concept illustrations and to the care-step cues in the current scene. Ending a call clears the diagrams.
+
+With the optional provider profile and a Sarvam key, the API issues a short-lived room token. The browser connects to LiveKit on the Docker host. A worker accepts a signed dispatch for the new Munde room. It streams audio through Sarvam for recognition and synthesis, plans the response and sends scene events back over LiveKit. DeepSeek can serve as the model fallback if configured.
 
 ## Storage
 

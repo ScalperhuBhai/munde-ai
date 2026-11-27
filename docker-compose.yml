@@ -13,6 +13,7 @@ services:
       dockerfile: server/Dockerfile
     environment:
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      MUNDE_ROOM_SPEECH: ${MUNDE_ROOM_SPEECH:-sarvam}
       MUNDE_BIND: 0.0.0.0
       SARVAM_API_KEY: ${SARVAM_API_KEY:+configured}
       LIVEKIT_API_KEY: devkey
@@ -39,9 +40,12 @@ services:
     build:
       context: .
       dockerfile: worker/Dockerfile
+      args:
+        MUNDE_ROOM_SPEECH: ${MUNDE_ROOM_SPEECH:-sarvam}
     network_mode: service:livekit
     depends_on: [livekit]
     environment:
+      MUNDE_ROOM_SPEECH: ${MUNDE_ROOM_SPEECH:-sarvam}
       LIVEKIT_URL: ws://127.0.0.1:7880
       LIVEKIT_API_KEY: devkey
       LIVEKIT_API_SECRET: secret

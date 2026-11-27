@@ -69,7 +69,8 @@ def proof_ok(req, token, solution):
 
 
 async def voice_available():
-    if not os.getenv("SARVAM_API_KEY", "").strip():
+    key = "DEEPSEEK_API_KEY" if os.getenv("MUNDE_ROOM_SPEECH") == "local" else "SARVAM_API_KEY"
+    if not os.getenv(key, "").strip():
         return False
     try:
         _, writer = await asyncio.wait_for(asyncio.open_connection("livekit", 7880), timeout=1)

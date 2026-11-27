@@ -38,7 +38,9 @@ Choose a language and type a concern. Try these examples.
 | “My BP is 160” | The gauge shows the reported reading. The cards explain how to recheck it. |
 | “I have chest pain” | The current scene stops, and the first instruction is to call 112 or go to hospital immediately. |
 
-Tap the microphone to start a continuous conversation. On first use the browser downloads a recognition model for English or Hindi. Hinglish uses the Hindi recognizer and can miss code-switched words. Speech is transcribed on the device. Interim words highlight body regions, and the reply updates the diagram and care steps. Type or dictate into the text field when the microphone is unavailable. The app prefers an installed local voice and includes a portable voice for browsers without one.
+The hosted microphone opens a dedicated Munde LiveKit room. The worker recognizes English or Hindi as you speak, sends interim body highlights and streams its spoken response. Synchronized captions drive animated diagrams for concepts such as stress, hydration, sleep and temperature, plus illustrated care steps. Hinglish uses the Hindi recognizer. Mixed-language recognition varies.
+
+The keyless local demo uses an on-device speech model if you select the microphone. Typed examples run without this download.
 
 ## Safety
 
@@ -56,7 +58,7 @@ Demo requests are processed in memory. Munde stores the last scene and short not
 
 ## Tech stack
 
-The ZIP-derived React Native Web interface is in `web/studio/`. It renders an interactive SVG and runs Vosk recognition in a browser worker. The Python API provides the keyless demo. Set only `DEEPSEEK_API_KEY` on the server for conversational answers. The hosted version uses this mode. Only text from the conversation goes to the model. The original LiveKit and Sarvam profile is also available.
+The ZIP-derived React Native Web interface is in `web/studio/`. It renders an interactive SVG and runs Vosk recognition in a browser worker. The Python API provides the keyless demo. Set only `DEEPSEEK_API_KEY` on the server for conversational answers. The hosted version uses the LiveKit worker with server-side Vosk and Piper. Only text goes to DeepSeek. The original LiveKit and Sarvam profile is also available.
 
 ## Architecture
 
@@ -65,7 +67,7 @@ Both modes use the same scene renderer. See the request paths, service boundarie
 ## Voice mode with your own keys
 
 1. Copy `.env.example` to `.env`.
-2. Enter your own Sarvam key in `SARVAM_API_KEY`. You may also supply `DEEPSEEK_API_KEY` for the fallback model.
+2. For the hosted architecture, set `MUNDE_ROOM_SPEECH=local` and supply `DEEPSEEK_API_KEY`. The worker build downloads pinned speech models. For the Sarvam variant, use `MUNDE_ROOM_SPEECH=sarvam` and supply `SARVAM_API_KEY`.
 3. Run `docker compose --profile voice up --build`. Open **http://localhost:8080** on the Docker host and allow microphone access. If the mic is unavailable, use the in-call keyboard.
 4. Stop all four services with `docker compose --profile voice down`.
 

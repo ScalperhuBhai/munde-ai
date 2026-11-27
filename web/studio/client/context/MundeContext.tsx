@@ -1,3 +1,4 @@
+import {spokenTopic} from '../components/SpokenDiagram';
 import {deviceVoice} from '../../device-voice';
 import {createContext,useContext,useEffect,useRef,useState} from 'react';
 import {getLanguageOption,getUiCopy} from '../../src/lib/lexicon';
@@ -25,6 +26,7 @@ function routeFromHash(){const p=location.hash.slice(1);return ['/care','/explor
 
 export function MundeProvider({children}){
   const [route,setRoute]=useState(routeFromHash),[langCode,language]=useState(()=>read('munde.studio.language','en'));
+  const [spokenCue,setSpokenCue]=useState(null);
   const [phase,setPhase]=useState('home'),[scene,setScene]=useState(empty),[liveUserLine,userLine]=useState(''),[mundeCaption,caption]=useState('');
   const [input,setInput]=useState(''),[errorBanner,error]=useState(''),[mode,setMode]=useState('loading'),[callActive,active]=useState(false);
   const [visits,setVisits]=useState(()=>read('munde.studio.visits',[])),[reminders,setReminders]=useState(()=>read('munde.studio.care',[]));
@@ -37,13 +39,13 @@ export function MundeProvider({children}){
   useEffect(()=>store('munde.studio.care',reminders),[reminders]);
   lastNotes.current=visits.map(v=>v.note).filter(Boolean).slice(0,3).reverse();
   function reset(){
-    generation.current++; opening.current?.abort();opening.current=null;live.current=null;urgent.current=false;
+    setSpokenCue(null);generation.current++; opening.current?.abort();opening.current=null;live.current=null;urgent.current=false;
     listening.current?.abort();listening.current=null;window.speechSynthesis?.cancel();
     active(false);setPhase('home');error('');userLine('');caption('');setScene(empty);lastScene.current=null;
   }
   function accept(e,remember=true){
     if(urgent.current && e.type!=='red_flag')return;
-    if(e.type==='red_flag'){urgent.current=true;setScene({...empty,redFlag:{message:e.message,number:'112',helpline_type:'emergency'}});caption(e.message);navigate('/');return;}
+    if(e.type==='red_flag'){setSpokenCue(null);urgent.current=true;setScene({...empty,redFlag:{message:e.message,number:'112',helpline_type:'emergency'}});caption(e.message);navigate('/');return;}
     if(e.type==='clear'){lastScene.current=null;setScene(empty);}
     if(e.type==='scene'){lastScene.current=e;setScene(visual(e));}
     if(e.type==='listen' && e.regions?.length)setScene(visual(e));
@@ -72,11 +74,15 @@ export function MundeProvider({children}){
         memory:()=>({notes:lastNotes.current,scene:visits[0]?.raw||null}),
         onEvent:e=>{if(id===generation.current)accept(e);},
         onStatus:p=>{if(id===generation.current)setPhase(p);},
-        onCaption:(s,assistant)=>{if(id===generation.current)(assistant?caption:userLine)(s);},
-        onClose:()=>{if(id===generation.current){live.current=null;opening.current=null;active(false);setPhase('ready');}}});
+        onCaption:(s,assistant)=>{
+          if(id!==generation.current||urgent.current)return;
+          (assistant?caption:userLine)(s);
+          if(currentMode==='voice')setSpokenCue(assistant?spokenTopic(s,lastScene.current):null);
+        },
+        onClose:()=>{if(id===generation.current){live.current=null;opening.current=null;setSpokenCue(null);active(false);setPhase('ready');}}});
       if(controller.signal.aborted || id!==generation.current){await c.close();return null;}
       live.current=c;if(microphone&&!c.hasMic)error('Microphone unavailable. Type your question below.');return c;
-    }catch(e){if(id===generation.current){error(e.message||'Could not start the call.');opening.current=null;active(false);setPhase('ready');}return null;}
+    }catch(e){if(id===generation.current){error(e.message||'Could not start the call.');opening.current=null;setSpokenCue(null);active(false);setPhase('ready');}return null;}
   }
   function present(result,remember=false){
     result.events.forEach(e=>accept(e,remember));caption(result.speech);setPhase('ready');
@@ -92,7 +98,7 @@ export function MundeProvider({children}){
     await start(true);
   }
   function changeLanguage(code){if(callActive)reset();language(code);store('munde.studio.language',code);}
-  const value={route,navigate,langCode,setLangCode:changeLanguage,langOption:getLanguageOption(langCode),uiCopy:getUiCopy(langCode),isRtl:false,
+  const value={spokenCue,route,navigate,langCode,setLangCode:changeLanguage,langOption:getLanguageOption(langCode),uiCopy:getUiCopy(langCode),isRtl:false,
     phase,scene,liveUserLine,mundeCaption,errorBanner,voiceLevel:0,user:null,input,setInput,sendText,callActive,mode,visits,latestMemory:visits[0],reminders,
     handleTalkToMunde:talk,handleResetSession:reset,dismissRedFlag:reset,redFlagSpoken:scene.redFlag?.message,
     handleBodyRegionTap:r=>{if(urgent.current)return;navigate('/');setInput('I have pain in my '+r.replaceAll('_',' '));setScene(visual({regions:[r]}));},
