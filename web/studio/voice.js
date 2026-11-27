@@ -31,6 +31,13 @@ export async function connect({lang, microphone, signal, onEvent, onCaption, onS
     track?.stop(); Promise.resolve(capture).then(s=>s?.getTracks().forEach(t=>t.stop()));
     audio?.remove(); release(); onClose(); await room.disconnect();
   }
+  function agentJoined(){
+    if(ended)return;
+    agentReady=true;clearTimeout(readyTimer);settleReady(true);
+  }
+  function sendMemory(){
+    room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(memory())),{reliable:true,topic:'munde.memory',destinationIdentities:['munde']}).catch(()=>{});
+  }
   function release() {
     if (!admission) return;
     fetch(endpoint('done'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room:admission.room}),keepalive:true}).catch(()=>{});
@@ -47,14 +54,15 @@ export async function connect({lang, microphone, signal, onEvent, onCaption, onS
     const E=LK.RoomEvent;
     room.on(E.TrackSubscribed,(t,_pub,p)=>{
       if (!ended && p.identity==='munde' && t.kind==='audio') {
-        audio=t.attach(); audio.id='munde-audio'; document.body.append(audio);
+        agentJoined();sendMemory();audio=t.attach(); audio.id='munde-audio'; document.body.append(audio);
       }
     });
     room.on(E.ActiveSpeakersChanged,sp=>{if(!ended && agentReady) onStatus(sp.some(p=>p.identity==='munde')?'speaking':'listening');});
     room.on(E.DataReceived,(bytes,p,_kind,topic)=>{
       if(ended || topic!=='munde.scene' || p?.identity!=='munde') return;
       const msg=JSON.parse(new TextDecoder().decode(bytes));
-      if(msg.type==='hello'){agentReady=true;settleReady(true);room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(memory())),{reliable:true,topic:'munde.memory',destinationIdentities:['munde']}).catch(()=>{});}
+      agentJoined();
+      if(msg.type==='hello')sendMemory();
       else onEvent(msg);
     });
     room.registerTextStreamHandler('lk.transcription',async (reader,p)=>{

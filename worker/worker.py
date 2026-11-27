@@ -277,8 +277,8 @@ class Munde(Agent):
     async def draw_scene(self, a):
         steps = []
         for s in (a.get("steps") or [])[:4]:
-            if isinstance(s, dict) and s.get("icon") in ICONS and not DOSE.search(str(s.get("label",""))):
-                steps.append({"icon": s["icon"], "label": str(s.get("label", ""))[:40], "cue":str(s.get("cue",""))[:60]})
+            if isinstance(s, dict) and s.get("icon") in ICONS and isinstance(s.get("label"),str) and 0 < len(s["label"]) <= 240 and not DOSE.search(s["label"]):
+                steps.append({"icon": s["icon"], "label": s["label"], "cue":str(s.get("cue",""))[:60]})
         cause = a.get("cause") if isinstance(a.get("cause"), dict) else None
         payload = {"type": "scene", "regions": clean(a, "regions", REGIONS),
                    "focus": a.get("focus") if a.get("focus") in REGIONS else None,
