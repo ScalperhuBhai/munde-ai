@@ -1,33 +1,35 @@
-# How a concern becomes a scene
+# How a question becomes a visual answer
 
 ```mermaid
 flowchart LR
-  B[Browser] --> N[nginx]
-  N -->|/api| A[Python API]
-  A -->|Demo| D[Danger checks and local rules]
-  D -->|Speech text and scene events| A
-  B -->|On-device transcript and recent turns| A
-  A -->|Optional browser voice mode| M[DeepSeek responses and scene instructions]
-  A -->|Voice admission| L[Local LiveKit server]
-  B <-->|Optional voice and scene events| L
+  B[Studio in the browser] --> N[nginx]
+  N -->|/api/demo| A[Python API]
+  A --> T[Shared danger checks]
+  T -->|Danger| E[112 message]
+  T -->|Routine| D[Local rules and reviewed catalog]
+  D -->|Sentences and picture IDs| B
+  E -->|Interrupt current reply| B
+  B --> S[Browser speech and captions]
+  S -->|Utterance starts| V[Anatomy, arrow and care pictures]
+  B <-->|Optional voice profile| L[LiveKit]
   L <--> W[Voice worker]
-  W --> P[Worker-side Vosk recognition and Piper synthesis in hosted mode]
-  W <--> S[Sarvam in optional provider mode]
-  W <-.->|Optional model fallback| F[DeepSeek]
+  W <--> P[Configured speech and model providers]
 ```
 
-## Keyless demo
+## Keyless mode
 
-The browser asks the API which mode is available. With the default services it posts the current concern and language to `/api/demo`. The API checks danger signs first. A recognized emergency returns one alert event. A routine case returns a body scene, a possible explanation, care steps and a short note for the browser. Unrecognized concerns receive a scope message.
+The browser reads the local health endpoint, then sends a typed or recognized question and its language to the demo API. A follow-up can carry a topic ID. The server loads a local catalog and returns ordered v2 beats. Each beat contains one sentence and its visual instructions. For an emergency it returns only the emergency instruction.
 
-The browser updates the SVG body, reveals the care cards and displays the complete reply. Vosk runs recognition on the device. An installed local voice or bundled eSpeak NG reads replies. Typed input needs neither. No provider call is made by the demo API.
+The studio starts each beat from the browser utterance’s start event. If no matching voice is installed, a timer advances the captions and pictures. Submitting another question or ending the call cancels pending speech. The emergency dialog takes focus immediately. The anatomy renderer loads on demand. Reduced motion, limited graphics memory or an unavailable WebGL context select the SVG body.
 
-## Optional live voice
+The API stores no demo conversation. The browser keeps up to six recent care notes. Forget clears them. Optional voice admission and budget databases store timestamps and quotas.
 
-On the hosted site the worker streams partial words from Vosk into body highlights. DeepSeek prepares the answer and the worker plays Piper audio or a prepared opening in the room. LiveKit synchronizes caption chunks with playback. The browser matches those chunks to concept illustrations and to the care-step cues in the current scene. Ending a call clears the diagrams.
+## Optional voice
 
-With the optional provider profile and a Sarvam key, the API issues a short-lived room token. The browser connects to LiveKit on the Docker host. A worker accepts a signed dispatch for the new Munde room. It streams audio through Sarvam for recognition and synthesis, plans the response and sends scene events back over LiveKit. DeepSeek can serve as the model fallback if configured.
+The voice profile adds a LiveKit room and worker. The local speech variant uses worker-side Vosk and Piper with DeepSeek for replies. The Sarvam variant uses the configured provider for voice. With DeepSeek configured but no voice worker, the browser can use its speech APIs and send text to the model through the Python API.
 
-## Storage
+## Browser gate
 
-Recent scene data and short health notes live in browser local storage. Forget erases both. Live voice may use the notes during the current conversation. The API and worker keep only call-admission and budget metadata in local SQLite databases. App access logging and voice session recording are disabled.
+Use Python with the pinned server requirements, Node with Playwright Core available to the gate, and Chromium. Build the studio with `cd web/studio && npm ci && npm run build`. From the repository root run `python3 tests/serve_studio.py 18481`. In another shell run `node tests/demo_browser.cjs`. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` if Chromium is installed outside Playwright’s cache.
+
+The gate types English and Hindi questions at both judge viewport sizes. A controllable speech fixture lets it inspect the screen before and after each utterance starts. A separate case exercises silent playback and the reduced-motion body. Pass `--screenshots` to refresh the README pictures.

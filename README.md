@@ -1,85 +1,74 @@
 # Munde AI — your first health partner
 
-Talk about a health worry in Hindi, English or Hinglish. Munde explains possible causes with simple animations and shows safe next steps.
+Try it live: [https://vixitai.com/munde-ai/](https://vixitai.com/munde-ai/) (real voice, 10 calls at once).
 
-Live app: [Talk to Munde](https://vixitai.com/munde-ai/)
+Ask a health question in English, Hindi or Hinglish. As Munde answers, the body highlights the affected area and an arrow leads to pictures of the next step. A crossed picture marks something to avoid.
 
 🎥 Demo video · [YouTube link — owner fills]
 
-## Run it (one command, no keys)
+Pitch deck · [PDF link — owner fills]
 
-With Git and Docker Compose installed, clone the repository.
+## Run it locally
 
-```sh
-git clone https://github.com/ScalperhuBhai/munde-ai && cd munde-ai
-```
-
-Start the app from that directory.
+From a checkout, start the keyless demo with one command.
 
 ```sh
 docker compose up --build
 ```
 
-Open **http://localhost:8080**. The first build needs internet access to download dependencies. The typed demo runs locally and needs no account, API key or `.env`. Stop it with `docker compose down`.
+Open [localhost:8080](http://localhost:8080). The first build downloads dependencies. The demo needs no account, keys or .env file. Stop it with `docker compose down`.
 
-## The problem
+## Try a conversation
 
-When a health worry is hard to describe, a written explanation in an unfamiliar language can be hard to act on. Munde pairs short answers in the user’s chosen language with a visual explanation and a few practical steps.
+Choose a language and select **Type instead**. The microphone also accepts questions in browsers with speech recognition. Type to keep input on your machine. Browser recognition may use your browser vendor’s service.
 
-## What it does
-
-Choose a language and type a concern. Try these examples.
-
-| Try | What to look for |
+| Type this | Watch for |
 | --- | --- |
-| “My head hurts” or “मेरे सिर में दर्द है” | The head lights up. Water and regular meals appear in the care steps. |
-| “I have a fever” | A thermometer appears beside the body, followed by temperature, rest and fluid reminders. |
-| “My right knee hurts” | The view follows the right knee and shows ways to reduce strain. |
-| “My BP is 160” | The gauge shows the reported reading. The cards explain how to recheck it. |
-| “I have chest pain” | The current scene stops, and the first instruction is to call 112 or go to hospital immediately. |
+| I have heartburn after meals. What should I avoid? | The stomach lights up. An arrow points to food and water, then fried food appears crossed out as Munde names it. |
+| मुझे बुखार है। | The body shows fever. A thermometer appears, followed by rest, water and khichdi. |
+| Mera BP 160 hai | The heart highlights. The cuff card shows your reported 160, followed by pictures of food and a salty pickle to limit. |
+| My right knee hurts | The model focuses on the right knee and shows rest and a wrapped cold pack. |
+| I have chest pain | The current explanation stops. The red screen and first spoken instruction direct you to call 112 now. |
 
-The hosted microphone opens a dedicated Munde LiveKit room. The worker recognizes English or Hindi as you speak, sends interim body highlights and streams its spoken response. Synchronized captions drive animated diagrams for concepts such as stress, hydration, sleep and temperature, plus illustrated care steps. Hinglish uses the Hindi recognizer. Mixed-language recognition varies.
+Each picture appears when its sentence starts. Browsers without a matching voice show timed captions and pictures. Reduced motion and devices without supported 3D graphics use the illustrated body.
 
-The keyless local demo uses an on-device speech model if you select the microphone. Typed examples run without this download.
+## Screenshots from the keyless demo
 
-## Safety
+![English desktop showing heartburn, the stomach and an arrow to food and water](docs/screenshots/demo-heartburn-desktop.png)
 
-Munde provides health information, not a diagnosis. It gives no medicine doses. The local demo recognizes a limited set of phrases. A missed phrase does not establish that a symptom is safe. For a suspected emergency in India, call **112** or go to the nearest hospital immediately.
+| Fever advice in Hindi | The item to avoid |
+| --- | --- |
+| <img src="docs/screenshots/demo-fever-phone.png" width="290" alt="Hindi fever scene with an arrow to rest, water and khichdi"> | <img src="docs/screenshots/demo-avoid-phone.png" width="290" alt="Phone showing a stomach and a crossed fried-food picture"> |
 
-Recognized chest pain, stroke signs, breathing trouble, fainting, heavy bleeding, suicidal talk and pregnancy emergencies interrupt routine advice. The emergency button opens the phone dialer.
+## Safety and memory
 
-Demo requests are processed in memory. Munde stores the last scene and short notes in this browser’s local storage. **Forget** clears both. In optional live voice mode, the browser can send recent notes to the current call to resume the conversation. The app keeps no server-side audio, transcripts or health notes.
+Munde provides health information, not a diagnosis. It gives no medicine doses. Danger signs such as chest pain, stroke symptoms or breathing trouble interrupt routine advice. The emergency number shown is 112 in India. The numbers on measurement cards come from the caller.
 
-## Screenshots
+Recent care notes stay in browser storage. Select **Forget** to clear them. The keyless server keeps no questions, recordings or health history.
 
-| Home | English voice reply | Hindi voice reply |
-| --- | --- | --- |
-| <img src="docs/screenshots/studio-home.png" width="240" alt="Mobile home with interactive anatomy and microphone"> | <img src="docs/screenshots/studio-english.png" width="240" alt="English voice conversation and body diagram"> | <img src="docs/screenshots/studio-hindi.png" width="240" alt="Hindi voice conversation and body diagram"> |
+## How it works
 
-## Tech stack
+A Python API checks danger signs, selects a local rule and returns sentences paired with body movements and picture IDs. React renders the body with lazy-loaded three.js or SVG. Images ship with the app and include source and license information in the [asset notice](web/studio/public/NOTICE.txt). See the [architecture diagram](docs/architecture.md).
 
-The ZIP-derived React Native Web interface is in `web/studio/`. It renders an interactive SVG and runs Vosk recognition in a browser worker. The Python API provides the keyless demo. Set only `DEEPSEEK_API_KEY` on the server for conversational answers. The hosted version uses the LiveKit worker with server-side Vosk and Piper. Only text goes to DeepSeek. The original LiveKit and Sarvam profile is also available.
+## Optional live voice
 
-## Architecture
+Copy `.env.example` to `.env`. For the local speech worker, set `MUNDE_ROOM_SPEECH=local` and provide your own `DEEPSEEK_API_KEY`. For Sarvam speech, set `MUNDE_ROOM_SPEECH=sarvam` and provide your own `SARVAM_API_KEY`. Configured external providers may charge for use.
 
-Both modes use the same scene renderer. See the request paths, service boundaries and storage details in the [architecture diagram](docs/architecture.md).
+```sh
+docker compose --profile voice up --build
+```
 
-## Voice mode with your own keys
-
-1. Copy `.env.example` to `.env`.
-2. For the hosted architecture, set `MUNDE_ROOM_SPEECH=local` and supply `DEEPSEEK_API_KEY`. The worker build downloads pinned speech models. For the Sarvam variant, use `MUNDE_ROOM_SPEECH=sarvam` and supply `SARVAM_API_KEY`.
-3. Run `docker compose --profile voice up --build`. Open **http://localhost:8080** on the Docker host and allow microphone access. If the mic is unavailable, use the in-call keyboard.
-4. Stop all four services with `docker compose --profile voice down`.
-
-Voice mode adds a worker and a local LiveKit development server. The worker image downloads speech models during its first build. Browser and API ports bind to loopback. LiveKit’s built-in development credentials are `devkey` and `secret`. They are public values for local development only. Real voice uses the configured external providers and may incur charges.
+Open the same localhost URL on the Docker host. The voice profile adds a worker and a local LiveKit server. Its public development credentials are `devkey` and `secret`. Ports bind to loopback. The default per-IP allowance is 60 voice admissions per hour and multiple tabs can share an IP. The keyless demo uses no room or voice minutes. Stop the profile with `docker compose --profile voice down`.
 
 ## Tests
 
-Run the demo and danger-sign unit tests from the repository root with Python 3.
+Run the keyless evaluation and safety tests from the repository root.
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+The Chromium gate in `tests/demo_browser.cjs` runs against a built studio and the real demo API. See the [browser test instructions](docs/architecture.md#browser-gate).
 
 ## Team
 
