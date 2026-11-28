@@ -20,7 +20,7 @@ SECRET = os.getenv("LIVEKIT_API_SECRET", "secret")  # Public LiveKit dev mode on
 DB = os.getenv("MUNDE_ADMIT_DB", "/tmp/munde-admit.db")
 ORIGINS = {"http://localhost:8080", "http://127.0.0.1:8080"}
 DAILY_SECONDS = 60 * int(os.getenv("MUNDE_DAILY_MINUTES", "300"))
-PER_HOUR = int(os.getenv("MUNDE_PER_IP_HOUR", "3"))
+PER_HOUR = int(os.getenv("MUNDE_PER_IP_HOUR", "60"))
 CALL_S = 600
 
 
@@ -85,11 +85,14 @@ async def demo(req):
     try:
         data = await req.json()
         text, lang = data["text"], data.get("lang", "en")
+        topic = data.get("topic")
+        if topic is not None and not isinstance(topic, str):
+            raise ValueError
         if not isinstance(text, str) or not 1 <= len(text.strip()) <= 400 or lang not in ("en", "hi", "hinglish"):
             raise ValueError
     except (ValueError, TypeError, KeyError, AttributeError):
         return web.json_response({"error": "Enter a health concern of up to 400 characters."}, status=400)
-    return cors(req, web.json_response(reply(text.strip(), lang)))
+    return cors(req, web.json_response(reply(text.strip(), lang, topic)))
 
 
 async def token(req):
@@ -120,8 +123,6 @@ async def token(req):
         limit = PER_HOUR
         if c.execute("SELECT count(*) FROM calls WHERE client=? AND at >= ?", (client, now - 3600)).fetchone()[0] >= limit:
             return cors(req, web.json_response({"error": "Call limit reached for now. Try again in an hour."}, status=429))
-        if c.execute("SELECT count(*) FROM calls WHERE client=? AND ends > ?", (client, now)).fetchone()[0]:
-            return cors(req, web.json_response({"error": "You already have a call open."}, status=429))
         room = "munde-" + str(uuid.uuid4())
         deadline = int((now + CALL_S) * 1000)
         c.execute("INSERT INTO calls VALUES(?,?,?,?)", (client, room, now, now + CALL_S))
@@ -135,7 +136,7 @@ async def token(req):
 
 
 async def done(req):
-    """Browser says the call ended: free the 'one call at a time' slot early."""
+    """Return unused reserved voice minutes when the browser ends a call."""
     try:
         room = (await req.json())["room"]
     except Exception:

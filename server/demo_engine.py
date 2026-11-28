@@ -1,77 +1,150 @@
-"""Stateless, deterministic educational scenes. Check danger signs before selecting routine care."""
+"""Keyless, stateless visual stories. Each utterance owns its pictures."""
 import re
+from dataclasses import dataclass
 
 from shared.triage import EMERGENCY, bp_reading, danger
+from .catalog import AVOID_LINES, OPEN_AVOID, candidates, entries, readings_for, regions_for
 
-# Each scenario contains a matcher, anatomy/effect, then English and Hindi copy.
-CASES = {
-    "headache": (
-        r"headache|head ache|head.{0,10}hurt|pain in (?:my )?head|sir\s*(?:mein|me|ka)?\s*dard|sar\s*(?:mein|me|ka)?\s*dard|सिर\s*(?:में|मे|का)?\s*दर्द|सरदर्द",
-        ["head", "brain"], "pain",
-        ("Headache", "Missed meals or dehydration", "Missing meals or drinking too little can contribute to a headache. Drink water and eat regular meals. If it persists or gets worse, seek medical advice.",
-         [("water", "Drink water"), ("food_plate", "Eat regular meals"), ("doctor", "Get help if worse")]),
-        ("सिरदर्द", "पानी या भोजन की कमी", "कम पानी पीने या खाना छूटने से सिरदर्द हो सकता है। पानी पिएँ और समय पर खाएँ। दर्द बना रहे या बढ़े तो डॉक्टर से मिलें।",
-         [("water", "पानी पिएँ"), ("food_plate", "समय पर खाएँ"), ("doctor", "दर्द बढ़े तो डॉक्टर")]),
-    ),
-    "fever": (
-        r"fever|bukha?r|bukhaar|बुखार|बुख़ार|तेज तापमान", ["whole_body", "head"], "fever",
-        ("Fever", "Possible infection", "An infection can cause a fever. Check your temperature, rest and drink fluids. Seek medical advice if it gets worse.",
-         [("thermometer", "Check temperature"), ("rest", "Rest"), ("water", "Drink fluids")]),
-        ("बुखार", "संक्रमण हो सकता है", "संक्रमण से बुखार हो सकता है। तापमान नापें, आराम करें और पानी पिएँ। हालत बिगड़े तो डॉक्टर से मिलें।",
-         [("thermometer", "तापमान नापें"), ("rest", "आराम करें"), ("water", "पानी पिएँ")]),
-    ),
-    "knee": (
-        r"knee|ghutn|ghutney|घुटन", ["knee_left", "knee_right"], "pain",
-        ("Knee pain", "Possible joint strain", "Strain is one possible cause. Reduce activities that hurt and use a cold pack wrapped in a towel. Get urgent medical advice if you cannot put weight on the knee.",
-         [("rest", "Rest the knee"), ("ice", "Wrapped cold pack"), ("doctor", "Seek care if severe")]),
-        ("घुटने का दर्द", "जोड़ में संभव खिंचाव", "घुटने में खिंचाव से दर्द हो सकता है। दर्द बढ़ाने वाली गतिविधि कम करें और कपड़े में लिपटी ठंडी पट्टी रखें। पैर पर वजन न रख सकें तो तुरंत डॉक्टर से मिलें।",
-         [("rest", "घुटने को आराम दें"), ("ice", "ठंडी पट्टी रखें"), ("doctor", "तेज़ दर्द पर डॉक्टर")]),
-    ),
+
+@dataclass(frozen=True)
+class Story:
+    label: tuple
+    opening: tuple
+    care: tuple
+    pictures: tuple
+    avoid: str = ""
+
+
+# English, Hindi and speakable Hinglish. IDs refer only to the bundled catalog.
+STORIES = {
+    "acid": Story(("Heartburn", "जलन"),
+        ("A sour taste after meals can come from stomach acid.", "खाने के बाद खट्टी डकार पेट के अम्ल से आ सकती है।", "खाने के बाद खट्टा स्वाद पेट के एसिड से हो सकता है।"),
+        ("Try a light meal, such as a banana or curd, and sip water.", "हल्का खाना लें, जैसे केला या दही, और पानी पिएँ।", "लाइट मील में केला या दही लें और पानी सिप करें।"),
+        ("food.light_meal", "food.banana", "food.curd", "drink.water"), "avoid.fried"),
+    "head": Story(("Headache", "सिरदर्द"),
+        ("Missed meals or too little water can contribute to a headache.", "भोजन छूटने या कम पानी पीने से सिरदर्द हो सकता है।", "मील स्किप करने या कम पानी पीने से सिरदर्द हो सकता है।"),
+        ("Sip water, have a light meal and rest somewhere quiet.", "पानी पिएँ, हल्का खाना लें और शांत जगह पर आराम करें।", "पानी सिप करें, लाइट मील लें और आराम करें।"),
+        ("drink.water", "food.light_meal", "act.rest")),
+    "fever": Story(("Fever", "बुखार"),
+        ("A fever can come with an infection.", "संक्रमण से बुखार हो सकता है।", "इन्फेक्शन में फीवर हो सकता है।"),
+        ("Rest, sip water and try a light meal like khichdi.", "आराम करें, पानी पिएँ और हल्का खाना जैसे खिचड़ी लें।", "रेस्ट करें, पानी सिप करें और खिचड़ी जैसा लाइट मील लें।"),
+        ("act.rest", "drink.water", "food.khichdi")),
+    "pressure": Story(("Blood pressure", "रक्तचाप"),
+        ("Blood pressure can vary during the day.", "दिन में रक्तचाप बदल सकता है।", "बीपी दिन भर बदल सकता है।"),
+        ("For a meal, try dal with spinach and drink water.", "खाने में दाल और पालक लें और पानी पिएँ।", "मील में दाल और पालक लें और पानी पिएँ।"),
+        ("food.dal", "food.palak", "drink.water"), "avoid.pickle"),
+    "knee": Story(("Knee pain", "घुटने का दर्द"),
+        ("Strain can make the knee hurt on stairs.", "खिंचाव से सीढ़ियाँ चढ़ते समय घुटने में दर्द हो सकता है।", "स्ट्रेन से स्टेयर्स पर घुटने में दर्द हो सकता है।"),
+        ("Rest the knee and use a cold pack wrapped in a towel.", "घुटने को आराम दें और कपड़े में लपेटी ठंडी पट्टी रखें।", "घुटने को रेस्ट दें और कपड़े में लिपटा कोल्ड पैक रखें।"),
+        ("act.rest", "obj.ice_pack")),
+    "back": Story(("Back pain", "कमर दर्द"),
+        ("Sitting for a long time can leave the back feeling stiff.", "लंबे समय तक बैठने से कमर में अकड़न हो सकती है।", "लंबे समय तक बैठने से बैक में स्टिफ़नेस हो सकती है।"),
+        ("Try a short walk and gentle stretches that feel comfortable.", "थोड़ा टहलें और आराम से हल्का खिंचाव करें।", "शॉर्ट वॉक करें और आराम से जेंटल स्ट्रेच करें।"),
+        ("act.walk", "act.stretch")),
+    "throat": Story(("Cough", "खाँसी"),
+        ("A dry throat can feel sore when you cough.", "गला सूखा हो तो खाँसते समय खराश हो सकती है।", "ड्राई थ्रोट में खाँसते समय खराश हो सकती है।"),
+        ("Sip warm water and take time to rest.", "गुनगुना पानी पिएँ और आराम करें।", "गुनगुना पानी सिप करें और रेस्ट करें।"),
+        ("drink.warm_water", "act.rest")),
+    "dehydration": Story(("Loose stools", "दस्त"),
+        ("Loose stools can cause fluid loss.", "दस्त से शरीर में पानी कम हो सकता है।", "लूज़ मोशन्स से शरीर में पानी कम हो सकता है।"),
+        ("Sip ORS or water and try some khichdi.", "ओआरएस या पानी पिएँ और थोड़ी खिचड़ी लें।", "ओआरएस या पानी सिप करें और थोड़ी खिचड़ी लें।"),
+        ("drink.ors", "drink.water", "food.khichdi"), "avoid.cola"),
+    "sugar": Story(("Blood sugar", "रक्त शर्करा"),
+        ("Recording the time of a sugar reading helps put it in context.", "शुगर की रीडिंग के साथ समय लिखना उपयोगी है।", "शुगर रीडिंग के साथ टाइम नोट करना मददगार है।"),
+        ("Write the reading and time in a notebook to share with your clinician.", "रीडिंग और समय कॉपी में लिखें और डॉक्टर से साझा करें।", "रीडिंग और टाइम नोटबुक में लिखें और डॉक्टर को दिखाएँ।"),
+        ("obj.notebook", "obj.doctor")),
+    "sleep": Story(("Sleep", "नींद"),
+        ("An irregular bedtime can make it harder to fall asleep.", "सोने का समय बदलने से नींद आने में मुश्किल हो सकती है।", "बेडटाइम बदलने से नींद आने में दिक्कत हो सकती है।"),
+        ("Try reading quietly before a regular bedtime.", "तय समय पर सोने से पहले शांत जगह पर थोड़ा पढ़ें।", "रेगुलर बेडटाइम से पहले थोड़ा पढ़ें।"),
+        ("act.read", "act.sleep"), "avoid.late_screen"),
+    "stress": Story(("Stress", "तनाव"),
+        ("Stress can leave you feeling tense.", "तनाव से बेचैनी महसूस हो सकती है।", "स्ट्रेस से बेचैनी महसूस हो सकती है।"),
+        ("Try slow breathing and a few minutes of quiet rest.", "धीरे साँस लें और कुछ मिनट शांत जगह पर आराम करें।", "स्लो ब्रीदिंग करें और कुछ मिनट रेस्ट लें।"),
+        ("act.deep_breathing", "act.rest")),
 }
+MEASURE = {
+    "fever": ("obj.thermometer", ("Check your temperature with a thermometer.", "थर्मामीटर से तापमान नापें।", "थर्मामीटर से टेम्परेचर चेक करें।")),
+    "pressure": ("obj.bp_cuff", ("Sit quietly for five minutes, support your arm and recheck your BP.", "पाँच मिनट शांत बैठें, हाथ को सहारा दें और बीपी फिर नापें।", "पाँच मिनट शांति से बैठें, हाथ को सपोर्ट दें और बीपी रीचेक करें।")),
+    "sugar": ("obj.glucometer", ("Use your meter as your clinician showed you.", "डॉक्टर के बताए तरीके से ग्लूकोमीटर इस्तेमाल करें।", "डॉक्टर के बताए तरीके से ग्लूकोमीटर यूज़ करें।")),
+}
+FOLLOW_UP = ("Seek medical advice if symptoms persist or worsen.", "तकलीफ़ बनी रहे या बढ़े तो डॉक्टर से मिलें।", "तकलीफ़ बनी रहे या बढ़े तो डॉक्टर से बात करें।")
 
 
 def emergency(lang):
     message = EMERGENCY[lang]
-    return {"speech": message, "events": [{"type": "red_flag", "message": message}]}
+    return {"v": 2, "action": "red_flag", "beats": [], "speech": message,
+            "events": [{"type": "red_flag", "message": message}]}
 
 
-def reply(text, lang="en"):
-    english = lang == "en"
+def reply(text, lang="en", previous_topic=None):
     if danger(text):
         return emergency(lang)
     reading = bp_reading(text)
+    values = [int(n) for n in reading.split("/")] if reading else []
+    severe = bool(values and (values[0] >= 180 or len(values) == 2 and values[1] >= 120))
+    if severe and re.search(r"headache|confus|vision|सिरदर्द|भ्रम", text, re.I):
+        return emergency(lang)
+
+    language = {"en": 0, "hi": 1, "hinglish": 2}[lang]
+    source = text
+    hints = regions_for(source)
+    open_avoid = bool(OPEN_AVOID.search(text))
+    # Only a catalog topic goes back and forth for a follow-up; the API keeps no conversation.
+    if not hints and open_avoid and previous_topic in STORIES:
+        source = STORIES[previous_topic].label[0] + " " + text
+        hints = regions_for(source)
+    region, effect = hints[0] if hints else ("whole_body", "highlight")
+    topic = ("knee" if region.startswith("knee_") else region if region in STORIES else effect)
     if reading:
-        systolic, _, diastolic = reading.partition("/")
-        severe = int(systolic) >= 180 or (diastolic and int(diastolic) >= 120)
-        if severe and re.search(r"headache|confus|vision|सिरदर्द|भ्रम", text, re.I):
-            return emergency(lang)
-        regions, effect = ["heart", "arteries"], "pressure"
-        label = "Blood pressure" if english else "रक्तचाप"
-        cause = "Readings can vary" if english else "रीडिंग बदल सकती है"
-        steps = [("rest", "Sit quietly" if english else "शांत बैठें"),
-                 ("bp_cuff", "Recheck BP" if english else "बीपी फिर नापें"),
-                 ("doctor", "Contact a clinician" if english else "डॉक्टर से बात करें")]
-        speech = (f"You reported a BP reading of {reading}. Sit quietly for five minutes, support your arm and recheck. Share repeated high readings with a clinician."
-                  if english else f"आपने बीपी {reading} बताया। पाँच मिनट शांत बैठें, हाथ को सहारा देकर फिर नापें। बीपी ऊँचा बना रहे तो डॉक्टर से बात करें।")
+        topic, region, effect = "pressure", "heart", "pressure"
+    story = STORIES.get(topic)
+    pool = candidates(source)
+    catalog = entries()
+    steps = []
+    beats = []
+    readings = readings_for(text)
+
+    def cards(say, ids, mode):
+        if any(i not in catalog for i in ids):
+            raise ValueError("Unknown demo picture")
+        if mode == "avoid" and any(i not in AVOID_LINES for i in ids):
+            raise ValueError("Unreviewed avoid item")
+        beats.append({"say": say, "show": [{"t":"arrow","from":"region:"+region,"to":"cards"},
+                                            {"t":"cards","mode":mode,"items":list(ids)}]})
+        for item in ids:
+            steps.append({"picture":item,"mode":mode,"label":catalog[item]["en" if lang=="en" else "hi"],
+                          "icon":{"obj.bp_cuff":"bp_cuff","drink.water":"water","obj.doctor":"doctor","obj.ice_pack":"ice",
+                                  "obj.thermometer":"thermometer","act.rest":"rest"}.get(item,"food_plate")})
+
+    if not story and not open_avoid:
+        speech = ("Which part of your body is bothering you?" if lang=="en" else "शरीर के किस हिस्से में तकलीफ़ है?")
+        return {"v":2,"action":"reply","speech":speech,"beats":[],"events":[{"type":"clear"}]}
+    label = story.label[0 if lang=="en" else 1] if story else ("General precautions" if lang=="en" else "सामान्य सावधानी")
+    opening = story.opening[language] if story else label+"."
+    if reading:
+        opening = (f"You reported a BP reading of {reading}." if lang=="en" else f"आपने बीपी {reading} बताया।")
+    beats.append({"say":opening,"show":[{"t":"body","region":region,"effect":effect,"camera":"focus"}]})
+    if topic in MEASURE:
+        item, copy = MEASURE[topic]
+        cards(copy[language], [item], "measure")
+    if story:
+        cards(story.care[language], story.pictures, "do")
+    avoid = story.avoid if story else ""
+    if open_avoid and not avoid:
+        avoid = next((key for key in pool if key in AVOID_LINES), "avoid.tobacco")
+    if avoid:
+        cards(AVOID_LINES[avoid][0 if lang=="en" else 1], [avoid], "avoid")
+    if severe or topic=="knee" or (story and not avoid):
+        follow = FOLLOW_UP[language]
         if severe:
-            speech += (" Seek urgent medical advice if the repeat is still this high." if english else " फिर भी इतना ऊँचा हो तो तुरंत चिकित्सा सलाह लें।")
-    else:
-        for pattern, regions, effect, en, hi in CASES.values():
-            if re.search(pattern, text, re.I):
-                label, cause, speech, steps = en if english else hi
-                if regions[0].startswith("knee"):
-                    if re.search(r"right|daay|दाहिन|दाय", text, re.I):
-                        regions = ["knee_right"]
-                    elif re.search(r"left|baay|बाएं|बाय", text, re.I):
-                        regions = ["knee_left"]
-                break
-        else:
-            speech = ("This demo covers headache, fever, knee pain and blood pressure. For another concern, ask a clinician."
-                      if english else "इस डेमो में सिरदर्द, बुखार, घुटने का दर्द और बीपी पूछ सकते हैं। किसी और तकलीफ़ के लिए डॉक्टर से सलाह लें।")
-            return {"speech": speech, "events": [{"type": "clear"}]}
-    scene = {"type": "scene", "regions": regions, "focus": regions[0], "effect": effect,
-             "cause": {"label": cause}, "steps": [{"icon": icon, "label": name} for icon, name in steps]}
+            follow = "Seek urgent medical advice if the repeat is still this high." if lang=="en" else "दोबारा भी बीपी इतना ऊँचा हो तो तुरंत चिकित्सा सलाह लें।"
+        elif topic=="knee":
+            follow = "If you cannot put weight on the knee, seek urgent medical advice." if lang=="en" else "घुटने पर वजन न रख सकें तो तुरंत डॉक्टर से मिलें।"
+        cards(follow, ["obj.doctor"], "do")
+    scene = {"type":"scene","beat_compat":True,"regions":[region],"focus":region,"effect":effect,
+             "cause":{"label":label},"steps":steps}
     if reading:
-        scene.update(bp=reading, focus="whole_body")
-    note = {"complaint": label, "regions": regions, "readings": {"bp": reading} if reading else {}}
-    return {"speech": speech, "events": [scene, {"type": "remember", "note": note}]}
+        scene["bp"] = reading
+    note = {"complaint":label,"regions":[region],"readings":readings}
+    return {"v":2,"action":"scene","topic":topic,"beats":beats,"readings":readings,
+            "speech":" ".join(b["say"] for b in beats),"events":[scene,{"type":"remember","note":note}]}

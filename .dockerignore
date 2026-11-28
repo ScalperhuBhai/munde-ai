@@ -7,3 +7,8 @@
 !worker/requirements.txt
 !shared/
 !shared/*.py
+!web/
+!web/studio/
+!web/studio/src/
+!web/studio/src/lib/
+!web/studio/src/lib/catalog.json

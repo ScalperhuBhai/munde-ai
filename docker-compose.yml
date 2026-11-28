@@ -19,7 +19,7 @@ services:
       LIVEKIT_API_KEY: devkey
       LIVEKIT_API_SECRET: secret
       MUNDE_DAILY_MINUTES: ${MUNDE_DAILY_MINUTES:-300}
-      MUNDE_PER_IP_HOUR: ${MUNDE_PER_IP_HOUR:-3}
+      MUNDE_PER_IP_HOUR: ${MUNDE_PER_IP_HOUR:-60}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).close()"]
       interval: 5s
