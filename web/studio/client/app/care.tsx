@@ -1,407 +1,52 @@
-import {
-  BellPlus,
-  Check,
-  Clock,
-  LogIn,
-  RotateCcw,
-  Trash2,
-} from 'lucide-react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { StepIcon } from '../../src/components/StepIcons';
-import type { StepIconType } from '../../src/types/munde';
-import { useMunde } from '../context/MundeContext';
-import { FONT_FAMILY, layoutStyles, MUNDE_COLORS } from '../theme/styles';
+import {useState} from 'react';
+import {BellPlus, Check, ChevronRight, Plus, Trash2} from 'lucide-react';
+import {useMunde} from '../context/MundeContext';
 
-function formatShortTime(ts: number): string {
-  try {
-    return new Date(ts).toLocaleDateString(undefined, {
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  } catch {
-    return 'Recent';
+export default function Care(){
+  const m = useMunde(), en = m.langCode === 'en';
+  const [filter, setFilter] = useState('all');
+  const [draft, setDraft] = useState('');
+  const [message, setMessage] = useState('');
+  const done = m.reminders.filter(r=>r.completed).length;
+  const total = m.reminders.length;
+  const visible = m.reminders.filter(r=>filter==='all' || Boolean(r.completed)===(filter==='done'));
+  function add(title, icon){
+    const caption = title.trim();
+    if (!caption) return;
+    if (m.reminders.some(r=>r.title.trim().toLocaleLowerCase()===caption.toLocaleLowerCase())) {
+      setMessage(en?'Already in your reminders.':'यह रिमाइंडर पहले से मौजूद है।');
+      return;
+    }
+    m.addReminder({caption,icon});
+    setDraft('');
+    setFilter('all');
+    setMessage(en?'Reminder added.':'रिमाइंडर जोड़ा गया।');
   }
+  const tabs = [
+    ['all',en?'All':'सभी',total],['open',en?'Open':'बाकी',total-done],['done',en?'Done':'पूरे',done],
+  ];
+  return <main className="sub-page care-page">
+    <h1>{en?'Your care':'आपकी देखभाल'}</h1>
+    <div className="care-layout">
+      <div className="care-summary">
+        <h2>{en?'Your progress':'आपकी प्रगति'}</h2>
+        <div className="care-tally"><strong>{done}</strong><span>/ {total}</span></div>
+        <span>{en?'reminders completed':'रिमाइंडर पूरे हुए'}</span>
+        <progress aria-label={en?'Completed reminders':'पूरे हुए रिमाइंडर'} value={done} max={total||1}/>
+      </div>
+      <div className="care-detail"><section><h2>{en?'Reminders':'रिमाइंडर'}</h2>
+        <form className="add-care" onSubmit={e=>{e.preventDefault();add(draft,'custom');}}>
+          <input aria-label={en?'New reminder':'नया रिमाइंडर'} placeholder={en?'Write a reminder…':'रिमाइंडर लिखें…'} maxLength={120} value={draft} onChange={e=>{setDraft(e.target.value);setMessage('');}}/>
+          <button disabled={!draft.trim()}><Plus size={17}/>{en?'Add':'जोड़ें'}</button>
+        </form>
+        <div className="care-presets">{[['measure_bp',en?'Recheck BP after 5 min':'5 मिनट बाद रक्तचाप जाँचें'],['water',en?'Drink water':'पानी पिएँ']].map(([icon,caption])=><button key={icon} onClick={()=>add(caption,icon)}><BellPlus size={15}/>{caption}</button>)}</div>
+        {message && <p role="status" className="care-feedback">{message}</p>}
+        <div className="care-filters" role="group" aria-label={en?'Filter reminders':'रिमाइंडर छाँटें'}>{tabs.map(([id,title,count])=>
+          <button key={id} aria-pressed={filter===id} onClick={()=>setFilter(String(id))}>{title} <span>{count}</span></button>)}</div>
+        {!visible.length && <p>{(filter==='all'?(en?'No saved reminders.':'कोई रिमाइंडर नहीं।'):filter==='open'?(en?'No open reminders.':'कोई बाकी रिमाइंडर नहीं।'):(en?'No completed reminders.':'कोई पूरा रिमाइंडर नहीं।'))}</p>}
+        {visible.map(r=><div className="care-row" key={r.id}><button className="row-label" role="checkbox" aria-checked={!!r.completed} onClick={()=>m.toggleReminder(r.id,!r.completed)}><span className={'check-box '+(r.completed?'checked':'')}>{r.completed&&<Check size={14}/>}</span>{r.title}</button><button className="icon-button" aria-label={(en?'Remove ':'हटाएँ ')+r.title} onClick={()=>{m.removeReminder(r.id);setMessage(en?'Reminder removed.':'रिमाइंडर हटाया गया।');}}><Trash2 size={17}/></button></div>)}
+      </section><section><h2>{en?'Recent conversations':'हाल की बातचीत'}</h2>{m.visits.length?m.visits.map(v=><button className="history-row" key={v.id} onClick={()=>m.restoreVisitScene(v)}>{v.complaint}<ChevronRight size={17}/></button>):<p>{en?'No saved conversations.':'कोई सहेजी गई बातचीत नहीं।'}</p>}
+      {m.visits.length>0&&<button className="quiet-button" onClick={m.handleForgetMemory}>{m.uiCopy.forget}</button>}</section></div>
+    </div>
+  </main>;
 }
-
-export default function CareScreen() {
-  const {
-    uiCopy,
-    isRtl,
-    user,
-    signInWithGoogle,
-    visits,
-    reminders,
-    addReminder,
-    toggleReminder,
-    removeReminder,
-    restoreVisitScene,
-    handleForgetMemory,
-  } = useMunde();
-
-  return (
-    <ScrollView
-      contentContainerStyle={layoutStyles.scrollContent}
-      showsVerticalScrollIndicator={false}
-    >
-      <View style={layoutStyles.container}>
-        <View style={layoutStyles.welcomeBlock}>
-          <Text style={[layoutStyles.welcomeHeadline, isRtl && styles.textRight]}>
-            Care &amp; History
-          </Text>
-          <Text style={[layoutStyles.disclaimerLine, isRtl && styles.textRight]}>
-            {uiCopy.disclaimer}
-          </Text>
-        </View>
-
-        {/* Care Reminders Section */}
-        <View style={layoutStyles.glassCard}>
-          <Text style={[layoutStyles.sectionTitle, isRtl && styles.textRight]}>
-            Care Reminders
-          </Text>
-
-          {reminders.length === 0 ? (
-            <View style={styles.emptyBlock}>
-              <Text style={[layoutStyles.sectionSub, isRtl && styles.textRight]}>
-                Tap the bell on any step card, or add a quick check below:
-              </Text>
-              <View style={styles.presetRow}>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() =>
-                    addReminder({
-                      icon: 'measure_bp',
-                      caption: 'Recheck BP after 5 min',
-                    })
-                  }
-                  style={({ pressed }) => [styles.presetBtn, pressed && styles.pressed]}
-                >
-                  <BellPlus size={20} color={MUNDE_COLORS.tealDeep} />
-                  <Text style={styles.presetBtnText}>Recheck BP (5 min)</Text>
-                </Pressable>
-
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() =>
-                    addReminder({
-                      icon: 'water',
-                      caption: 'Drink a glass of water',
-                    })
-                  }
-                  style={({ pressed }) => [styles.presetBtn, pressed && styles.pressed]}
-                >
-                  <BellPlus size={20} color={MUNDE_COLORS.tealDeep} />
-                  <Text style={styles.presetBtnText}>Drink water</Text>
-                </Pressable>
-              </View>
-            </View>
-          ) : (
-            <View style={styles.listStack}>
-              {reminders.map((rem) => (
-                <View
-                  key={rem.id}
-                  style={[styles.reminderRow, isRtl && layoutStyles.headerRowRtl]}
-                >
-                  <Pressable
-                    accessibilityRole="checkbox"
-                    accessibilityState={{ checked: rem.completed }}
-                    accessibilityLabel={`Mark ${rem.title} complete`}
-                    onPress={() => toggleReminder(rem.id, !rem.completed)}
-                    style={({ pressed }) => [
-                      styles.checkBtn,
-                      rem.completed && styles.checkBtnDone,
-                      pressed && styles.pressed,
-                    ]}
-                  >
-                    {rem.completed && <Check size={22} color="#FFFFFF" />}
-                  </Pressable>
-
-                  <View style={styles.remIconBox}>
-                    <StepIcon icon={(rem.icon as StepIconType) || 'doctor'} size={30} />
-                  </View>
-
-                  <View style={styles.remInfo}>
-                    <Text
-                      style={[
-                        styles.remTitle,
-                        rem.completed && styles.remTitleDone,
-                        isRtl && styles.textRight,
-                      ]}
-                    >
-                      {rem.title}
-                    </Text>
-                    <Text style={[styles.remMeta, isRtl && styles.textRight]}>
-                      {rem.scheduleLabel}
-                    </Text>
-                  </View>
-
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={`Delete ${rem.title}`}
-                    onPress={() => removeReminder(rem.id)}
-                    style={({ pressed }) => [styles.deleteBtn, pressed && styles.pressed]}
-                  >
-                    <Trash2 size={20} color={MUNDE_COLORS.coralDeep} />
-                  </Pressable>
-                </View>
-              ))}
-            </View>
-          )}
-        </View>
-
-        {/* Recent Health Visits History */}
-        <View style={layoutStyles.glassCard}>
-          <View style={[styles.sectionHeadRow, isRtl && layoutStyles.headerRowRtl]}>
-            <Text style={[layoutStyles.sectionTitle, isRtl && styles.textRight]}>
-              Recent Health Checks
-            </Text>
-            {visits.length > 0 && (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={uiCopy.forget}
-                onPress={() => void handleForgetMemory()}
-                style={({ pressed }) => [layoutStyles.forgetBtn, pressed && styles.pressed]}
-              >
-                <Text style={layoutStyles.forgetBtnText}>{uiCopy.forget}</Text>
-              </Pressable>
-            )}
-          </View>
-
-          {visits.length === 0 ? (
-            <Text style={[layoutStyles.sectionSub, isRtl && styles.textRight]}>
-              Your past checks with Munde will appear here.
-            </Text>
-          ) : (
-            <View style={styles.listStack}>
-              {visits.map((visit, idx) => (
-                <Pressable
-                  key={visit.id ?? idx}
-                  accessibilityRole="button"
-                  onPress={() => restoreVisitScene(visit)}
-                  style={({ pressed }) => [
-                    styles.visitCard,
-                    isRtl && layoutStyles.headerRowRtl,
-                    pressed && styles.pressed,
-                  ]}
-                >
-                  <View style={styles.visitInfo}>
-                    <Text style={[styles.visitTitle, isRtl && styles.textRight]}>
-                      {visit.complaint}
-                      {visit.reading ? ` · ${visit.reading}` : ''}
-                    </Text>
-                    {visit.causeCaption ? (
-                      <Text style={[styles.visitCause, isRtl && styles.textRight]}>
-                        {visit.causeCaption}
-                      </Text>
-                    ) : null}
-                    <View style={[styles.timeRow, isRtl && layoutStyles.headerRowRtl]}>
-                      <Clock size={15} color={MUNDE_COLORS.inkMuted} />
-                      <Text style={styles.visitTime}>{formatShortTime(visit.createdAt)}</Text>
-                    </View>
-                  </View>
-
-                  <View style={styles.reopenBadge}>
-                    <RotateCcw size={20} color={MUNDE_COLORS.tealDeep} />
-                  </View>
-                </Pressable>
-              ))}
-            </View>
-          )}
-        </View>
-      </View>
-    </ScrollView>
-  );
-}
-
-const styles = StyleSheet.create({
-  textRight: {
-    textAlign: 'right',
-  },
-  pressed: {
-    transform: [{ scale: 0.97 }],
-    opacity: 0.92,
-  },
-  syncCard: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 14,
-    padding: 18,
-    borderRadius: 24,
-    backgroundColor: MUNDE_COLORS.surfaceGlass,
-    borderWidth: 1,
-    borderColor: 'rgba(21, 102, 94, 0.25)',
-  },
-  syncTextWrap: {
-    flex: 1,
-    minWidth: 200,
-    gap: 4,
-  },
-  syncTitle: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: MUNDE_COLORS.ink,
-    fontFamily: FONT_FAMILY,
-  },
-  syncSub: {
-    fontSize: 16,
-    fontWeight: '500',
-    color: MUNDE_COLORS.inkMuted,
-    fontFamily: FONT_FAMILY,
-  },
-  syncBtn: {
-    minHeight: 50,
-    paddingHorizontal: 20,
-    borderRadius: 18,
-    backgroundColor: MUNDE_COLORS.teal,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  syncBtnText: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: '#FFFFFF',
-    fontFamily: FONT_FAMILY,
-  },
-  emptyBlock: {
-    gap: 12,
-  },
-  presetRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-  presetBtn: {
-    minHeight: 50,
-    paddingHorizontal: 16,
-    borderRadius: 18,
-    backgroundColor: MUNDE_COLORS.tealSoft,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  presetBtnText: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: MUNDE_COLORS.tealDeep,
-    fontFamily: FONT_FAMILY,
-  },
-  listStack: {
-    gap: 12,
-  },
-  reminderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 14,
-    borderRadius: 22,
-    backgroundColor: MUNDE_COLORS.surfaceSolid,
-    borderWidth: 1,
-    borderColor: MUNDE_COLORS.borderHairline,
-  },
-  checkBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    borderWidth: 2.5,
-    borderColor: MUNDE_COLORS.teal,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
-  },
-  checkBtnDone: {
-    backgroundColor: MUNDE_COLORS.teal,
-  },
-  remIconBox: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    backgroundColor: MUNDE_COLORS.surfaceSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  remInfo: {
-    flex: 1,
-    gap: 2,
-  },
-  remTitle: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: MUNDE_COLORS.ink,
-    fontFamily: FONT_FAMILY,
-  },
-  remTitleDone: {
-    textDecorationLine: 'line-through',
-    color: MUNDE_COLORS.inkMuted,
-  },
-  remMeta: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: MUNDE_COLORS.inkMuted,
-    fontFamily: FONT_FAMILY,
-  },
-  deleteBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    backgroundColor: MUNDE_COLORS.coralSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  sectionHeadRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 10,
-  },
-  visitCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
-    padding: 16,
-    borderRadius: 22,
-    backgroundColor: MUNDE_COLORS.surfaceSolid,
-    borderWidth: 1,
-    borderColor: MUNDE_COLORS.borderHairline,
-  },
-  visitInfo: {
-    flex: 1,
-    gap: 4,
-  },
-  visitTitle: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: MUNDE_COLORS.ink,
-    fontFamily: FONT_FAMILY,
-  },
-  visitCause: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: MUNDE_COLORS.coral,
-    fontFamily: FONT_FAMILY,
-  },
-  timeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    marginTop: 2,
-  },
-  visitTime: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: MUNDE_COLORS.inkMuted,
-    fontFamily: FONT_FAMILY,
-  },
-  reopenBadge: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: MUNDE_COLORS.tealSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

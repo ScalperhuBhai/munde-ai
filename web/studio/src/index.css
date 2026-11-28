@@ -140,3 +140,31 @@ select:focus-visible,
 .blink-eye{transform-box:fill-box;transform-origin:center;animation:eye-blink 3.3s ease-in-out infinite}.focus-rays{animation:dash-flow 1.8s linear infinite}.moon-drift{animation:moon-drift 3.4s ease-in-out infinite alternate}.time-mark{animation:time-mark 1.8s ease-in-out infinite}.severity-marker{animation:severity-range 3.4s ease-in-out infinite alternate}
 @keyframes head-wave{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.45);opacity:.12}}@keyframes muscle-tension{50%{transform:scale(.86,1.10)}}@keyframes fluid-level{from{transform:translateY(0)}to{transform:translateY(36px)}}@keyframes water-drop{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(31px);opacity:0}}@keyframes eye-blink{0%,78%,94%,100%{transform:scaleY(1)}85%{transform:scaleY(.14)}}@keyframes dash-flow{to{stroke-dashoffset:-18}}@keyframes moon-drift{to{transform:translateY(5px)}}@keyframes time-mark{50%{opacity:.25}}@keyframes severity-range{from{transform:translateX(-66px)}to{transform:translateX(66px)}}
 @media(prefers-reduced-motion:reduce){.mechanism-art *{animation:none!important}}
+
+.anatomy-stage {position:relative;width:100%;}
+.anatomy-surface {position:absolute;inset:0;pointer-events:none;visibility:hidden;}
+.anatomy-surface.ready {position:relative;visibility:visible;pointer-events:auto;height:clamp(310px,48vh,495px);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 39%,#faf8eb,#e7eee5 70%,#dce8df);}
+.anatomy-surface canvas {display:block;width:100%;height:100%;cursor:pointer;}
+.organ-label {position:absolute;top:0;left:0;pointer-events:none;border:1px solid #cedbd2;background:#fbfcf8e8;border-radius:18px;padding:4px 12px;color:#284c41;font:600 14px/1.5 system-ui;white-space:nowrap;}
+
+.beat-gallery{position:relative;isolation:isolate;min-width:0}
+.beat-panel:empty{display:none}
+.care-pictures{margin:10px 0 0;background:#fcfcf7;border:1px solid #d6e2d6;border-radius:20px;padding:14px;color:#23483f}
+.care-pictures h3{margin:0 0 10px;font:600 15px/1.25 system-ui}
+.picture-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:8px;align-items:start}
+.picture{margin:0;min-width:0;display:grid;justify-items:center;gap:5px;animation:picture-in .30s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--order)*34ms)}
+.picture span{position:relative;display:block;width:min(100%,78px)}
+.picture img{display:block;border-radius:15px;width:100%;height:auto;aspect-ratio:1}
+.picture figcaption{font:600 13px/1.35 system-ui;text-align:center;overflow-wrap:anywhere}
+.picture figcaption strong{display:block;color:#275c51;font-variant-numeric:tabular-nums}
+.picture.avoid img{filter:saturate(.4);opacity:.78}
+.picture.avoid span:after{content:'';position:absolute;top:50%;left:7%;height:3px;width:86%;border-radius:4px;transform:rotate(-45deg);background:#9b5145;box-shadow:0 0 0 1px #fffc}
+.beat-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.beat-arrow-path{fill:none;stroke:#397867;stroke-width:2.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:beat-arrow .28s ease-out both}
+.beat-diagram{margin:8px auto;max-width:280px}
+@keyframes picture-in{from{transform:translateY(11px) scale(.94)}to{transform:none}}
+@keyframes beat-arrow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.beat-frozen *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.picture,.beat-arrow-path{animation:none}}
+
+.reminder-picture{display:inline-flex;position:relative;align-items:center;justify-content:center}.reminder-picture img{display:block;border-radius:8px}.reminder-picture.crossed:after{content:'';position:absolute;inset:50% 0 auto;height:3px;background:#9b5145;transform:rotate(-45deg)}

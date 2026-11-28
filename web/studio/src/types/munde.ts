@@ -59,6 +59,9 @@ export type FocusZone =
   | 'arms';
 
 export interface StepItem {
+  sourceIcon?: string;
+  picture?: string;
+  mode?: string;
   icon: StepIconType;
   caption: string;
 }

@@ -71,8 +71,42 @@ export interface UiCopy {
   suicideSpoken: (name: string, num: string) => string;
 }
 
+const HINDI_HELPLINE_NAMES: Record<string, string> = {
+  'Tele-MANAS': 'टेली-मानस',
+  'Samaritans': 'समैरिटन्स',
+  '988 Lifeline': '988 लाइफ़लाइन',
+  'Crisis Helpline': 'संकट हेल्पलाइन',
+};
+
 const UI_COPY_MAP: Record<string, UiCopy> = {
   hi: {
+    tagline: 'आपका पहला स्वास्थ्य साथी',
+    talkToMunde: 'मुंडे से बात करें',
+    holdToTalk: 'दबाकर बोलें',
+    releaseToSend: 'भेजने के लिए छोड़ें',
+    tapToSpeak: 'बोलने के लिए टैप करें',
+    listening: 'सुन रहा हूँ…',
+    thinking: 'सोच रहा हूँ…',
+    speaking: 'मुंडे बोल रहा है',
+    disclaimer: 'यह स्वास्थ्य संबंधी जानकारी है, चिकित्सीय निदान नहीं।',
+    greeting: 'नमस्ते, मैं मुंडे हूँ, आपका पहला स्वास्थ्य साथी। बताइए, क्या परेशानी है?',
+    unclearSpeech: 'एक बार फिर बोलिए, ठीक से सुनाई नहीं दिया।',
+    tapBodyPrompt: 'दर्द कहाँ है? उस जगह पर टैप करें।',
+    mundeRemembers: 'मुंडे को याद है',
+    forget: 'भूल जाइए',
+    callNow: 'अभी कॉल करें',
+    helplineCall: 'मदद के लिए कॉल करें',
+    imSafeBack: 'वापस जाइए',
+    returningGreeting: (complaint, reading) =>
+      reading
+        ? `नमस्ते। पिछली बार आपने ${complaint} की रीडिंग ${reading} बताई थी। अब कैसा महसूस कर रहे हैं?`
+        : `नमस्ते। पिछली बार आपने ${complaint} के बारे में बताया था। अब कैसा महसूस कर रहे हैं?`,
+    emergencySpoken: (num) =>
+      `अभी ${num} पर कॉल करें या तुरंत अस्पताल जाएँ। यह आपात स्थिति हो सकती है।`,
+    suicideSpoken: (name, num) =>
+      `आप अकेले नहीं हैं। मदद के लिए अभी ${HINDI_HELPLINE_NAMES[name] ?? name} के नंबर ${num} पर कॉल करें।`,
+  },
+  hinglish: {
     tagline: 'Aapka pehla health partner',
     talkToMunde: 'Munde se baat karein',
     holdToTalk: 'Dabakar boliye',
@@ -238,7 +272,6 @@ const UI_COPY_MAP: Record<string, UiCopy> = {
 
 export function getUiCopy(langCode: string): UiCopy {
   const base = langCode.toLowerCase().split('-')[0];
-  if (langCode === 'en-IN') return UI_COPY_MAP.hi;
   return UI_COPY_MAP[base] || UI_COPY_MAP.hi;
 }
 

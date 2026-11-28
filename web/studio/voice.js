@@ -1,13 +1,14 @@
-// Each visitor gets a short-lived, signed LiveKit room from the same-origin Munde API.
+import {audibleBeats} from './src/lib/audible-beat';
+ // Each visitor gets a short-lived, signed LiveKit room from the same-origin Munde API.
 const endpoint = name => new URL('api/' + name, document.baseURI);
-async function json(name, payload) {
-  const res = await fetch(endpoint(name), payload ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)} : {});
+async function json(name, payload, signal) {
+  const res = await fetch(endpoint(name), payload ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload),signal} : {});
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Voice service unavailable');
   return data;
 }
 export const checkMode = () => json('health');
-export const demoReply = (text,lang) => json('demo',{text,lang});
+export const demoReply = (text,lang,topic,signal) => json('demo',{text,lang,topic},signal);
 async function proof(token) {
   const encoder = new TextEncoder();
   for (let i=0; i<2000000; i++) {
@@ -17,26 +18,28 @@ async function proof(token) {
   throw new Error('Connection check expired. Please try again.');
 }
 export async function connect({lang, microphone, signal, onEvent, onCaption, onStatus, onClose, memory}) {
+  const beatOutput = audibleBeats(onEvent);
   const LK = window.LivekitClient;
   const room = new LK.Room({singlePeerConnection:false,adaptiveStream:true});
-  let ended=false, admission, deadline, track, audio, readyTimer, agentReady=false, settleReady;
+  let agentIdentity="munde";
+  let ended=false, admission, deadline, track, audio, readyTimer, probeTimer, agentReady=false, settleReady;
   const ready=new Promise(resolve=>{settleReady=resolve;});
   onStatus('connecting');
   const capture = microphone ? navigator.mediaDevices?.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).catch(()=>null) : null;
   async function close() {
     if (ended) return;
-    ended=true; clearTimeout(deadline);clearTimeout(readyTimer);settleReady(false);
+    ended=true; clearTimeout(deadline);clearTimeout(readyTimer);clearInterval(probeTimer);settleReady(false);
     signal.removeEventListener('abort',close);
     window.removeEventListener('pagehide',close);
     track?.stop(); Promise.resolve(capture).then(s=>s?.getTracks().forEach(t=>t.stop()));
-    audio?.remove(); release(); onClose(); await room.disconnect();
+    beatOutput.close();audio?.remove(); release(); onClose(); await room.disconnect();
   }
   function agentJoined(){
     if(ended)return;
-    agentReady=true;clearTimeout(readyTimer);settleReady(true);
+    agentReady=true;clearTimeout(readyTimer);clearInterval(probeTimer);settleReady(true);
   }
   function sendMemory(){
-    room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(memory())),{reliable:true,topic:'munde.memory',destinationIdentities:['munde']}).catch(()=>{});
+    room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify({...memory(),input:microphone?"voice":"text"})),{reliable:true,topic:'munde.memory',destinationIdentities:[agentIdentity]}).catch(()=>{});
   }
   function release() {
     if (!admission) return;
@@ -51,28 +54,37 @@ export async function connect({lang, microphone, signal, onEvent, onCaption, onS
     signal.throwIfAborted();
     admission=await json('token',{token,solution,lang});
     signal.throwIfAborted();
+    if(admission.room.startsWith('munde-dev-'))agentIdentity='munde-dev';
     const E=LK.RoomEvent;
     room.on(E.TrackSubscribed,(t,_pub,p)=>{
-      if (!ended && p.identity==='munde' && t.kind==='audio') {
-        agentJoined();sendMemory();audio=t.attach(); audio.id='munde-audio'; document.body.append(audio);
+      if (!ended && p.identity===agentIdentity && t.kind==='audio') {
+        if(microphone)agentJoined();
+        sendMemory();audio=t.attach(); audio.id='munde-audio'; document.body.append(audio);beatOutput.attach(audio.srcObject);
       }
     });
-    room.on(E.ActiveSpeakersChanged,sp=>{if(!ended && agentReady) onStatus(sp.some(p=>p.identity==='munde')?'speaking':'listening');});
+    room.on(E.ActiveSpeakersChanged,sp=>{if(!ended && agentReady) onStatus(sp.some(p=>p.identity===agentIdentity)?'speaking':'listening');});
     room.on(E.DataReceived,(bytes,p,_kind,topic)=>{
-      if(ended || topic!=='munde.scene' || p?.identity!=='munde') return;
+      if(ended || topic!=='munde.scene' || p?.identity!==agentIdentity) return;
       const msg=JSON.parse(new TextDecoder().decode(bytes));
       agentJoined();
       if(msg.type==='hello')sendMemory();
-      else onEvent(msg);
+      else beatOutput.event(msg);
     });
     room.registerTextStreamHandler('lk.transcription',async (reader,p)=>{
-      let line=''; for await(const part of reader){line+=part;if(!ended) onCaption(line,p.identity==='munde');}
+      let line=''; for await(const part of reader){line+=part;if(!ended) onCaption(line,p.identity===agentIdentity);}
     });
-    room.on(E.ParticipantDisconnected,p=>{if(p.identity==='munde') void close();});
+    room.on(E.ParticipantDisconnected,p=>{if(p.identity===agentIdentity) void close();});
     room.on(E.Disconnected,close);
     await room.connect(admission.url,admission.token);
     signal.throwIfAborted(); await room.startAudio();
-    if(!agentReady)readyTimer=setTimeout(()=>settleReady(false),20000);
+    if(!agentReady){
+      // On a cold worker the audio track and the text-stream handler become ready at different times.
+      const ping=()=>{if(room.remoteParticipants.has(agentIdentity))room.localParticipant.publishData(
+        new Uint8Array(0),{reliable:true,topic:'munde.ready',destinationIdentities:[agentIdentity]}).catch(()=>{});};
+      readyTimer=setTimeout(()=>settleReady(false),45000);
+      probeTimer=setInterval(ping,1500);
+      ping();
+    }
     deadline=setTimeout(close,Math.max(0,admission.deadline-Date.now()));
     const stream=await capture;
     signal.throwIfAborted();

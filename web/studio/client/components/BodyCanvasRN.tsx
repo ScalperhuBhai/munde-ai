@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import {labelRegion} from '../../src/lib/body-labels';
 import type { BodyRegion, EffectType, FocusZone, VitalReading } from '../../src/types/munde';
 import { FONT_FAMILY, MUNDE_COLORS } from '../theme/styles';
 
 interface BodyCanvasRNProps {
+  lang?: string;
   regions: BodyRegion[];
   focus: FocusZone;
   effect: EffectType | null;
@@ -159,6 +161,7 @@ const SCULPTED_HEAD_PATH = `
 `;
 
 export function BodyCanvasRN({
+  lang = "en",
   regions,
   focus,
   effect,
@@ -190,6 +193,7 @@ export function BodyCanvasRN({
   const showSugar = effect === 'sugar';
 
   useEffect(() => {
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const el = breathingGroupRef.current;
     if (!el || typeof el.animate !== 'function') return;
     const anim = el.animate(
@@ -204,6 +208,7 @@ export function BodyCanvasRN({
   }, [effect]);
 
   useEffect(() => {
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const heart = heartRef.current;
     const arteries = arteriesRef.current;
     const anims: Animation[] = [];
@@ -241,6 +246,7 @@ export function BodyCanvasRN({
   }, [showPressureOrArteries, effect, effectLevel]);
 
   useEffect(() => {
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const el = lungsRef.current;
     if (!el || !showLungs || typeof el.animate !== 'function') return;
     const anim = el.animate(
@@ -255,6 +261,7 @@ export function BodyCanvasRN({
   }, [showLungs]);
 
   useEffect(() => {
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const el = feverAuraRef.current;
     if (!el || !showFever || typeof el.animate !== 'function') return;
     const anim = el.animate(
@@ -269,6 +276,7 @@ export function BodyCanvasRN({
   }, [showFever]);
 
   useEffect(() => {
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const el = acidWaveRef.current;
     if (!el || !showAcid || typeof el.animate !== 'function') return;
     const anim = el.animate(
@@ -283,6 +291,7 @@ export function BodyCanvasRN({
   }, [showAcid]);
 
   useEffect(() => {
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const el = sugarGroupRef.current;
     if (!el || !showSugar || typeof el.animate !== 'function') return;
     const anim = el.animate(
@@ -297,6 +306,7 @@ export function BodyCanvasRN({
   }, [showSugar]);
 
   useEffect(() => {
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const container = pulseRingsRef.current;
     if (!container) return;
     const rings = Array.from(container.querySelectorAll<SVGEllipseElement>('[data-pulse-ring="true"]'));
@@ -319,6 +329,7 @@ export function BodyCanvasRN({
   }, [regions, effect, effectLevel]);
 
   useEffect(() => {
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const arc = gaugeArcRef.current;
     if (!arc || !reading || typeof arc.animate !== 'function') return;
     const ratio =
@@ -356,7 +367,11 @@ export function BodyCanvasRN({
     Boolean(primaryPointRegion?.startsWith('left_')) ||
     Boolean(primaryPointRegion?.startsWith('right_'));
 
-  const activeRegionLabel = hoveredRegion || primaryCoord?.label || null;
+  function localizedRegion(region: string) {
+    const canonical=region.replace(/^(left|right)_(.+)$/,'$2_$1');
+    return labelRegion(canonical,lang);
+  }
+  const activeRegionLabel = hoveredRegion || (primaryPointRegion && localizedRegion(primaryPointRegion));
 
   return (
     <View style={styles.stageWrap}>
@@ -378,7 +393,7 @@ export function BodyCanvasRN({
       )}
 
       {/* Ask-Body-Tap Prompt */}
-      {askBodyTap && (
+      {askBodyTap && Boolean(askBodyTapCaption) && (
         <View style={styles.tapBanner}>
           <Text style={styles.tapBannerText}>{askBodyTapCaption}</Text>
         </View>
@@ -497,7 +512,7 @@ export function BodyCanvasRN({
 
           <g
             style={{
-              transform: FOCUS_TRANSFORMS[focus] || FOCUS_TRANSFORMS.full,
+              transform: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : FOCUS_TRANSFORMS[focus] || FOCUS_TRANSFORMS.full,
               transformOrigin: '150px 245px',
               transition: 'transform 660ms cubic-bezier(0.16, 1, 0.3, 1)',
             }}
@@ -736,6 +751,8 @@ export function BodyCanvasRN({
               })}
             </g>
 
+            {Object.entries({...REGION_COORDS,whole_body:{cx:150,cy:245},arteries:{cx:150,cy:152}}).map(([id,c])=>
+              <circle key={'anchor-'+id} data-anchor={id} cx={c.cx} cy={c.cy} r={1} fill="none" pointerEvents="none"/>)}
             {/* Interactive Touch & Hover Hit Zones */}
             {TAPPABLE_REGIONS.map((reg) => {
               const coord = REGION_COORDS[reg];
@@ -753,8 +770,8 @@ export function BodyCanvasRN({
                   style={{ cursor: 'pointer' }}
                   role="button"
                   tabIndex={0}
-                  aria-label={`Select ${coord.label}`}
-                  onMouseEnter={() => setHoveredRegion(coord.label)}
+                  aria-label={localizedRegion(reg)}
+                  onMouseEnter={() => setHoveredRegion(localizedRegion(reg))}
                   onMouseLeave={() => setHoveredRegion(null)}
                   onClick={() => onRegionTap(reg)}
                   onKeyDown={(e) => {

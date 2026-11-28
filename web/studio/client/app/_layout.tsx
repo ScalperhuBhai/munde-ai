@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { FloatingTabBar } from '../components/FloatingTabBar';
+import { StudioHeader } from '../components/StudioHeader';
 import { RedFlagOverlayRN } from '../components/RedFlagOverlayRN';
 import { MundeProvider, useMunde } from '../context/MundeContext';
 import { FONT_FAMILY, layoutStyles, MUNDE_COLORS } from '../theme/styles';
@@ -19,6 +19,7 @@ function ActiveRouteContent() {
     uiCopy,
     isRtl,
     scene,
+    mode,
     redFlagSpoken,
     voiceLevel,
     callActive,
@@ -59,8 +60,9 @@ function ActiveRouteContent() {
   };
 
   return (
-    <View style={layoutStyles.rootShell}>
-      {renderScreen()}
+    <div className="studio-shell"><StudioHeader/>
+      {mode === 'demo' && <div className="demo-banner">Demo mode — add your own keys for live voice (see README)</div>}
+      <div className={route==='/'?'studio-route':'studio-subroute'} key={route}>{renderScreen()}</div>
 
       {/* Subtle Toast Notification */}
       {toastMessage ? (
@@ -71,17 +73,6 @@ function ActiveRouteContent() {
         </View>
       ) : null}
 
-      {/* Floating Glass Dock with the SINGLE Middle-Bottom Mic Orb */}
-      <FloatingTabBar
-        activeRoute={route}
-        isRtl={isRtl}
-        phase={phase}
-        voiceLevel={voiceLevel}
-        micLabel={micLabel}
-        onNavigate={navigate}
-        onMicPress={handleCenterMicPress}
-      />
-
       {/* Global Emergency / Crisis Helpline Full-Screen Override */}
       {scene.redFlag && (
         <RedFlagOverlayRN
@@ -90,6 +81,7 @@ function ActiveRouteContent() {
           helplineType={scene.redFlag.helpline_type}
           helplineName={scene.redFlag.helpline_name}
           spokenLine={redFlagSpoken}
+          language={langOption.code}
           callLabel={
             scene.redFlag.helpline_type === 'suicide'
               ? uiCopy.helplineCall
@@ -100,7 +92,7 @@ function ActiveRouteContent() {
           onDismiss={dismissRedFlag}
         />
       )}
-    </View>
+    </div>
   );
 }
 

@@ -1,0 +1,2706 @@
+[
+  {
+    "id": "food.dal",
+    "kind": "food",
+    "en": "Dal",
+    "hi": "दाल",
+    "tags_en": [
+      "dal",
+      "lentils",
+      "daal",
+      "pulses"
+    ],
+    "tags_hi": [
+      "दाल"
+    ],
+    "file": "lib/food.dal.822f09f2aa2e.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.roti",
+    "kind": "food",
+    "en": "Roti",
+    "hi": "रोटी",
+    "tags_en": [
+      "roti",
+      "chapati",
+      "flatbread"
+    ],
+    "tags_hi": [
+      "रोटी"
+    ],
+    "file": "lib/food.roti.ae886582a0e7.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.rice",
+    "kind": "food",
+    "en": "Rice",
+    "hi": "चावल",
+    "tags_en": [
+      "rice",
+      "chawal",
+      "grains"
+    ],
+    "tags_hi": [
+      "चावल"
+    ],
+    "file": "lib/food.rice.f1549bd297e0.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f35a.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.khichdi",
+    "kind": "food",
+    "en": "Khichdi",
+    "hi": "खिचड़ी",
+    "tags_en": [
+      "khichdi",
+      "khichadi",
+      "soft",
+      "meal"
+    ],
+    "tags_hi": [
+      "खिचड़ी"
+    ],
+    "file": "lib/food.khichdi.850eaa0b2598.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.curd",
+    "kind": "food",
+    "en": "Curd",
+    "hi": "दही",
+    "tags_en": [
+      "curd",
+      "dahi",
+      "yogurt",
+      "yoghurt"
+    ],
+    "tags_hi": [
+      "दही"
+    ],
+    "file": "lib/food.curd.c79d7e714ecf.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.banana",
+    "kind": "food",
+    "en": "Banana",
+    "hi": "केला",
+    "tags_en": [
+      "banana",
+      "kela",
+      "fruit"
+    ],
+    "tags_hi": [
+      "केला"
+    ],
+    "file": "lib/food.banana.4242ed006375.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f34c.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.papaya",
+    "kind": "food",
+    "en": "Papaya",
+    "hi": "पपीता",
+    "tags_en": [
+      "papaya",
+      "papita",
+      "fruit"
+    ],
+    "tags_hi": [
+      "पपीता"
+    ],
+    "file": "lib/food.papaya.d4edf49832c9.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.apple",
+    "kind": "food",
+    "en": "Apple",
+    "hi": "सेब",
+    "tags_en": [
+      "apple",
+      "seb",
+      "fruit"
+    ],
+    "tags_hi": [
+      "सेब"
+    ],
+    "file": "lib/food.apple.a8b09a1faebf.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f34e.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.palak",
+    "kind": "food",
+    "en": "Spinach",
+    "hi": "पालक",
+    "tags_en": [
+      "spinach",
+      "palak",
+      "leafy",
+      "greens"
+    ],
+    "tags_hi": [
+      "पालक"
+    ],
+    "file": "lib/food.palak.ba9bab34d4cf.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f96c.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.sprouts",
+    "kind": "food",
+    "en": "Sprouts",
+    "hi": "अंकुरित मूंग",
+    "tags_en": [
+      "sprouts",
+      "moong",
+      "beans"
+    ],
+    "tags_hi": [
+      "अंकुरित मूंग",
+      "अंकुरित",
+      "मूंग"
+    ],
+    "file": "lib/food.sprouts.51a423666bb5.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.oats",
+    "kind": "food",
+    "en": "Oats",
+    "hi": "ओट्स",
+    "tags_en": [
+      "oats",
+      "porridge",
+      "oatmeal"
+    ],
+    "tags_hi": [
+      "ओट्स"
+    ],
+    "file": "lib/food.oats.6d4352e7007f.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.nuts",
+    "kind": "food",
+    "en": "Mixed nuts",
+    "hi": "मेवे",
+    "tags_en": [
+      "mixed nuts",
+      "badam",
+      "unsalted",
+      "nuts"
+    ],
+    "tags_hi": [
+      "मेवे"
+    ],
+    "file": "lib/food.nuts.303fcb3a7d1b.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.light_meal",
+    "kind": "food",
+    "en": "Light meal",
+    "hi": "हल्का भोजन",
+    "tags_en": [
+      "light meal",
+      "khana",
+      "halka",
+      "meal"
+    ],
+    "tags_hi": [
+      "हल्का भोजन",
+      "हल्का",
+      "भोजन"
+    ],
+    "file": "lib/food.light_meal.2f25a84b7c22.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.soup",
+    "kind": "food",
+    "en": "Vegetable soup",
+    "hi": "सब्ज़ी का सूप",
+    "tags_en": [
+      "vegetable soup",
+      "soup",
+      "liquid"
+    ],
+    "tags_hi": [
+      "सब्ज़ी का सूप",
+      "सब्ज़ी",
+      "का",
+      "सूप"
+    ],
+    "file": "lib/food.soup.119809f2a2ce.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f372.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.salad",
+    "kind": "food",
+    "en": "Salad",
+    "hi": "सलाद",
+    "tags_en": [
+      "salad",
+      "vegetables"
+    ],
+    "tags_hi": [
+      "सलाद"
+    ],
+    "file": "lib/food.salad.5ad980908a8e.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f957.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.cucumber",
+    "kind": "food",
+    "en": "Cucumber",
+    "hi": "खीरा",
+    "tags_en": [
+      "cucumber",
+      "kheera"
+    ],
+    "tags_hi": [
+      "खीरा"
+    ],
+    "file": "lib/food.cucumber.102ef917a0fc.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f952.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.carrot",
+    "kind": "food",
+    "en": "Carrot",
+    "hi": "गाजर",
+    "tags_en": [
+      "carrot",
+      "gajar"
+    ],
+    "tags_hi": [
+      "गाजर"
+    ],
+    "file": "lib/food.carrot.08dd0bb47ede.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f955.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.tomato",
+    "kind": "food",
+    "en": "Tomato",
+    "hi": "टमाटर",
+    "tags_en": [
+      "tomato",
+      "tamatar"
+    ],
+    "tags_hi": [
+      "टमाटर"
+    ],
+    "file": "lib/food.tomato.0db8daa3baa9.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f345.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.broccoli",
+    "kind": "food",
+    "en": "Broccoli",
+    "hi": "ब्रोकली",
+    "tags_en": [
+      "broccoli",
+      "green",
+      "vegetable"
+    ],
+    "tags_hi": [
+      "ब्रोकली"
+    ],
+    "file": "lib/food.broccoli.6d054bac11f7.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f966.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.aubergine",
+    "kind": "food",
+    "en": "Aubergine",
+    "hi": "बैंगन",
+    "tags_en": [
+      "aubergine",
+      "baingan",
+      "eggplant"
+    ],
+    "tags_hi": [
+      "बैंगन"
+    ],
+    "file": "lib/food.aubergine.6f19aafe87ec.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f346.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.potato",
+    "kind": "food",
+    "en": "Potato",
+    "hi": "आलू",
+    "tags_en": [
+      "potato",
+      "aloo"
+    ],
+    "tags_hi": [
+      "आलू"
+    ],
+    "file": "lib/food.potato.d84647a7ef1b.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f954.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.sweet_potato",
+    "kind": "food",
+    "en": "Sweet potato",
+    "hi": "शकरकंद",
+    "tags_en": [
+      "sweet potato",
+      "shakarkand"
+    ],
+    "tags_hi": [
+      "शकरकंद"
+    ],
+    "file": "lib/food.sweet_potato.6db101d0a540.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f360.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.corn",
+    "kind": "food",
+    "en": "Corn",
+    "hi": "मक्का",
+    "tags_en": [
+      "corn",
+      "bhutta",
+      "maize"
+    ],
+    "tags_hi": [
+      "मक्का"
+    ],
+    "file": "lib/food.corn.cf05882f6cbc.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f33d.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.peas",
+    "kind": "food",
+    "en": "Peas",
+    "hi": "मटर",
+    "tags_en": [
+      "peas",
+      "matar"
+    ],
+    "tags_hi": [
+      "मटर"
+    ],
+    "file": "lib/food.peas.7b83a454890c.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fadb.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.beans",
+    "kind": "food",
+    "en": "Beans",
+    "hi": "राजमा",
+    "tags_en": [
+      "beans",
+      "rajma",
+      "legume"
+    ],
+    "tags_hi": [
+      "राजमा"
+    ],
+    "file": "lib/food.beans.d608e4b7b495.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fad8.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.garlic",
+    "kind": "food",
+    "en": "Garlic",
+    "hi": "लहसुन",
+    "tags_en": [
+      "garlic",
+      "lahsun"
+    ],
+    "tags_hi": [
+      "लहसुन"
+    ],
+    "file": "lib/food.garlic.d053ac7427cf.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9c4.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.onion",
+    "kind": "food",
+    "en": "Onion",
+    "hi": "प्याज़",
+    "tags_en": [
+      "onion",
+      "pyaz"
+    ],
+    "tags_hi": [
+      "प्याज़"
+    ],
+    "file": "lib/food.onion.faa637874289.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9c5.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.ginger",
+    "kind": "food",
+    "en": "Ginger",
+    "hi": "अदरक",
+    "tags_en": [
+      "ginger",
+      "adrak"
+    ],
+    "tags_hi": [
+      "अदरक"
+    ],
+    "file": "lib/food.ginger.5aabfa231c4c.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fada.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.pepper",
+    "kind": "food",
+    "en": "Bell pepper",
+    "hi": "शिमला मिर्च",
+    "tags_en": [
+      "bell pepper",
+      "capsicum"
+    ],
+    "tags_hi": [
+      "शिमला मिर्च",
+      "शिमला",
+      "मिर्च"
+    ],
+    "file": "lib/food.pepper.cfcaa45685e9.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fad1.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.avocado",
+    "kind": "food",
+    "en": "Avocado",
+    "hi": "एवोकाडो",
+    "tags_en": [
+      "avocado"
+    ],
+    "tags_hi": [
+      "एवोकाडो"
+    ],
+    "file": "lib/food.avocado.2109a286bc8c.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f951.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.pear",
+    "kind": "food",
+    "en": "Pear",
+    "hi": "नाशपाती",
+    "tags_en": [
+      "pear",
+      "nashpati"
+    ],
+    "tags_hi": [
+      "नाशपाती"
+    ],
+    "file": "lib/food.pear.37c2b1cf2a33.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f350.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.orange",
+    "kind": "food",
+    "en": "Orange",
+    "hi": "संतरा",
+    "tags_en": [
+      "orange",
+      "santra",
+      "citrus"
+    ],
+    "tags_hi": [
+      "संतरा"
+    ],
+    "file": "lib/food.orange.9d5775b3596e.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f34a.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.lemon",
+    "kind": "food",
+    "en": "Lemon",
+    "hi": "नींबू",
+    "tags_en": [
+      "lemon",
+      "nimbu"
+    ],
+    "tags_hi": [
+      "नींबू"
+    ],
+    "file": "lib/food.lemon.ae70420d138c.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f34b.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.watermelon",
+    "kind": "food",
+    "en": "Watermelon",
+    "hi": "तरबूज़",
+    "tags_en": [
+      "watermelon",
+      "tarbooz"
+    ],
+    "tags_hi": [
+      "तरबूज़"
+    ],
+    "file": "lib/food.watermelon.d3d8bb18d4fc.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f349.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.grapes",
+    "kind": "food",
+    "en": "Grapes",
+    "hi": "अंगूर",
+    "tags_en": [
+      "grapes",
+      "angoor"
+    ],
+    "tags_hi": [
+      "अंगूर"
+    ],
+    "file": "lib/food.grapes.541d23b20723.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f347.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.melon",
+    "kind": "food",
+    "en": "Melon",
+    "hi": "खरबूजा",
+    "tags_en": [
+      "melon",
+      "kharbuja"
+    ],
+    "tags_hi": [
+      "खरबूजा"
+    ],
+    "file": "lib/food.melon.f716f527d1a8.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f348.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.mango",
+    "kind": "food",
+    "en": "Mango",
+    "hi": "आम",
+    "tags_en": [
+      "mango",
+      "aam"
+    ],
+    "tags_hi": [
+      "आम"
+    ],
+    "file": "lib/food.mango.a29b98ecabf8.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f96d.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.peach",
+    "kind": "food",
+    "en": "Peach",
+    "hi": "आड़ू",
+    "tags_en": [
+      "peach",
+      "aadu"
+    ],
+    "tags_hi": [
+      "आड़ू"
+    ],
+    "file": "lib/food.peach.139d0bb84c87.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f351.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.cherries",
+    "kind": "food",
+    "en": "Cherries",
+    "hi": "चेरी",
+    "tags_en": [
+      "cherries",
+      "cherry"
+    ],
+    "tags_hi": [
+      "चेरी"
+    ],
+    "file": "lib/food.cherries.057152b5fc9e.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f352.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.strawberry",
+    "kind": "food",
+    "en": "Strawberry",
+    "hi": "स्ट्रॉबेरी",
+    "tags_en": [
+      "strawberry",
+      "berry"
+    ],
+    "tags_hi": [
+      "स्ट्रॉबेरी"
+    ],
+    "file": "lib/food.strawberry.4d839ac7362a.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f353.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.blueberries",
+    "kind": "food",
+    "en": "Blueberries",
+    "hi": "ब्लूबेरी",
+    "tags_en": [
+      "blueberries",
+      "berries"
+    ],
+    "tags_hi": [
+      "ब्लूबेरी"
+    ],
+    "file": "lib/food.blueberries.c4ffae863391.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fad0.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.kiwi",
+    "kind": "food",
+    "en": "Kiwi",
+    "hi": "कीवी",
+    "tags_en": [
+      "kiwi",
+      "fruit"
+    ],
+    "tags_hi": [
+      "कीवी"
+    ],
+    "file": "lib/food.kiwi.624d7db56cf8.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f95d.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.pineapple",
+    "kind": "food",
+    "en": "Pineapple",
+    "hi": "अनानास",
+    "tags_en": [
+      "pineapple",
+      "ananas"
+    ],
+    "tags_hi": [
+      "अनानास"
+    ],
+    "file": "lib/food.pineapple.3506b126b063.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f34d.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.coconut",
+    "kind": "food",
+    "en": "Coconut",
+    "hi": "नारियल",
+    "tags_en": [
+      "coconut",
+      "nariyal"
+    ],
+    "tags_hi": [
+      "नारियल"
+    ],
+    "file": "lib/food.coconut.66c6bfc57594.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f965.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.peanuts",
+    "kind": "food",
+    "en": "Peanuts",
+    "hi": "मूंगफली",
+    "tags_en": [
+      "peanuts",
+      "moongfali"
+    ],
+    "tags_hi": [
+      "मूंगफली"
+    ],
+    "file": "lib/food.peanuts.63bbabb79ca4.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f95c.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.egg",
+    "kind": "food",
+    "en": "Egg",
+    "hi": "अंडा",
+    "tags_en": [
+      "egg",
+      "anda",
+      "protein"
+    ],
+    "tags_hi": [
+      "अंडा"
+    ],
+    "file": "lib/food.egg.2508fa08fe43.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f95a.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.fish",
+    "kind": "food",
+    "en": "Fish",
+    "hi": "मछली",
+    "tags_en": [
+      "fish",
+      "machhli",
+      "protein"
+    ],
+    "tags_hi": [
+      "मछली"
+    ],
+    "file": "lib/food.fish.80fdb7038cab.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f41f.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.bread",
+    "kind": "food",
+    "en": "Bread",
+    "hi": "ब्रेड",
+    "tags_en": [
+      "bread",
+      "toast",
+      "wholegrain"
+    ],
+    "tags_hi": [
+      "ब्रेड"
+    ],
+    "file": "lib/food.bread.8f332e658068.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f35e.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.tofu",
+    "kind": "food",
+    "en": "Tofu",
+    "hi": "टोफू",
+    "tags_en": [
+      "tofu",
+      "soy",
+      "bean",
+      "curd"
+    ],
+    "tags_hi": [
+      "टोफू"
+    ],
+    "file": "lib/food.tofu.9e831f8705bc.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.paneer",
+    "kind": "food",
+    "en": "Paneer",
+    "hi": "पनीर",
+    "tags_en": [
+      "paneer",
+      "cottage",
+      "cheese"
+    ],
+    "tags_hi": [
+      "पनीर"
+    ],
+    "file": "lib/food.paneer.2c14e9d20fe7.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.millet",
+    "kind": "food",
+    "en": "Millet",
+    "hi": "बाजरा",
+    "tags_en": [
+      "millet",
+      "bajra",
+      "ragi",
+      "jowar"
+    ],
+    "tags_hi": [
+      "बाजरा"
+    ],
+    "file": "lib/food.millet.10168e125a2d.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.daliya",
+    "kind": "food",
+    "en": "Broken wheat",
+    "hi": "दलिया",
+    "tags_en": [
+      "broken wheat",
+      "dalia",
+      "porridge"
+    ],
+    "tags_hi": [
+      "दलिया"
+    ],
+    "file": "lib/food.daliya.ec38f9b81e3d.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.idli",
+    "kind": "food",
+    "en": "Idli",
+    "hi": "इडली",
+    "tags_en": [
+      "idli",
+      "steamed",
+      "rice",
+      "cakes"
+    ],
+    "tags_hi": [
+      "इडली"
+    ],
+    "file": "lib/food.idli.e323c146e0f8.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.chickpeas",
+    "kind": "food",
+    "en": "Chickpeas",
+    "hi": "चना",
+    "tags_en": [
+      "chickpeas",
+      "chana"
+    ],
+    "tags_hi": [
+      "चना"
+    ],
+    "file": "lib/food.chickpeas.c88ab5520e4a.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "food.chilli",
+    "kind": "food",
+    "en": "Chilli",
+    "hi": "मिर्च",
+    "tags_en": [
+      "chilli",
+      "mirch",
+      "spicy",
+      "food"
+    ],
+    "tags_hi": [
+      "मिर्च"
+    ],
+    "file": "lib/food.chilli.eb48550100d0.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f336.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "drink.water",
+    "kind": "drink",
+    "en": "Water",
+    "hi": "पानी",
+    "tags_en": [
+      "water",
+      "pani",
+      "paani",
+      "hydration",
+      "fluids",
+      "sip"
+    ],
+    "tags_hi": [
+      "पानी"
+    ],
+    "file": "lib/drink.water.30ce8ffb1069.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "drink.buttermilk",
+    "kind": "drink",
+    "en": "Buttermilk",
+    "hi": "छाछ",
+    "tags_en": [
+      "buttermilk",
+      "chaas",
+      "chhach"
+    ],
+    "tags_hi": [
+      "छाछ"
+    ],
+    "file": "lib/drink.buttermilk.251993da91e7.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "drink.coconut_water",
+    "kind": "drink",
+    "en": "Coconut water",
+    "hi": "नारियल पानी",
+    "tags_en": [
+      "coconut water",
+      "nariyal",
+      "pani"
+    ],
+    "tags_hi": [
+      "नारियल पानी",
+      "नारियल",
+      "पानी"
+    ],
+    "file": "lib/drink.coconut_water.90d6fb6d1597.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "drink.ors",
+    "kind": "drink",
+    "en": "ORS",
+    "hi": "ओआरएस",
+    "tags_en": [
+      "ors",
+      "oral",
+      "rehydration",
+      "solution",
+      "electrolyte"
+    ],
+    "tags_hi": [
+      "ओआरएस"
+    ],
+    "file": "lib/drink.ors.888c60c75a3e.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "drink.lemon_water",
+    "kind": "drink",
+    "en": "Lemon water",
+    "hi": "नींबू पानी",
+    "tags_en": [
+      "lemon water",
+      "nimbu",
+      "paani"
+    ],
+    "tags_hi": [
+      "नींबू पानी",
+      "नींबू",
+      "पानी"
+    ],
+    "file": "lib/drink.lemon_water.ad70d72dbdde.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "drink.turmeric_milk",
+    "kind": "drink",
+    "en": "Turmeric milk",
+    "hi": "हल्दी दूध",
+    "tags_en": [
+      "turmeric milk",
+      "haldi",
+      "doodh"
+    ],
+    "tags_hi": [
+      "हल्दी दूध",
+      "हल्दी",
+      "दूध"
+    ],
+    "file": "lib/drink.turmeric_milk.d34c41b3b9c3.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "drink.ginger_tea",
+    "kind": "drink",
+    "en": "Ginger tea",
+    "hi": "अदरक की चाय",
+    "tags_en": [
+      "ginger tea",
+      "adrak",
+      "chai"
+    ],
+    "tags_hi": [
+      "अदरक की चाय",
+      "अदरक",
+      "की",
+      "चाय"
+    ],
+    "file": "lib/drink.ginger_tea.d5f908063d31.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "drink.milk",
+    "kind": "drink",
+    "en": "Milk",
+    "hi": "दूध",
+    "tags_en": [
+      "milk",
+      "doodh"
+    ],
+    "tags_hi": [
+      "दूध"
+    ],
+    "file": "lib/drink.milk.b12577f282da.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f95b.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "drink.warm_water",
+    "kind": "drink",
+    "en": "Warm water",
+    "hi": "गुनगुना पानी",
+    "tags_en": [
+      "warm water",
+      "gunguna",
+      "pani"
+    ],
+    "tags_hi": [
+      "गुनगुना पानी",
+      "गुनगुना",
+      "पानी"
+    ],
+    "file": "lib/drink.warm_water.d9153e2a6513.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "drink.tea",
+    "kind": "drink",
+    "en": "Tea",
+    "hi": "चाय",
+    "tags_en": [
+      "tea",
+      "chai"
+    ],
+    "tags_hi": [
+      "चाय"
+    ],
+    "file": "lib/drink.tea.fd3df6a69a1e.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f375.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.fried",
+    "kind": "avoid",
+    "en": "Fried food",
+    "hi": "तला खाना",
+    "tags_en": [
+      "fried food",
+      "chips",
+      "fries",
+      "fried",
+      "oily",
+      "tala"
+    ],
+    "tags_hi": [
+      "तला खाना",
+      "तला",
+      "खाना"
+    ],
+    "file": "lib/avoid.fried.1a4ff56caa22.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f35f.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.sweets",
+    "kind": "avoid",
+    "en": "Sweets",
+    "hi": "मिठाई",
+    "tags_en": [
+      "sweets",
+      "mithai",
+      "sugar",
+      "candy"
+    ],
+    "tags_hi": [
+      "मिठाई"
+    ],
+    "file": "lib/avoid.sweets.eac1dacdf122.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f36c.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.salt",
+    "kind": "avoid",
+    "en": "Salt shaker",
+    "hi": "नमकदानी",
+    "tags_en": [
+      "salt shaker",
+      "namak",
+      "sodium",
+      "high",
+      "salt"
+    ],
+    "tags_hi": [
+      "नमकदानी"
+    ],
+    "file": "lib/avoid.salt.c255dab0d2e2.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9c2.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.pickle",
+    "kind": "avoid",
+    "en": "Pickle",
+    "hi": "अचार",
+    "tags_en": [
+      "pickle",
+      "achaar",
+      "achar"
+    ],
+    "tags_hi": [
+      "अचार"
+    ],
+    "file": "lib/avoid.pickle.557dd63f4597.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.cola",
+    "kind": "avoid",
+    "en": "Cola",
+    "hi": "कोला",
+    "tags_en": [
+      "cola",
+      "fizzy",
+      "soda",
+      "soft",
+      "drink"
+    ],
+    "tags_hi": [
+      "कोला"
+    ],
+    "file": "lib/avoid.cola.a9ccf2c08590.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f964.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.alcohol",
+    "kind": "avoid",
+    "en": "Alcohol",
+    "hi": "शराब",
+    "tags_en": [
+      "alcohol",
+      "beer",
+      "liquor",
+      "sharab"
+    ],
+    "tags_hi": [
+      "शराब"
+    ],
+    "file": "lib/avoid.alcohol.4c0ddbe7fb45.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f37a.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.cigarette",
+    "kind": "avoid",
+    "en": "Cigarette",
+    "hi": "सिगरेट",
+    "tags_en": [
+      "cigarette",
+      "smoke",
+      "smoking",
+      "dhumrapan"
+    ],
+    "tags_hi": [
+      "सिगरेट"
+    ],
+    "file": "lib/avoid.cigarette.042fc50f3eed.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6ac.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.tobacco",
+    "kind": "avoid",
+    "en": "Chewing tobacco",
+    "hi": "तंबाकू",
+    "tags_en": [
+      "chewing tobacco",
+      "tambaku",
+      "gutka"
+    ],
+    "tags_hi": [
+      "तंबाकू"
+    ],
+    "file": "lib/avoid.tobacco.1fea73ffc539.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.late_screen",
+    "kind": "avoid",
+    "en": "Late-night screen",
+    "hi": "रात में स्क्रीन",
+    "tags_en": [
+      "late-night screen",
+      "screen",
+      "phone",
+      "at",
+      "bedtime"
+    ],
+    "tags_hi": [
+      "रात में स्क्रीन",
+      "रात",
+      "में",
+      "स्क्रीन"
+    ],
+    "file": "lib/avoid.late_screen.fdf34fe0001f.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.coffee",
+    "kind": "avoid",
+    "en": "Coffee",
+    "hi": "कॉफ़ी",
+    "tags_en": [
+      "coffee",
+      "caffeine",
+      "late"
+    ],
+    "tags_hi": [
+      "कॉफ़ी"
+    ],
+    "file": "lib/avoid.coffee.1d47b768b6bd.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u2615.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.doughnut",
+    "kind": "avoid",
+    "en": "Doughnut",
+    "hi": "डोनट",
+    "tags_en": [
+      "doughnut",
+      "sugary",
+      "donut"
+    ],
+    "tags_hi": [
+      "डोनट"
+    ],
+    "file": "lib/avoid.doughnut.13826da89142.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f369.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.cake",
+    "kind": "avoid",
+    "en": "Cake",
+    "hi": "केक",
+    "tags_en": [
+      "cake",
+      "sugar",
+      "dessert"
+    ],
+    "tags_hi": [
+      "केक"
+    ],
+    "file": "lib/avoid.cake.ff986777ebe3.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f370.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.fast_food",
+    "kind": "avoid",
+    "en": "Fast food",
+    "hi": "फ़ास्ट फ़ूड",
+    "tags_en": [
+      "fast food",
+      "burger"
+    ],
+    "tags_hi": [
+      "फ़ास्ट फ़ूड",
+      "फ़ास्ट",
+      "फ़ूड"
+    ],
+    "file": "lib/avoid.fast_food.3f6cd9ced141.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f354.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.processed_meat",
+    "kind": "avoid",
+    "en": "Processed meat",
+    "hi": "प्रोसेस्ड मांस",
+    "tags_en": [
+      "processed meat",
+      "sausage",
+      "hot",
+      "dog"
+    ],
+    "tags_hi": [
+      "प्रोसेस्ड मांस",
+      "प्रोसेस्ड",
+      "मांस"
+    ],
+    "file": "lib/avoid.processed_meat.01708dff0831.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f32d.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.thermometer",
+    "kind": "object",
+    "en": "Thermometer",
+    "hi": "थर्मामीटर",
+    "tags_en": [
+      "thermometer",
+      "temperature",
+      "tapmaan",
+      "fever"
+    ],
+    "tags_hi": [
+      "थर्मामीटर"
+    ],
+    "file": "lib/obj.thermometer.b13c669acc40.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f321.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.bp_cuff",
+    "kind": "object",
+    "en": "BP cuff",
+    "hi": "बीपी मशीन",
+    "tags_en": [
+      "bp cuff",
+      "blood",
+      "pressure",
+      "recheck",
+      "measure"
+    ],
+    "tags_hi": [
+      "बीपी मशीन",
+      "बीपी",
+      "मशीन"
+    ],
+    "file": "lib/obj.bp_cuff.1973b354ac21.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.glucometer",
+    "kind": "object",
+    "en": "Glucose meter",
+    "hi": "ग्लूकोमीटर",
+    "tags_en": [
+      "glucose meter",
+      "blood",
+      "sugar",
+      "glucose",
+      "check"
+    ],
+    "tags_hi": [
+      "ग्लूकोमीटर"
+    ],
+    "file": "lib/obj.glucometer.d58cf990d5ef.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.ice_pack",
+    "kind": "object",
+    "en": "Cold pack",
+    "hi": "ठंडी पट्टी",
+    "tags_en": [
+      "cold pack",
+      "cold",
+      "compress",
+      "ice",
+      "pack"
+    ],
+    "tags_hi": [
+      "ठंडी पट्टी",
+      "ठंडी",
+      "पट्टी"
+    ],
+    "file": "lib/obj.ice_pack.ebe753b68199.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.hot_water_bag",
+    "kind": "object",
+    "en": "Hot water bag",
+    "hi": "गर्म पानी की थैली",
+    "tags_en": [
+      "hot water bag",
+      "heat",
+      "compress"
+    ],
+    "tags_hi": [
+      "गर्म पानी की थैली",
+      "गर्म",
+      "पानी",
+      "की",
+      "थैली"
+    ],
+    "file": "lib/obj.hot_water_bag.190ac1aab846.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.pillow",
+    "kind": "object",
+    "en": "Pillow",
+    "hi": "तकिया",
+    "tags_en": [
+      "pillow",
+      "takiya"
+    ],
+    "tags_hi": [
+      "तकिया"
+    ],
+    "file": "lib/obj.pillow.dc84452cd491.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.phone_112",
+    "kind": "object",
+    "en": "Call 112",
+    "hi": "112 पर कॉल",
+    "tags_en": [
+      "call 112",
+      "emergency",
+      "call"
+    ],
+    "tags_hi": [
+      "112 पर कॉल",
+      "112",
+      "पर",
+      "कॉल"
+    ],
+    "file": "lib/obj.phone_112.2b8f41070d26.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.doctor",
+    "kind": "object",
+    "en": "Clinician",
+    "hi": "डॉक्टर",
+    "tags_en": [
+      "clinician",
+      "doctor"
+    ],
+    "tags_hi": [
+      "डॉक्टर"
+    ],
+    "file": "lib/obj.doctor.52bb38931d5e.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9d1_200d_2695.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.hospital",
+    "kind": "object",
+    "en": "Hospital",
+    "hi": "अस्पताल",
+    "tags_en": [
+      "hospital",
+      "aspatal",
+      "emergency"
+    ],
+    "tags_hi": [
+      "अस्पताल"
+    ],
+    "file": "lib/obj.hospital.ddc4fbcefefe.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f3e5.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.water_bottle",
+    "kind": "object",
+    "en": "Water bottle",
+    "hi": "पानी की बोतल",
+    "tags_en": [
+      "water bottle",
+      "botal",
+      "hydration"
+    ],
+    "tags_hi": [
+      "पानी की बोतल",
+      "पानी",
+      "की",
+      "बोतल"
+    ],
+    "file": "lib/obj.water_bottle.a6d210c4f548.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.clock",
+    "kind": "object",
+    "en": "Clock",
+    "hi": "घड़ी",
+    "tags_en": [
+      "clock",
+      "time",
+      "duration"
+    ],
+    "tags_hi": [
+      "घड़ी"
+    ],
+    "file": "lib/obj.clock.a5cf6682ee80.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u23f0.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.calendar",
+    "kind": "object",
+    "en": "Calendar",
+    "hi": "कैलेंडर",
+    "tags_en": [
+      "calendar",
+      "days",
+      "record"
+    ],
+    "tags_hi": [
+      "कैलेंडर"
+    ],
+    "file": "lib/obj.calendar.04364ae48f63.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f4c5.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.notebook",
+    "kind": "object",
+    "en": "Notebook",
+    "hi": "डायरी",
+    "tags_en": [
+      "notebook",
+      "log",
+      "readings",
+      "diary"
+    ],
+    "tags_hi": [
+      "डायरी"
+    ],
+    "file": "lib/obj.notebook.1203ce497abe.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f4d3.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.pen",
+    "kind": "object",
+    "en": "Pen",
+    "hi": "कलम",
+    "tags_en": [
+      "pen",
+      "write"
+    ],
+    "tags_hi": [
+      "कलम"
+    ],
+    "file": "lib/obj.pen.c742c83ee8bf.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f58a.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.chair",
+    "kind": "object",
+    "en": "Chair",
+    "hi": "कुर्सी",
+    "tags_en": [
+      "chair",
+      "sit"
+    ],
+    "tags_hi": [
+      "कुर्सी"
+    ],
+    "file": "lib/obj.chair.b2678fe78757.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fa91.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.bed",
+    "kind": "object",
+    "en": "Bed",
+    "hi": "बिस्तर",
+    "tags_en": [
+      "bed",
+      "bistar"
+    ],
+    "tags_hi": [
+      "बिस्तर"
+    ],
+    "file": "lib/obj.bed.6126613fa2ec.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6cf.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.shoes",
+    "kind": "object",
+    "en": "Walking shoe",
+    "hi": "चलने का जूता",
+    "tags_en": [
+      "walking shoe",
+      "shoe",
+      "footwear"
+    ],
+    "tags_hi": [
+      "चलने का जूता",
+      "चलने",
+      "का",
+      "जूता"
+    ],
+    "file": "lib/obj.shoes.d653376d0968.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f45f.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.soap",
+    "kind": "object",
+    "en": "Soap",
+    "hi": "साबुन",
+    "tags_en": [
+      "soap",
+      "sabun",
+      "hand",
+      "washing"
+    ],
+    "tags_hi": [
+      "साबुन"
+    ],
+    "file": "lib/obj.soap.9bc9c9da0eff.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9fc.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.mask",
+    "kind": "object",
+    "en": "Face covering",
+    "hi": "मास्क",
+    "tags_en": [
+      "face covering",
+      "mask"
+    ],
+    "tags_hi": [
+      "मास्क"
+    ],
+    "file": "lib/obj.mask.355fd0343f41.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f637.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.tissue",
+    "kind": "object",
+    "en": "Tissue roll",
+    "hi": "टिशू रोल",
+    "tags_en": [
+      "tissue roll",
+      "tissues"
+    ],
+    "tags_hi": [
+      "टिशू रोल",
+      "टिशू",
+      "रोल"
+    ],
+    "file": "lib/obj.tissue.b4d1c9e0a2e7.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9fb.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.toothbrush",
+    "kind": "object",
+    "en": "Toothbrush",
+    "hi": "टूथब्रश",
+    "tags_en": [
+      "toothbrush",
+      "brush"
+    ],
+    "tags_hi": [
+      "टूथब्रश"
+    ],
+    "file": "lib/obj.toothbrush.311b2ac64706.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1faa5.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.stethoscope",
+    "kind": "object",
+    "en": "Stethoscope",
+    "hi": "स्टेथोस्कोप",
+    "tags_en": [
+      "stethoscope",
+      "listen",
+      "medical"
+    ],
+    "tags_hi": [
+      "स्टेथोस्कोप"
+    ],
+    "file": "lib/obj.stethoscope.f68f53636237.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fa7a.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.scale",
+    "kind": "object",
+    "en": "Weight scale",
+    "hi": "वज़न मशीन",
+    "tags_en": [
+      "weight scale",
+      "weight",
+      "wazan"
+    ],
+    "tags_hi": [
+      "वज़न मशीन",
+      "वज़न",
+      "मशीन"
+    ],
+    "file": "lib/obj.scale.bc784ee7eef0.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.glasses",
+    "kind": "object",
+    "en": "Glasses",
+    "hi": "चश्मा",
+    "tags_en": [
+      "glasses",
+      "chashma",
+      "eyes"
+    ],
+    "tags_hi": [
+      "चश्मा"
+    ],
+    "file": "lib/obj.glasses.0ace6966644f.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f453.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.sunglasses",
+    "kind": "object",
+    "en": "Sunglasses",
+    "hi": "धूप का चश्मा",
+    "tags_en": [
+      "sunglasses",
+      "sun",
+      "glasses"
+    ],
+    "tags_hi": [
+      "धूप का चश्मा",
+      "धूप",
+      "का",
+      "चश्मा"
+    ],
+    "file": "lib/obj.sunglasses.b15d86257ce3.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f576.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.umbrella",
+    "kind": "object",
+    "en": "Umbrella",
+    "hi": "छाता",
+    "tags_en": [
+      "umbrella",
+      "shade",
+      "chhata"
+    ],
+    "tags_hi": [
+      "छाता"
+    ],
+    "file": "lib/obj.umbrella.96c0efce6f8c.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u2602.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.towel",
+    "kind": "object",
+    "en": "Towel",
+    "hi": "तौलिया",
+    "tags_en": [
+      "towel",
+      "tauliya"
+    ],
+    "tags_hi": [
+      "तौलिया"
+    ],
+    "file": "lib/obj.towel.ae542aee7888.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.window",
+    "kind": "object",
+    "en": "Window",
+    "hi": "खिड़की",
+    "tags_en": [
+      "window",
+      "fresh",
+      "air",
+      "light"
+    ],
+    "tags_hi": [
+      "खिड़की"
+    ],
+    "file": "lib/obj.window.d332da2b5673.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fa9f.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.light",
+    "kind": "object",
+    "en": "Lamp",
+    "hi": "दीपक",
+    "tags_en": [
+      "lamp",
+      "light"
+    ],
+    "tags_hi": [
+      "दीपक"
+    ],
+    "file": "lib/obj.light.9356ab60e4ba.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f4a1.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.walk",
+    "kind": "activity",
+    "en": "Walking",
+    "hi": "टहलना",
+    "tags_en": [
+      "walking",
+      "walk",
+      "tahalna",
+      "chalna"
+    ],
+    "tags_hi": [
+      "टहलना"
+    ],
+    "file": "lib/act.walk.dda1d9853e71.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6b6.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.stretch",
+    "kind": "activity",
+    "en": "Stretching",
+    "hi": "स्ट्रेचिंग",
+    "tags_en": [
+      "stretching",
+      "stretch",
+      "gentle",
+      "movement"
+    ],
+    "tags_hi": [
+      "स्ट्रेचिंग"
+    ],
+    "file": "lib/act.stretch.ef080d6876f5.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.yoga",
+    "kind": "activity",
+    "en": "Yoga",
+    "hi": "योग",
+    "tags_en": [
+      "yoga",
+      "yog"
+    ],
+    "tags_hi": [
+      "योग"
+    ],
+    "file": "lib/act.yoga.d211b3904ddb.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9d8.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.deep_breathing",
+    "kind": "activity",
+    "en": "Slow breathing",
+    "hi": "धीमी साँस",
+    "tags_en": [
+      "slow breathing",
+      "deep",
+      "breathing",
+      "saans"
+    ],
+    "tags_hi": [
+      "धीमी साँस",
+      "धीमी",
+      "साँस"
+    ],
+    "file": "lib/act.deep_breathing.caba7f51a1b7.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.leg_raise",
+    "kind": "activity",
+    "en": "Elevate the leg",
+    "hi": "पैर ऊँचा रखना",
+    "tags_en": [
+      "elevate the leg",
+      "leg",
+      "raise",
+      "elevate"
+    ],
+    "tags_hi": [
+      "पैर ऊँचा रखना",
+      "पैर",
+      "ऊँचा",
+      "रखना"
+    ],
+    "file": "lib/act.leg_raise.0d8ee2a3a7ce.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.sleep",
+    "kind": "activity",
+    "en": "Sleep",
+    "hi": "नींद",
+    "tags_en": [
+      "sleep",
+      "sona",
+      "neend",
+      "bedtime"
+    ],
+    "tags_hi": [
+      "नींद"
+    ],
+    "file": "lib/act.sleep.222ff4cf13d1.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6cc.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.rest",
+    "kind": "activity",
+    "en": "Rest",
+    "hi": "आराम",
+    "tags_en": [
+      "rest",
+      "aaram"
+    ],
+    "tags_hi": [
+      "आराम"
+    ],
+    "file": "lib/act.rest.57cc9326366c.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.sit_upright",
+    "kind": "activity",
+    "en": "Sit upright",
+    "hi": "सीधा बैठना",
+    "tags_en": [
+      "sit upright",
+      "baithna",
+      "posture",
+      "upright"
+    ],
+    "tags_hi": [
+      "सीधा बैठना",
+      "सीधा",
+      "बैठना"
+    ],
+    "file": "lib/act.sit_upright.b8ba83a9d1c8.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.sunlight",
+    "kind": "activity",
+    "en": "Daylight",
+    "hi": "दिन की रोशनी",
+    "tags_en": [
+      "daylight",
+      "sunlight",
+      "dhoop"
+    ],
+    "tags_hi": [
+      "दिन की रोशनी",
+      "दिन",
+      "की",
+      "रोशनी"
+    ],
+    "file": "lib/act.sunlight.8d267cbea60a.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f324.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.lie_after_meal",
+    "kind": "activity",
+    "en": "Lying down after eating",
+    "hi": "खाने के बाद लेटना",
+    "tags_en": [
+      "lying down after eating",
+      "lie",
+      "after",
+      "meals"
+    ],
+    "tags_hi": [
+      "खाने के बाद लेटना",
+      "खाने",
+      "के",
+      "बाद",
+      "लेटना"
+    ],
+    "file": "lib/act.lie_after_meal.d9f955a0fc2f.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.swim",
+    "kind": "activity",
+    "en": "Swimming",
+    "hi": "तैरना",
+    "tags_en": [
+      "swimming",
+      "swim",
+      "tairna"
+    ],
+    "tags_hi": [
+      "तैरना"
+    ],
+    "file": "lib/act.swim.d28979c3ecd2.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f3ca.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.cycle",
+    "kind": "activity",
+    "en": "Cycling",
+    "hi": "साइकिल चलाना",
+    "tags_en": [
+      "cycling",
+      "bike",
+      "cycle"
+    ],
+    "tags_hi": [
+      "साइकिल चलाना",
+      "साइकिल",
+      "चलाना"
+    ],
+    "file": "lib/act.cycle.890fbf34ff13.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6b4.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.wash_hands",
+    "kind": "activity",
+    "en": "Wash hands",
+    "hi": "हाथ धोना",
+    "tags_en": [
+      "wash hands",
+      "soap",
+      "hand",
+      "washing"
+    ],
+    "tags_hi": [
+      "हाथ धोना",
+      "हाथ",
+      "धोना"
+    ],
+    "file": "lib/act.wash_hands.c25c6373c30c.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.read",
+    "kind": "activity",
+    "en": "Reading",
+    "hi": "पढ़ना",
+    "tags_en": [
+      "reading",
+      "book",
+      "read"
+    ],
+    "tags_hi": [
+      "पढ़ना"
+    ],
+    "file": "lib/act.read.7f5414a323cc.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f4d6.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.take_break",
+    "kind": "activity",
+    "en": "Take a break",
+    "hi": "विराम लेना",
+    "tags_en": [
+      "take a break",
+      "pause",
+      "break"
+    ],
+    "tags_hi": [
+      "विराम लेना",
+      "विराम",
+      "लेना"
+    ],
+    "file": "lib/act.take_break.54502115199b.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u23f8.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.track",
+    "kind": "activity",
+    "en": "Record readings",
+    "hi": "रीडिंग लिखना",
+    "tags_en": [
+      "record readings",
+      "write",
+      "down",
+      "record"
+    ],
+    "tags_hi": [
+      "रीडिंग लिखना",
+      "रीडिंग",
+      "लिखना"
+    ],
+    "file": "lib/act.track.4fa7696f6d62.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f4dd.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.prescription",
+    "kind": "object",
+    "en": "Prescription",
+    "hi": "पर्ची",
+    "tags_en": [
+      "prescription",
+      "prescribed"
+    ],
+    "tags_hi": [
+      "पर्ची",
+      "पर्चा"
+    ],
+    "file": "lib/obj.prescription.22ff1a2bbfb5.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  }
+]
