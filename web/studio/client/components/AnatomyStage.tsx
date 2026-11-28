@@ -29,7 +29,7 @@ export function AnatomyStage({enabled,body,lang,frozen, ...fallback}){
   },[enabled]);
   useEffect(()=>{instance.current?.apply(body,lang);},[body,lang]);
   useEffect(()=>{instance.current?.freeze(!!frozen);},[ready,body,frozen]);
-  return <div className="anatomy-stage" data-renderer={ready?'3d':'svg'}>
+  return <div className="anatomy-stage" data-renderer={ready?'3d':'svg'} data-region={body?.region} data-effect={body?.effect}>
     {!ready && <BodyCanvasRN {...fallback} lang={lang}/>}
     <div ref={host} className={'anatomy-surface'+(ready?' ready':'')} aria-label={lang==='en'?'Interactive body':'शरीर का मॉडल'} role="img"/>
   </div>;
