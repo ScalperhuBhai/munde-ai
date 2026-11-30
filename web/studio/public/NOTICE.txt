@@ -178,3 +178,5 @@ Anatomy model and visual effects: original Munde AI contributors, MIT (lib/LICEN
 3D rendering: three.js 0.180.0, three.js authors, MIT, https://threejs.org/. License in lib/LICENSE-three.txt.
 
 munde-brain-715.gif — Plate 715, Anatomy of the Human Body, 20th edition (1918), public domain. Source image: https://theodora.com/anatomy/images/image715.gif . Bibliographic record: https://commons.wikimedia.org/wiki/File:Gray715.png . Displayed with a CSS tonal treatment.
+Landing page (index.html, landing-media/): original Munde AI artwork. The portrait, daylight and table photographs are original generated images made for Munde AI; phone and studio previews are screenshots of this app. DM Sans: SIL Open Font License 1.1 (landing-media/FONT-LICENSE.txt).
+Samosa example audio (lib/samosa-*.mp3): original example dialogue produced for Munde AI.

@@ -54,7 +54,7 @@ async function verifyPage(browser, width, lang, renderers) {
   page.on('request', req => requests.push(req.url()));
   await page.addInitScript(voiceFixture);
   try {
-    await page.goto(base);
+    await page.goto(base+'/app.html');
     await page.getByText(banner,{exact:true}).waitFor();
     assert(!requests.some(url=>/renderer-|vendor\/livekit/.test(url)), 'initial load fetched 3D or room code');
     await page.locator('select').selectOption(lang);
@@ -118,7 +118,7 @@ async function silentFallback(browser) {
   const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   try {
     await page.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{value:undefined}));
-    await page.goto(base);
+    await page.goto(base+'/app.html');
     await page.getByText(banner,{exact:true}).waitFor();
     await type(page,'My right knee hurts');
     await page.locator('.anatomy-stage[data-renderer="svg"][data-region="knee_right"]').waitFor();
@@ -136,7 +136,7 @@ async function openaiFallback(browser) {
   try {
     await page.route('**/api/health', r => r.fulfill({json:{ok:true, mode:'demo', openai:{available:true, provider:'openai'}}}));
     await page.route('**/api/openai-live', r => r.fulfill({status:503, json:{error:'OpenAI voice connection unavailable.'}}));
-    await page.goto(base);
+    await page.goto(base+'/app.html');
     await page.getByText('Voice by OpenAI · typing uses the free demo engine',{exact:true}).waitFor();
     await page.locator('.speak-action').click();
     await page.getByText(/^OpenAI voice connection unavailable\. Using the free demo voice\./).waitFor({timeout:30000});

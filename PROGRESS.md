@@ -28,3 +28,8 @@ Deadline: submit by 30 Nov 11:59 pm. Rules: public repo, docker-compose.yml with
 - [x] Screen-by-screen PDF with captions → Telegram
 - [x] Screen recording MP4 of the same walkthrough → Telegram
       Outputs: /root/aws/pdfs/Munde-AI-What-Judges-See.pdf (15 pages) + .mp4 (2:29, 1440x900), both on Telegram; scripts /root/plans/munde-judgeview-20261130. 16 screens, 0 console errors.
+
+## 30 Nov 2026 ~15:00 — owner: "still gonna show the old website? … check live website and compare its new theme website, new working things, live working models and improved version is serving on vixitai.com/munde-ai"
+- [ ] Screenshot live vixitai.com/munde-ai (landing + app.html) vs repo build; list every difference
+- [ ] Port the live theme/landing/studio into the repo (keyless still works, "key not set" for paid voice)
+- [ ] Re-test fresh GitHub clone on AWS, re-make judge PDF + video, Telegram

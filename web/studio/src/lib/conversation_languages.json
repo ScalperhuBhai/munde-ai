@@ -1,0 +1,22 @@
+[
+ ["bn","bn-IN","Bengali","বাংলা","এখনই স্থানীয় জরুরি নম্বরে ফোন করুন অথবা নিকটস্থ হাসপাতালে যান।"],
+ ["mr","mr-IN","Marathi","मराठी","आत्ताच स्थानिक आपत्कालीन सेवांना फोन करा किंवा जवळच्या रुग्णालयात जा."],
+ ["te","te-IN","Telugu","తెలుగు","వెంటనే స్థానిక అత్యవసర సేవలకు ఫోన్ చేయండి లేదా సమీప ఆసుపత్రికి వెళ్లండి."],
+ ["ta","ta-IN","Tamil","தமிழ்","உடனே உள்ளூர் அவசர சேவையை அழைக்கவும் அல்லது அருகிலுள்ள மருத்துவமனைக்குச் செல்லவும்."],
+ ["gu","gu-IN","Gujarati","ગુજરાતી","તરત સ્થાનિક ઇમરજન્સી સેવાને ફોન કરો અથવા નજીકની હોસ્પિટલમાં જાઓ."],
+ ["ur","ur-IN","Urdu","اردو","فوراً مقامی ایمرجنسی سروس کو فون کریں یا قریبی ہسپتال جائیں۔"],
+ ["kn","kn-IN","Kannada","ಕನ್ನಡ","ತಕ್ಷಣ ಸ್ಥಳೀಯ ತುರ್ತು ಸೇವೆಗೆ ಕರೆ ಮಾಡಿ ಅಥವಾ ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ."],
+ ["or","or-IN","Odia","ଓଡ଼ିଆ","ତୁରନ୍ତ ସ୍ଥାନୀୟ ଜରୁରୀ ସେବାକୁ ଫୋନ୍ କରନ୍ତୁ କିମ୍ବା ନିକଟସ୍ଥ ଡାକ୍ତରଖାନାକୁ ଯାଆନ୍ତୁ।"],
+ ["ml","ml-IN","Malayalam","മലയാളം","ഇപ്പോൾ തന്നെ പ്രാദേശിക അടിയന്തര സേവനത്തെ വിളിക്കുക അല്ലെങ്കിൽ അടുത്തുള്ള ആശുപത്രിയിലേക്ക് പോകുക."],
+ ["pa","pa-IN","Punjabi","ਪੰਜਾਬੀ","ਹੁਣੇ ਸਥਾਨਕ ਐਮਰਜੈਂਸੀ ਸੇਵਾ ਨੂੰ ਫ਼ੋਨ ਕਰੋ ਜਾਂ ਨੇੜਲੇ ਹਸਪਤਾਲ ਜਾਓ।"],
+ ["as","as-IN","Assamese","অসমীয়া","এতিয়াই স্থানীয় জৰুৰীকালীন সেৱালৈ ফোন কৰক বা ওচৰৰ চিকিৎসালয়লৈ যাওক।"],
+ ["zh","zh-CN","Mandarin Chinese","普通话","请立即拨打当地急救电话，或马上去最近的医院。"],
+ ["es","es-ES","Spanish","Español","Llama ahora al servicio local de emergencias o ve al hospital más cercano."],
+ ["ar","ar-SA","Arabic","العربية","اتصل الآن بخدمات الطوارئ المحلية أو اذهب فورًا إلى أقرب مستشفى."],
+ ["fr","fr-FR","French","Français","Appelez immédiatement les urgences locales ou rendez-vous à l’hôpital le plus proche."],
+ ["pt","pt-BR","Portuguese","Português","Ligue agora para o serviço de emergência local ou vá ao hospital mais próximo."],
+ ["ru","ru-RU","Russian","Русский","Немедленно вызовите местную скорую помощь или обратитесь в ближайшую больницу."],
+ ["id","id-ID","Indonesian","Bahasa Indonesia","Segera hubungi layanan darurat setempat atau pergi ke rumah sakit terdekat."],
+ ["ja","ja-JP","Japanese","日本語","今すぐ地域の救急サービスに電話するか、最寄りの病院を受診してください。"],
+ ["de","de-DE","German","Deutsch","Rufen Sie sofort den örtlichen Rettungsdienst oder gehen Sie ins nächste Krankenhaus."]
+]

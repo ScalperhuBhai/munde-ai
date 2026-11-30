@@ -4,10 +4,13 @@ import {spokenSentence} from '../../src/lib/captions';
 import {loadCatalog,preloadPictures,legacyBeat} from '../../src/lib/beat-assets';
 import {BeatClock} from '../../src/lib/beat-clock';
 import {spokenTopic} from '../components/SpokenDiagram';
+import {browserLanguage} from '../../browser-language';
+import {heardDetails} from '../../src/lib/heard-scene.mjs';
+import {browserLanguages} from '../../src/lib/lexicon';
 import {deviceVoice} from '../../device-voice';
 import {createContext,useContext,useEffect,useRef,useState} from 'react';
 import {getLanguageOption,getUiCopy} from '../../src/lib/lexicon';
-import {connect,checkMode,demoReply,negotiateOpenAI,endOpenAI} from '../../voice';
+import {connect,checkMode,demoReply,negotiateOpenAI,endOpenAI,modelTurn} from '../../voice';
 import {careEvents} from '../../src/lib/care-events.mjs';
 import examples from '../../examples.json';
 
@@ -23,7 +26,7 @@ function visual(event){
   const focus=/knee|calf|foot|thigh/.test(target)?(target.startsWith('left')?'left_leg':'right_leg'):({head:'head',eyes:'head',lungs:'chest',heart:'heart_arteries',chest:'chest',stomach:'abdomen'})[target]||'full';
   const [bp,diastolic]=String(event.bp||'').split('/').map(Number);
   return {...empty,body:event.regions?.length?{region:event.focus||event.regions[0],effect:event.effect||'highlight',camera:event.focus==='whole_body'?'wide':'focus'}:null,regions,focus,effect:effects.has(event.effect)?event.effect:null,
-    causeCaption:event.cause?.label||'',steps:(event.steps||[]).map(s=>({icon:iconMap[s.icon]||s.icon,sourceIcon:s.icon,picture:s.picture,mode:s.mode,caption:s.label})),
+    causeCaption:event.cause?.label||'',steps:(event.steps||[]).map(s=>({icon:iconMap[s.icon]||s.icon,sourceIcon:s.icon,picture:s.picture,mode:s.mode,cue:s.cue,caption:s.label})),
     reading:bp?{label:'BP',type:'bp',unit:'mmHg',value:bp,secondaryValue:diastolic||undefined}:null};
 }
 // OpenAI voice delegates each care question back to Munde's keyless, checked engine.
@@ -54,33 +57,54 @@ function routeFromHash(){const p=location.hash.slice(1).split('?')[0];return ['/
 
 export function MundeProvider({children}){
   const [route,setRoute]=useState(routeFromHash),[langCode,language]=useState(()=>getLanguageOption(String(read('munde.studio.language','en'))).code);
+  const extended=browserLanguages.has(langCode), uiLang=extended?'en':langCode;
+  const [stageWords,setStageWords]=useState(''),[callerWords,setCallerWords]=useState('');
+  const [heard,setHeard]=useState(null),[replyQuestion,setReplyQuestion]=useState('');
+  const meter=useRef({read:null,input:-Infinity,output:-Infinity});
+  const clearMeter=()=>{meter.current={read:null,input:-Infinity,output:-Infinity};};
   const clock=useRef(new BeatClock());
   const [beat,setBeat]=useState(null);
   const [spokenCue,setSpokenCue]=useState(null);
   const [phase,setPhase]=useState('home'),[scene,setScene]=useState(empty),[liveUserLine,userLine]=useState(''),[mundeCaption,caption]=useState('');
   const [input,setInput]=useState(''),[errorBanner,error]=useState(''),[mode,setMode]=useState('loading'),[callActive,active]=useState(false);
-  const [openai,setOpenai]=useState({available:false}),[openaiCall,setOpenaiCall]=useState(false),openaiReady=useRef(false);
+  const [voiceCall,setVoiceCall]=useState(false);
+  const [provider,setProvider]=useState('classic'),[openaiCall,setOpenaiCall]=useState(false),[openai,setOpenai]=useState({available:false});
+  const classicRequested=new URLSearchParams(location.search).get('voice')==='classic';
+  function noteHealth(h){
+    setProvider(h.voiceProvider==='openai'||h.openai?.available?'openai':'classic');setOpenai(h.openai||{available:false});
+    const mode=h.resting?'resting':h.mode||'voice';
+    setMode(mode);return mode;
+  }
   const [visits,setVisits]=useState(readVisits),[reminders,setReminders]=useState(()=>readRows('munde.studio.care',r=>typeof r.title==='string'));
   const sending=useRef(null), [isSending,setSending]=useState(false);
   const live=useRef(null),opening=useRef(null),generation=useRef(0),urgent=useRef(false),lastScene=useRef(null),lastNotes=useRef([]),listening=useRef(null);
   const navigate=p=>{location.hash=p;setRoute(p);};
   useEffect(()=>{const change=()=>setRoute(routeFromHash());addEventListener('hashchange',change);
-    checkMode().then(h=>{setMode(h.resting?'resting':h.mode||'voice');setOpenai(h.openai||{available:false});openaiReady.current=!!h.openai?.available;}).catch(()=>setMode('offline'));
+    checkMode().then(noteHealth).catch(()=>setMode('offline'));
     return ()=>{removeEventListener('hashchange',change);opening.current?.abort();};},[]);
   useEffect(()=>store('munde.studio.visits',visits),[visits]);
   useEffect(()=>store('munde.studio.care',reminders),[reminders]);
   lastNotes.current=visits.map(v=>v.note).filter(Boolean).slice(0,3).reverse();
+  function callerStage(text){
+    setCallerWords(text);setStageWords('');
+    setBeat(old=>old && !old.withdrawn?{...old,withdrawn:true}:old);
+  }
   function reset(){
-    sending.current=null;setSending(false);setInput('');
+    setCallerWords('');setStageWords('');
+    clearMeter();
+    setReplyQuestion('');setHeard(null);sending.current=null;setSending(false);setInput('');
     clock.current=new BeatClock();setBeat(null);setSpokenCue(null);generation.current++; opening.current?.abort();opening.current=null;live.current=null;urgent.current=false;
     listening.current?.abort();listening.current=null;window.speechSynthesis?.cancel();
     active(false);setOpenaiCall(false);setPhase('home');error('');userLine('');caption('');setScene(empty);lastScene.current=null;
   }
   function accept(e,remember=true){
+    if(urgent.current && e.type!=='red_flag')return;
+    if(['red_flag','clear'].includes(e.type)){setHeard(null);setStageWords('');setCallerWords('');}
     if(e.type==='candidates' && !urgent.current && Array.isArray(e.ids)){
       preloadPictures(e.ids).catch(()=>{});return;
     }
     if(clock.current.accept(e)){
+      setHeard(null);setStageWords('');setCallerWords('');
       const body=e.show.find(s=>s.t==='body');
       setSpokenCue(null);
       setBeat(old=>({...e,body:body||(e.show.some(s=>s.t==='clear')?null:old?.body),frozen:false}));
@@ -88,16 +112,21 @@ export function MundeProvider({children}){
       return;
     }
     if(e.type==='freeze' || e.type==='beat_end'){
-      setBeat(old=>old?.turn===e.turn && (e.type==='freeze'||old.beat===e.beat)?{...old,frozen:true}:old);
+      setBeat(old=>old?.turn===e.turn && (e.type==='freeze'||old.beat===e.beat)?{...old,frozen:true,withdrawn:e.type==='freeze'||old.withdrawn}:old);
       return;
     }
     if(e.type==='red_flag')setBeat(null);
-    if(urgent.current && e.type!=='red_flag')return;
-    if(e.type==='red_flag'){setSpokenCue(null);urgent.current=true;setScene({...empty,redFlag:{message:e.message,number:'112',helpline_type:'emergency'}});caption(e.message);navigate('/');return;}
+    if(e.type==='red_flag'){setSpokenCue(null);urgent.current=true;setScene({...empty,redFlag:{message:e.message,number:extended?'':'112',helpline_type:'emergency'}});caption(e.message);navigate('/');return;}
     if(e.type==='clear'){setBeat(null);lastScene.current=null;setScene(empty);}
     if(e.type==='scene'){
-      lastScene.current=e;setScene(visual(e));
-      if(!e.beat_compat)setBeat(legacyBeat(e));
+      lastScene.current=e;
+      const rendered=visual(e);
+      if(extended)rendered.steps=rendered.steps.map(s=>s.picture?s:{...s,icon:null,sourceIcon:null});
+      setScene(rendered);
+      if(!e.beat_compat){
+        setCallerWords('');setHeard(null);setStageWords('');
+        setBeat(extended && e.steps?.length?{localSteps:true,show:[]}:legacyBeat(e));
+      }
     }
     if(e.type==='listen' && e.regions?.length)setScene(visual(e));
     if(e.type==='remember' && remember && e.note){
@@ -111,66 +140,49 @@ export function MundeProvider({children}){
     if(live.current)return live.current;
     if(opening.current)return null;
     const before=generation.current;
-    let currentMode=mode;
+    let currentMode=mode,currentProvider=provider;
     if(!['voice','browser','demo'].includes(currentMode)){
-      try{const h=await checkMode();currentMode=h.resting?'resting':h.mode||'voice';setMode(currentMode);}
+      try{const h=await checkMode();currentMode=noteHealth(h);currentProvider=h.voiceProvider;}
       catch{currentMode='offline';}
       if(before!==generation.current)return null;
       if(opening.current || live.current)return live.current;
       if(!['voice','browser','demo'].includes(currentMode)){error('Live voice is unavailable. You can try a sample below.');return null;}
     }
+    const usingOpenAI=!!microphone && currentMode==='voice' && currentProvider==='openai' && !classicRequested;
     const controller=new AbortController(), id=++generation.current;
-    clock.current=new BeatClock();setBeat(null);opening.current=controller;urgent.current=false;error('');caption('');setScene(empty);active(true);setPhase('thinking');
+    setOpenaiCall(usingOpenAI);
+    clearMeter();
+    setStageWords('');setCallerWords('');setHeard(null);clock.current=new BeatClock();setBeat(null);opening.current=controller;urgent.current=false;error('');userLine('');caption('');setScene(empty);setVoiceCall(microphone);active(true);setPhase('thinking');
     try{
-      if(currentMode==='voice'){
+      if(currentMode==='voice' && !extended && !usingOpenAI){
         setPhase('connecting');
         await loadVoiceSdk();
         controller.signal.throwIfAborted();
       }
-      const closed=()=>{if(id===generation.current){live.current=null;opening.current=null;setBeat(null);setSpokenCue(null);setOpenaiCall(false);active(false);setPhase('ready');}};
-      // Keep the OpenAI fallback notice visible if the demo voice reports a later problem.
-      let fallbackNote='';
-      const callbacks={onError:(m:string)=>error(fallbackNote&&m?fallbackNote+' '+m:m),lang:langCode,microphone,signal:controller.signal,
+      const adapter=usingOpenAI?(await import('../../openai-live')).openaiLive:
+        extended?browserLanguage:currentMode==='voice'?connect:deviceVoice;
+      controller.signal.throwIfAborted();
+      const c=await adapter({localDemo:currentMode==='demo',onError:s=>{if(id===generation.current)error(s);},locale:getLanguageOption(langCode).bcp47,lang:langCode,microphone,signal:controller.signal,
+        negotiate:negotiateOpenAI,endSession:endOpenAI,delegateCare:modelTurn,
+        onMeter:read=>{if(id===generation.current)meter.current.read=read;},
+        onSpokenWords:s=>{if(id===generation.current&&!urgent.current)setStageWords(s);},
+        onActivity:side=>{if(id===generation.current&&!urgent.current)meter.current[side]=performance.now();},
         memory:()=>({notes:lastNotes.current,scene:visits[0]?.raw||null}),
         onEvent:e=>{if(id===generation.current)accept(e);},
         onStatus:p=>{if(id===generation.current)setPhase(p);},
         onCaption:(s,assistant)=>{
           if(id!==generation.current||urgent.current)return;
-          if(assistant)caption(spokenSentence(s));else userLine(s);
+          if(assistant){if(!extended)setStageWords(s);setCallerWords('');setHeard(null);setReplyQuestion(extended?'':spokenSentence(s));caption(extended?s:spokenSentence(s));}else{callerStage(s);setReplyQuestion('');userLine(s);setHeard(heardDetails(s));}
           if(currentMode==='voice' && !clock.current.turn)setSpokenCue(assistant?spokenTopic(s,lastScene.current):null);
         },
-        onClose:closed};
-      let c=null,fallback='';
-      if(microphone && openaiReady.current){
-        // Optional OpenAI voice. Any failure falls back to the free demo voice in the same call.
-        let started=false;
-        setOpenaiCall(true);
-        try{
-          const {openaiLive}=await import('../../openai-live');
-          c=await openaiLive({...callbacks,locale:langCode==='en'?'en-IN':'hi-IN',onClose:()=>{if(started)closed();},
-            negotiate:negotiateOpenAI,endSession:endOpenAI,delegateCare:careCheck()});
-          started=true;
-        }catch(e){
-          if(controller.signal.aborted || id!==generation.current)return null;
-          setOpenaiCall(false);setPhase('thinking');
-          fallback=(e?.message||'OpenAI voice is unavailable.')+(langCode==='en'?' Using the free demo voice.':' मुफ़्त डेमो आवाज़ चल रही है।');
-          fallbackNote=fallback;
-        }
-      }
-      if(!c){
-        const adapter=currentMode==='voice'?connect:deviceVoice;
-        c=await adapter({...callbacks,localDemo:currentMode==='demo'});
-      }
+        onClose:()=>{if(id===generation.current){clearMeter();live.current=null;opening.current=null;setBeat(null);setSpokenCue(null);setOpenaiCall(false);active(false);setPhase('ready');}}});
       if(controller.signal.aborted || id!==generation.current){await c.close();return null;}
-      live.current=c;
-      if(fallback)error(fallback);
-      else if(microphone&&!c.hasMic)error('Microphone unavailable. Type your question below.');
-      return c;
+      live.current=c;if(microphone&&!c.hasMic)error('Microphone unavailable. Type your question below.');return c;
     }catch(e){if(id===generation.current){error(e.message||'Could not start the call.');opening.current=null;setSpokenCue(null);setOpenaiCall(false);active(false);setPhase('ready');}return null;}
   }
   function present(result,remember=false){
     result.events.forEach(e=>accept(e,remember));caption(result.speech);setPhase('ready');
-    if(window.speechSynthesis){speechSynthesis.cancel();const text=new SpeechSynthesisUtterance(result.speech);text.lang=langCode==='en'?'en-IN':'hi-IN';speechSynthesis.speak(text);}
+    if(window.speechSynthesis){speechSynthesis.cancel();const text=new SpeechSynthesisUtterance(result.speech);text.lang=uiLang==='en'?'en-IN':'hi-IN';speechSynthesis.speak(text);}
   }
   async function sendText(value){
     const text=value.trim();
@@ -180,13 +192,13 @@ export function MundeProvider({children}){
     try{
       const c=await start(false);
       if(!c || sending.current!==attempt || urgent.current)return;
-      setPhase('thinking');
+      callerStage(text);setReplyQuestion('');setHeard(heardDetails(text));setPhase('thinking');
       await c.send(text);
       if(sending.current!==attempt || urgent.current)return;
       userLine(text);setInput(current=>current.trim()===text?'':current);
     }catch{
       if(sending.current===attempt && !urgent.current){
-        setPhase('ready');error(langCode==='en'?'Message could not be sent. Try again.':'सवाल नहीं भेज पाए। फिर कोशिश करें।');
+        setPhase('ready');error(uiLang==='en'?'Message could not be sent. Try again.':'सवाल नहीं भेज पाए। फिर कोशिश करें।');
       }
     }finally{
       if(sending.current===attempt){sending.current=null;setSending(false);}
@@ -196,18 +208,15 @@ export function MundeProvider({children}){
     if(callActive){reset();return;}
     await start(true);
   }
+  function interrupt(){
+    if(live.current?.interrupt?.()){callerStage('');setHeard(null);setReplyQuestion('');}
+  }
   function changeLanguage(code){if(callActive)reset();language(code);store('munde.studio.language',code);}
-  const value={beat,spokenCue,route,navigate,langCode,setLangCode:changeLanguage,langOption:getLanguageOption(langCode),uiCopy:getUiCopy(langCode),isRtl:false,
-    phase,scene,liveUserLine,mundeCaption,errorBanner,voiceLevel:0,user:null,input,setInput,sendText,isSending,callActive,mode,openai,openaiCall,visits,latestMemory:visits[0],reminders,
+  const value={stageWords,callerWords,heard,replyQuestion,uiLang,extended,beat,spokenCue,route,navigate,langCode,setLangCode:changeLanguage,langOption:getLanguageOption(langCode),uiCopy:getUiCopy(uiLang),isRtl:false,
+    phase,scene,liveUserLine,mundeCaption,errorBanner,meter,interrupt,user:null,input,setInput,sendText,isSending,callActive,voiceCall,openaiCall,prefersOpenAI:provider==='openai'&&!classicRequested,openai,mode,visits,latestMemory:visits[0],reminders,
     handleTalkToMunde:talk,handleResetSession:reset,dismissRedFlag:reset,redFlagSpoken:scene.redFlag?.message,
-    handleBodyRegionTap:r=>{if(urgent.current)return;navigate('/');const name=labelRegion(r.replace(/^(left|right)_(.+)$/,'$2_$1'),langCode);setInput(langCode==='en'?'I have a question about my '+name.toLowerCase():name+' के बारे में मेरा एक सवाल है');setScene(visual({regions:[r]}));},
-    runDemoScenario:s=>{
-      reset();navigate('/');
-      if(mode==='demo'||mode==='loading'){
-        const hindi={bp:'मेरा बीपी 160 है',knee:'मेरे दाएँ घुटने में दर्द है',fever:'मुझे बुखार है',chest:'मेरे सीने में दर्द है'};
-        void sendText(langCode==='en'?s.finalText:hindi[s.id]);
-      } else {userLine('Demo · '+s.label);present(examples[langCode==='en'?'en':'hi'][s.id]);}
-    },
+    handleBodyRegionTap:r=>{if(urgent.current)return;navigate('/');const name=labelRegion(r.replace(/^(left|right)_(.+)$/,'$2_$1'),langCode);setInput(uiLang==='en'?'I have a question about my '+name.toLowerCase():name+' के बारे में मेरा एक सवाल है');setScene(visual({regions:[r]}));},
+    runDemoScenario:s=>{reset();navigate('/');userLine('Demo · '+s.label);present(examples[uiLang==='en'?'en':'hi'][s.id]);},
     restoreVisitScene:v=>{reset();setScene(v.raw?visual(v.raw):empty);caption(v.complaint);navigate('/');},
     handleForgetMemory:()=>{reset();lastNotes.current=[];setVisits([]);try{localStorage.removeItem('munde.memory.v1');}catch{}},
     clearReminders:()=>setReminders([]),

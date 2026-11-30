@@ -3,7 +3,7 @@ import {BellPlus, Check, ChevronRight, Plus, Trash2} from 'lucide-react';
 import {useMunde} from '../context/MundeContext';
 
 export default function Care(){
-  const m = useMunde(), en = m.langCode === 'en';
+  const m = useMunde(), en = m.uiLang === 'en';
   const [filter, setFilter] = useState('all');
   const [draft, setDraft] = useState('');
   const [message, setMessage] = useState('');

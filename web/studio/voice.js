@@ -1,3 +1,5 @@
+import {trimHistory} from './src/lib/turn-history.mjs';
+import {callerCaptions} from './src/lib/captions';
 import {audibleBeats} from './src/lib/audible-beat';
  // Each visitor gets a short-lived, signed LiveKit room from the same-origin Munde API.
 const endpoint = name => new URL('api/' + name, document.baseURI);
@@ -17,40 +19,59 @@ async function proof(token) {
   }
   throw new Error('Connection check expired. Please try again.');
 }
-// Optional OpenAI voice: a signed challenge, then the browser's WebRTC offer goes to the same-origin API.
 export async function negotiateOpenAI({sdp,lang,signal}){
   const challenge=await fetch(endpoint('challenge'),{signal});
   if(!challenge.ok)throw new Error('Could not start a secure call. Try again.');
   const {token}=await challenge.json();
   const solution=await proof(token);
-  signal.throwIfAborted();
   const response=await fetch(endpoint('openai-live'),{
     method:'POST',headers:{'Content-Type':'application/json'},signal,
     body:JSON.stringify({sdp,lang,token,solution})
   });
   const result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(result.error||'OpenAI voice is unavailable.');
+  if(!response.ok)throw new Error(result.error||'OpenAI voice is unavailable. Try again or type instead.');
   return result;
 }
 export function endOpenAI(room){
   return fetch(endpoint('openai-live-close'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room}),keepalive:true}).catch(()=>{});
 }
-export async function connect({lang, microphone, signal, onEvent, onCaption, onStatus, onClose, memory}) {
+export async function connect({lang, microphone, signal, onEvent, onCaption, onStatus, onClose, onError, onMeter, memory}) {
   const beatOutput = audibleBeats(onEvent);
   const LK = window.LivekitClient;
   const room = new LK.Room({singlePeerConnection:false,adaptiveStream:true});
   let agentIdentity="munde";
   let ended=false, admission, deadline, track, audio, readyTimer, probeTimer, agentReady=false, settleReady;
   const ready=new Promise(resolve=>{settleReady=resolve;});
-  onStatus('connecting');
-  const capture = microphone ? navigator.mediaDevices?.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).catch(()=>null) : null;
+  const captions = callerCaptions();
+  let capture, micPublished=false, micSid, callerActive=false, captionTimer, awaitingWords=false;
+  if(microphone)onMeter?.(side=>{
+    const participant=side==='input'?room.localParticipant:room.remoteParticipants.get(agentIdentity);
+    return beatOutput.level(side) ?? participant?.audioLevel ?? 0;
+  });
+  function checkOpen() {
+    signal.throwIfAborted();
+    if(ended)throw new Error(micFailure('disconnected'));
+  }
+  const english=lang==='en';
+  function micFailure(reason) {
+    if (reason==='NotAllowedError') return english
+      ? 'Microphone access is blocked. Allow it in your browser’s site settings, or type your question.'
+      : 'माइक्रोफ़ोन की अनुमति बंद है। ब्राउज़र की साइट सेटिंग में अनुमति दें या अपना सवाल लिखें।';
+    return english ? 'No working microphone found. Check your input device, or type your question.'
+      : 'माइक्रोफ़ोन नहीं मिल रहा। अपना इनपुट डिवाइस जाँचें या सवाल लिखें।';
+  }
+  function micDisconnected() {
+    if(ended)return;
+    onError?.(micFailure('disconnected'));
+    void close();
+  }
   async function close() {
     if (ended) return;
-    ended=true; clearTimeout(deadline);clearTimeout(readyTimer);clearInterval(probeTimer);settleReady(false);
+    ended=true; clearTimeout(captionTimer);clearTimeout(deadline);clearTimeout(readyTimer);clearInterval(probeTimer);settleReady(false);
     signal.removeEventListener('abort',close);
     window.removeEventListener('pagehide',close);
-    track?.stop(); Promise.resolve(capture).then(s=>s?.getTracks().forEach(t=>t.stop()));
-    beatOutput.close();audio?.remove(); release(); onClose(); await room.disconnect();
+    track?.removeEventListener('ended',micDisconnected);track?.stop(); Promise.resolve(capture).then(s=>s?.getTracks().forEach(t=>t.stop()),()=>{});
+    onMeter?.(null);beatOutput.close();audio?.remove(); release(); onClose(); await room.disconnect();
   }
   function agentJoined(){
     if(ended)return;
@@ -67,20 +88,54 @@ export async function connect({lang, microphone, signal, onEvent, onCaption, onS
   signal.addEventListener('abort',close,{once:true});
   window.addEventListener('pagehide',close,{once:true});
   try {
+    checkOpen();
+    if(microphone){
+      onStatus('microphone');
+      if(!navigator.mediaDevices?.getUserMedia) throw new Error(micFailure('unavailable'));
+      capture=navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:1},echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+      let stream;
+      try {stream=await capture;} catch(error){throw new Error(micFailure(error.name));}
+      track=stream.getAudioTracks()[0];
+      if(ended){stream.getTracks().forEach(t=>t.stop());checkOpen();}
+      if(!track || track.readyState!=='live')throw new Error(micFailure('unavailable'));
+      track.addEventListener('ended',micDisconnected,{once:true});
+      beatOutput.attach(stream,'input');
+    }
+    checkOpen();
+    onStatus('connecting');
     const {token}=await json('challenge');
     const solution=await proof(token);
-    signal.throwIfAborted();
+    checkOpen();
     admission=await json('token',{token,solution,lang});
-    signal.throwIfAborted();
+    checkOpen();
     if(admission.room.startsWith('munde-dev-'))agentIdentity='munde-dev';
     const E=LK.RoomEvent;
     room.on(E.TrackSubscribed,(t,_pub,p)=>{
       if (!ended && p.identity===agentIdentity && t.kind==='audio') {
         if(microphone)agentJoined();
-        sendMemory();audio=t.attach(); audio.id='munde-audio'; document.body.append(audio);beatOutput.attach(audio.srcObject);
+        sendMemory();audio?.remove();audio=t.attach(); audio.id='munde-audio'; document.body.append(audio);beatOutput.attach(audio.srcObject);
       }
     });
-    room.on(E.ActiveSpeakersChanged,sp=>{if(!ended && agentReady) onStatus(sp.some(p=>p.identity===agentIdentity)?'speaking':'listening');});
+    if(E.TrackUnsubscribed)room.on(E.TrackUnsubscribed,(t,_pub,p)=>{
+      if(p.identity===agentIdentity && audio?.srcObject?.getAudioTracks().includes(t.mediaStreamTrack)){
+        beatOutput.attach(null);audio.remove();audio=null;
+      }
+    });
+    room.on(E.ActiveSpeakersChanged,speakers=>{
+      if(ended || !agentReady || (microphone && !micPublished))return;
+      const hearing=micPublished && speakers.some(p=>p.identity===room.localParticipant.identity);
+      if(hearing && !callerActive && !captionTimer && !awaitingWords){
+        captionTimer=setTimeout(()=>{
+          captionTimer=undefined;awaitingWords=true;
+          onStatus('unclear');
+        },5500);
+      }
+      callerActive=hearing;
+      if(hearing && !awaitingWords)onStatus('hearing');
+      else if(speakers.some(p=>p.identity===agentIdentity))onStatus('speaking');
+      else if(awaitingWords)onStatus('unclear');
+      else onStatus(micPublished?'listening':'textReady');
+    });
     room.on(E.DataReceived,(bytes,p,_kind,topic)=>{
       if(ended || topic!=='munde.scene' || p?.identity!==agentIdentity) return;
       const msg=JSON.parse(new TextDecoder().decode(bytes));
@@ -89,12 +144,43 @@ export async function connect({lang, microphone, signal, onEvent, onCaption, onS
       else beatOutput.event(msg);
     });
     room.registerTextStreamHandler('lk.transcription',async (reader,p)=>{
-      let line=''; for await(const part of reader){line+=part;if(!ended) onCaption(line,p.identity===agentIdentity);}
+      const attrs=reader.info.attributes||{};
+      const segment=attrs['lk.segment_id']||reader.info.id;
+      const caller=p.identity===room.localParticipant.identity || (micSid && attrs['lk.transcribed_track_id']===micSid);
+      try {
+        if(caller){
+          const update=captions.open(segment,attrs['lk.transcription_final']==='true');
+          const publish=words=>{
+            const line=update(words);
+            if(ended || !line)return;
+            clearTimeout(captionTimer);captionTimer=undefined;
+            if(awaitingWords){awaitingWords=false;onStatus(callerActive?'hearing':'listening');}
+            onCaption(line,false);
+          };
+          if(reader[Symbol.asyncIterator]){
+            let words='';
+            for await(const chunk of reader){if(ended)return;words+=chunk;publish(words);}
+          }else publish(await reader.readAll());
+        }else if(p.identity===agentIdentity){
+          let line='';
+          for await(const part of reader){
+            if(ended)return;
+            if(!line && part){
+              captions.assistantStarted(segment);
+              clearTimeout(captionTimer);captionTimer=undefined;awaitingWords=false;
+            }
+            line+=part;
+            onCaption(line,true);
+          }
+        }
+      }catch(error){
+        if(!ended && room.state!=='disconnected')onError?.(english?'Captions were interrupted. Please repeat the last phrase.':'शब्द दिखने में रुकावट आई। आख़िरी बात दोबारा कहें।');
+      }
     });
     room.on(E.ParticipantDisconnected,p=>{if(p.identity===agentIdentity) void close();});
     room.on(E.Disconnected,close);
     await room.connect(admission.url,admission.token);
-    signal.throwIfAborted(); await room.startAudio();
+    checkOpen(); await room.startAudio();
     if(!agentReady){
       // On a cold worker the audio track and the text-stream handler become ready at different times.
       const ping=()=>{if(room.remoteParticipants.has(agentIdentity))room.localParticipant.publishData(
@@ -104,22 +190,28 @@ export async function connect({lang, microphone, signal, onEvent, onCaption, onS
       ping();
     }
     deadline=setTimeout(close,Math.max(0,admission.deadline-Date.now()));
-    const stream=await capture;
-    signal.throwIfAborted();
-    track=stream?.getAudioTracks()[0];
     if(track) {
-      try {await room.localParticipant.publishTrack(track,{source:LK.Track.Source.Microphone});}
-      catch(error){if(error.name!=='OperationError') throw error; await new Promise(r=>setTimeout(r,400));signal.throwIfAborted();await room.localParticipant.publishTrack(track,{source:LK.Track.Source.Microphone});}
+      const publish=()=>room.localParticipant.publishTrack(track,{source:LK.Track.Source.Microphone});
+      let publication;
+      try {publication=await publish();}
+      catch(error){if(error.name!=='OperationError') throw error; await new Promise(r=>setTimeout(r,400));checkOpen();publication=await publish();}
+      micSid=publication.trackSid;micPublished=true;
     }
     if(!await ready)throw new Error('The voice worker could not join. Please try again.');
-    clearTimeout(readyTimer);signal.throwIfAborted();onStatus('listening');
+    clearTimeout(readyTimer);checkOpen();onStatus(micPublished?'listening':'textReady');
     return {close,hasMic:!!track,send:text=>room.localParticipant.sendText(text,{topic:'lk.chat'})};
   } catch(error) {release();await close();throw error;}
 }
 export async function modelTurn(text,lang,history,signal){
   const {token}=await json('challenge');
   const solution=await proof(token);signal.throwIfAborted();
-  const r=await fetch(endpoint('turn'),{method:'POST',headers:{'Content-Type':'application/json'},signal,body:JSON.stringify({text,lang,history,token,solution})});
+  const payload={text,lang,history:history.slice(0,16),token,solution};
+  const encoder=new TextEncoder();
+  while(payload.history.length && encoder.encode(JSON.stringify(payload)).length>4000){
+    // Prefer the opening complaint and the latest answer when the byte budget is tight.
+    trimHistory(payload.history,2);
+  }
+  const r=await fetch(endpoint('turn'),{method:'POST',headers:{'Content-Type':'application/json'},signal,body:JSON.stringify(payload)});
   if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Could not reach Munde. Please try again.');
   return r.json();
 }

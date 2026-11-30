@@ -19,10 +19,10 @@ function selectedFromUrl(){
 
 export default function Explore(){
   const m = useMunde();
-  const en = m.langCode === 'en';
+  const en = m.uiLang === 'en';
   const [selected, setSelected] = useState(selectedFromUrl);
   const [query, setQuery] = useState('');
-  const label = id => labelRegion(canonical(id), m.langCode);
+  const label = id => labelRegion(canonical(id), m.uiLang);
   useEffect(() => {
     const sync = () => {setSelected(selectedFromUrl()); setQuery('');};
     window.addEventListener('hashchange', sync);
@@ -38,7 +38,7 @@ export default function Explore(){
     <h1>{en?'Explore the body':'शरीर देखें'}</h1>
     <div className="atlas-layout">
       <div className="atlas-map"><div className="atlas-map-title"><span>{en?'Body map':'शरीर का नक्शा'}</span><span>{en?'Front view':'सामने से'}</span></div>
-        <BodyCanvasRN lang={m.langCode} regions={selected?[selected]:[]} focus="full" effect={null} effectLevel={1} reading={null}
+        <BodyCanvasRN lang={m.uiLang} regions={selected?[selected]:[]} focus="full" effect={null} effectLevel={1} reading={null}
           askBodyTap={true} askBodyTapCaption="" isSpeaking={false} isListening={false} onRegionTap={select}/>
         <div className="atlas-selection"><strong aria-live="polite">{selected?label(selected):(en?'Whole body':'पूरा शरीर')}</strong>
           {selected && <button className="atlas-ask" onClick={()=>m.handleBodyRegionTap(selected)}>{en?'Ask Munde':'मुंडे से पूछें'} <ArrowUpRight size={16}/></button>}</div>

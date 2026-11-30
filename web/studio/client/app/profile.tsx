@@ -3,7 +3,7 @@ import {useMunde} from '../context/MundeContext';
 import {SUPPORTED_LANGUAGES} from '../../src/lib/lexicon';
 
 export default function Profile(){
-  const m=useMunde(), en=m.langCode==='en';
+  const m=useMunde(), en=m.uiLang==='en';
   const [message,setMessage]=useState('');
   return <main className="sub-page"><h1>{en?'Your profile':'आपकी प्रोफ़ाइल'}</h1>
     <section><h2>{en?'Conversation language':'बातचीत की भाषा'}</h2>

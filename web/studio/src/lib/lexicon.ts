@@ -1,9 +1,12 @@
 import type { BodyRegion, EffectType, FocusZone, LanguageOption, VitalReading } from '../types/munde';
 
+import extraLanguages from './conversation_languages.json';
+export const browserLanguages = new Set(extraLanguages.map(row=>row[0]));
 export const SUPPORTED_LANGUAGES: LanguageOption[] = [
   {code:'en',bcp47:'en-IN',label:'English',nativeLabel:'English',isRtl:false,isIndian:true},
   {code:'hi',bcp47:'hi-IN',label:'Hindi',nativeLabel:'हिन्दी',isRtl:false,isIndian:true},
-  {code:'hinglish',bcp47:'hi-IN',label:'Hinglish',nativeLabel:'Hinglish',isRtl:false,isIndian:true}
+  {code:'hinglish',bcp47:'hi-IN',label:'Hinglish',nativeLabel:'Hinglish',isRtl:false,isIndian:true},
+  ...extraLanguages.map(([code,bcp47,label,nativeLabel])=>({code,bcp47,label,nativeLabel,isIndian:bcp47.endsWith('-IN'),isRtl:['ur','ar'].includes(code)}))
 ];
 export const RTL_LANG_CODES = new Set(['ar', 'ur', 'fa', 'he']);
 

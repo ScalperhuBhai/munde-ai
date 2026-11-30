@@ -1,0 +1,123 @@
+{
+  "file": "lib/samosa-dialogue.fad65407ec.mp3",
+  "partials": [
+    [
+      900,
+      "मैंने"
+    ],
+    [
+      1200,
+      "मैंने दो"
+    ],
+    [
+      1600,
+      "मैंने दो समोसे"
+    ],
+    [
+      1900,
+      "मैंने दो समोसे खा"
+    ],
+    [
+      2100,
+      "मैंने दो समोसे खा लिए"
+    ],
+    [
+      2400,
+      "मैंने दो समोसे खा लिए है"
+    ],
+    [
+      2800,
+      "मैंने दो समोसे खा लिए है पेट"
+    ],
+    [
+      3100,
+      "मैंने दो समोसे खा लिए है पेट दर्द"
+    ],
+    [
+      3300,
+      "मैंने दो समोसे खा लिए है पेट दर्द है"
+    ]
+  ],
+  "turns": [
+    {
+      "id": "rest",
+      "role": "Munde",
+      "hi": "अगर दर्द हल्का है, तो आराम से बैठकर थोड़ा आराम कीजिए।",
+      "en": "If the pain is mild, try resting in a comfortable position.",
+      "art": "act.rest",
+      "ms": 4309
+    },
+    {
+      "id": "severity",
+      "role": "Munde",
+      "hi": "अभी दर्द कितना तेज़ है?",
+      "en": "How strong is the pain right now?",
+      "art": "severity",
+      "ms": 9150
+    },
+    {
+      "id": "mild",
+      "role": "Caller",
+      "hi": "हल्का है।",
+      "en": "It’s mild.",
+      "art": "",
+      "ms": 12123
+    },
+    {
+      "id": "water",
+      "role": "Munde",
+      "hi": "अगर आप सामान्य रूप से पानी पी सकते हैं, तो छोटे-छोटे घूंट लेकर देखिए।",
+      "en": "If you can drink normally, try small sips of water.",
+      "art": "drink.water",
+      "ms": 14319
+    },
+    {
+      "id": "other",
+      "role": "Munde",
+      "hi": "इसके अलावा कोई और तकलीफ़ है?",
+      "en": "Is anything else bothering you?",
+      "art": "",
+      "ms": 20065
+    },
+    {
+      "id": "limit",
+      "role": "Caller",
+      "hi": "हाँ, डॉक्टर ने मेरा पानी सीमित किया है।",
+      "en": "Yes. My doctor has limited how much I can drink.",
+      "art": "",
+      "ms": 23585
+    },
+    {
+      "id": "revise",
+      "role": "Munde",
+      "hi": "फिर अतिरिक्त पानी मत पीजिए। आपके डॉक्टर ने जो सीमा तय की है, उसी में रहिए।",
+      "en": "Skip the extra water. Stay within the fluid limit your doctor set.",
+      "art": "",
+      "ms": 27987
+    },
+    {
+      "id": "check",
+      "role": "Munde",
+      "hi": "इसके अलावा कुछ और बताना चाहेंगे?",
+      "en": "Is there anything else you’d like to mention?",
+      "art": "",
+      "ms": 34383
+    },
+    {
+      "id": "done",
+      "role": "Caller",
+      "hi": "बस, इतना ही।",
+      "en": "That’s all.",
+      "art": "",
+      "ms": 38425
+    },
+    {
+      "id": "bye",
+      "role": "Munde",
+      "hi": "ठीक है। अपना ख्याल रखिए।",
+      "en": "Okay. Take care.",
+      "art": "",
+      "ms": 41120
+    }
+  ]
+}

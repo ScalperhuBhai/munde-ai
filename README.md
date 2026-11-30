@@ -25,7 +25,7 @@ cd munde-ai
 docker compose up
 ```
 
-Open [localhost:8080](http://localhost:8080). The first start builds the images (a few minutes). The demo needs no account, keys or `.env` file. Features that need a key say "key not set" and the free demo keeps working. Stop it with `docker compose down`.
+Open [localhost:8080](http://localhost:8080). You land on the Munde AI home page (the same one as [vixitai.com/munde-ai](https://vixitai.com/munde-ai/)). Select **Start a conversation** or open [localhost:8080/app.html](http://localhost:8080/app.html) for the studio. The first start builds the images (a few minutes). The demo needs no account, keys or `.env` file. Features that need a key say "key not set" and the free demo keeps working. Stop it with `docker compose down`.
 
 ## Try a conversation
 

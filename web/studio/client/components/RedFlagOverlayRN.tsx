@@ -20,7 +20,7 @@ export function RedFlagOverlayRN({message, number, helplineName, spokenLine, lan
   useLayoutEffect(() => {
     const element = dialog.current;
     element.showModal();
-    call.current.focus({preventScroll:true});
+    (call.current||element.querySelector('button'))?.focus({preventScroll:true});
     return () => element.close();
   }, []);
   function dial() {
@@ -31,10 +31,10 @@ export function RedFlagOverlayRN({message, number, helplineName, spokenLine, lan
     <div className="urgent-layout">
       <header><span>Munde AI</span><button type="button" onClick={onDismiss}><ArrowLeft size={17}/>{backLabel}</button></header>
       <div className="urgent-content">
-        <h1 id="urgent-title">{message}</h1>
+        <h1 id="urgent-title" dir="auto">{message}</h1>
         {spokenLine && spokenLine!==message && <p>{spokenLine}</p>}
-        <button type="button" className="urgent-call" ref={call} aria-label={language === 'en' ? 'Call '+number : number+' · '+callLabel} onClick={dial}><PhoneCall size={25}/>{helplineName?helplineName+' · ':''}{number}</button>
-        <span>{callLabel}</span>
+        {number && <button type="button" className="urgent-call" ref={call} aria-label={language === 'en' ? 'Call '+number : number+' · '+callLabel} onClick={dial}><PhoneCall size={25}/>{helplineName?helplineName+' · ':''}{number}</button>}
+        {number && <span>{callLabel}</span>}
       </div>
     </div>
   </dialog>;

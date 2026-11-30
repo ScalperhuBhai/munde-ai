@@ -15,13 +15,13 @@ function ActiveRouteContent() {
     route,
     navigate,
     phase,
+    uiLang,
     langOption,
     uiCopy,
     isRtl,
     scene,
     mode,
     redFlagSpoken,
-    voiceLevel,
     callActive,
     toastMessage,
     handleTalkToMunde,
@@ -32,9 +32,9 @@ function ActiveRouteContent() {
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
-      document.documentElement.lang = langOption.bcp47;
+      document.documentElement.lang = uiLang==='en'?'en':'hi';
     }
-  }, [isRtl, langOption.bcp47]);
+  }, [isRtl, uiLang]);
 
   const handleCenterMicPress = () => {
     if (route !== '/') {

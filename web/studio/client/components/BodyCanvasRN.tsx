@@ -377,6 +377,7 @@ export function BodyCanvasRN({
     <View style={styles.stageWrap}>
       {/* Studio Ambient Radial Backlight */}
       <View
+        dataSet={{anatomyAura:""}}
         style={[
           styles.auraOrb,
           isListening && styles.auraListening,
@@ -401,7 +402,7 @@ export function BodyCanvasRN({
 
       {/* Precision Horological Vital Reading Gauge */}
       {reading && (
-        <View style={styles.gaugeCard}>
+        <View dataSet={{anatomyReading:""}} style={styles.gaugeCard}>
           <svg viewBox="0 0 96 56" width={62} height={38} aria-hidden="true">
             <path d="M 8 48 A 40 40 0 0 1 88 48" fill="none" stroke="#E2EAE5" strokeWidth="7" strokeLinecap="round" />
             <path
@@ -431,16 +432,16 @@ export function BodyCanvasRN({
         <svg
           viewBox="0 0 300 500"
           style={{ width: '100%', maxWidth: 312, height: 'auto', maxHeight: 428, userSelect: 'none' }}
-          role="img"
-          aria-label="Interactive sculptural human body diagram"
+          role="group"
+          aria-label={lang==='en'?'Interactive body diagram':'शरीर का इंटरैक्टिव चित्र'}
         >
           <defs>
             {/* 3-Point Alabaster-Jade Volumetric Body Gradient */}
             <linearGradient id="sculptPorcelainGrad" x1="0.12" y1="0.02" x2="0.92" y2="0.95">
-              <stop offset="0%" stopColor="#F4F9F6" />
-              <stop offset="28%" stopColor="#DCECE5" />
-              <stop offset="68%" stopColor="#BED8CC" />
-              <stop offset="100%" stopColor="#9ABEB0" />
+              <stop offset="0%" stopColor="#F4F9FE" />
+              <stop offset="28%" stopColor="#DAE9F5" />
+              <stop offset="68%" stopColor="#AFCBDF" />
+              <stop offset="100%" stopColor="#779DBA" />
             </linearGradient>
 
             {/* Volumetric Left-Key / Right-Core Side Shading Overlay */}
