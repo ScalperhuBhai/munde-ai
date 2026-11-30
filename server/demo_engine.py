@@ -22,7 +22,7 @@ STORIES = {
         ("A sour taste after meals can come from stomach acid.", "खाने के बाद खट्टी डकार पेट के अम्ल से आ सकती है।", "खाने के बाद खट्टा स्वाद पेट के एसिड से हो सकता है।"),
         ("Try a light meal, such as a banana or curd, and sip water.", "हल्का खाना लें, जैसे केला या दही, और पानी पिएँ।", "लाइट मील में केला या दही लें और पानी सिप करें।"),
         ("food.light_meal", "food.banana", "food.curd", "drink.water"), "avoid.fried"),
-    "stomach": Story(("Stomach pain", "पेट दर्द"),
+    "belly": Story(("Stomach pain", "पेट दर्द"),
         ("Stomach pain can follow a heavy or oily meal.", "भारी या तला हुआ खाना खाने के बाद पेट दर्द हो सकता है।", "भारी या ऑयली खाने के बाद पेट में दर्द हो सकता है।"),
         ("Rest, keep a warm cloth on your stomach, sip water and eat light.", "आराम करें, पेट पर हल्का गर्म कपड़ा रखें, पानी के छोटे घूँट लें और हल्का खाना खाएँ।", "रेस्ट करें, पेट पर हल्का गर्म कपड़ा रखें, पानी सिप करें और लाइट खाना खाएँ।"),
         ("act.rest", "obj.hot_water_bag", "drink.water", "food.light_meal"), "avoid.fried"),
@@ -193,7 +193,8 @@ def reply(text, lang="en", previous_topic=None):
         source = STORIES[previous_topic].label[0] + " " + text
         hints = regions_for(source)
     region, effect = hints[0] if hints else ("whole_body", "highlight")
-    topic = ("knee" if region.startswith("knee_") else region if region in STORIES else effect)
+    topic = ("knee" if region.startswith("knee_") else "belly" if (region, effect) == ("stomach", "pain")
+             else region if region in STORIES else effect)
     if reading:
         topic, region, effect = "pressure", "heart", "pressure"
     story = STORIES.get(topic)
