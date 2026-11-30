@@ -34,3 +34,7 @@ Deadline: submit by 30 Nov 11:59 pm. Rules: public repo, docker-compose.yml with
 - [x] Port the live theme/landing/studio into the repo (keyless still works, "key not set" for paid voice)
 - [x] Re-test fresh GitHub clone on AWS, re-make judge PDF + video, Telegram
       Done 30 Nov ~15:45: 3-way merge (base live 2e82828) → landing at /, blue studio at /app.html, voice bubble/story stage/samosa example; repo device-voice kept (browser speech, keyless). OpenAI used whenever a key is set, falls back to demo voice. Gate on AWS Docker build: all pass. GitHub 812147c fresh clone OK. PDF v2 19 pages + video 3:09 on Telegram.
+
+## 30 Nov 2026 ~16:00 — owner: "u didnt showed the voice agent after clicking talk to munde or live talk … just check if its gonna work"
+- [ ] Read what Talk / Live talk (?talk=1) do in keyless Docker mode (voice bubble, mic, browser speech)
+- [ ] Test on AWS Docker build: click Talk + Live talk, simulated spoken question → bubble listening/speaking → scene; screenshots + short clip to Telegram
