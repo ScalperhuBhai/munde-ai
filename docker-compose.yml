@@ -20,6 +20,11 @@ services:
       LIVEKIT_API_SECRET: secret
       MUNDE_DAILY_MINUTES: ${MUNDE_DAILY_MINUTES:-300}
       MUNDE_PER_IP_HOUR: ${MUNDE_PER_IP_HOUR:-60}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      MUNDE_OPENAI_LIVE_CALL_SECONDS: ${MUNDE_OPENAI_LIVE_CALL_SECONDS:-120}
+      MUNDE_OPENAI_LIVE_DAILY_MINUTES: ${MUNDE_OPENAI_LIVE_DAILY_MINUTES:-12}
+      MUNDE_OPENAI_LIVE_MAX_OPEN: ${MUNDE_OPENAI_LIVE_MAX_OPEN:-2}
+      MUNDE_OPENAI_LIVE_MODEL: ${MUNDE_OPENAI_LIVE_MODEL:-gpt-live-1.1}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).close()"]
       interval: 5s

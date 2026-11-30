@@ -5,7 +5,7 @@ from pathlib import Path
 
 from aiohttp import web
 
-for key in ("DEEPSEEK_API_KEY", "SARVAM_API_KEY"):
+for key in ("DEEPSEEK_API_KEY", "SARVAM_API_KEY", "OPENAI_API_KEY"):
     os.environ.pop(key, None)
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))

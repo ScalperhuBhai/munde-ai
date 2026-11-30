@@ -13,6 +13,7 @@ from contextlib import closing
 from aiohttp import web
 from .demo_engine import reply
 from .browser_turn import routes as browser_routes
+from . import openai_live
 
 URL = os.getenv("MUNDE_BROWSER_RTC", "ws://localhost:7880")
 KEY = os.getenv("LIVEKIT_API_KEY", "devkey")
@@ -161,15 +162,18 @@ def resting(c, today):
 async def health(req):
     if not await voice_available():
         mode = "browser" if os.getenv("DEEPSEEK_API_KEY") else "demo"
-        return cors(req, web.json_response({"ok": True, "mode": mode}))
+        return cors(req, web.json_response({"ok": True, "mode": mode, "openai": openai_live.status()}))
     with closing(db()) as c:
-        return cors(req, web.json_response({"ok":True,"mode":"voice","resting":resting(c, int(time.time()//86400)*86400)}))
+        return cors(req, web.json_response({"ok":True,"mode":"voice","resting":resting(c, int(time.time()//86400)*86400),
+                                            "openai": openai_live.status()}))
 
 
 app = web.Application(client_max_size=4096)
 app.add_routes([web.post("/api/demo", demo), web.get("/api/challenge", challenge), web.post("/api/token", token),
                 web.post("/api/done", done), web.options("/api/{x}", options),
                 web.get("/api/health", health)])
+
+openai_live.routes(app, "/api", proof_ok, db, client_of, cors, ORIGINS, PER_HOUR)
 
 if os.getenv("DEEPSEEK_API_KEY"):
     browser_routes(app,"/api",proof_ok,db,client_of,cors,DAILY_SECONDS // 15,PER_HOUR * 12)
