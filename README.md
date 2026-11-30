@@ -45,11 +45,15 @@ Each picture appears when its sentence starts. Browsers without a matching voice
 
 ## Screenshots from the keyless demo
 
-![English desktop showing heartburn, the stomach and an arrow to food and water](docs/screenshots/demo-heartburn-desktop.png)
+Taken from `docker compose up` on a clean machine with no keys.
 
-| Fever advice in Hindi | The item to avoid |
-| --- | --- |
-| <img src="docs/screenshots/demo-fever-phone.png" width="290" alt="Hindi fever scene with an arrow to rest, water and khichdi"> | <img src="docs/screenshots/demo-avoid-phone.png" width="290" alt="Phone showing a stomach and a crossed fried-food picture"> |
+![Munde AI home page at localhost:8080](docs/screenshots/landing-desktop.png)
+
+![Studio: dengue scene with the whole body, an arrow and the mosquito cause card](docs/screenshots/demo-dengue-desktop.png)
+
+| Dengue on a phone | The item to avoid | Built-in samosa example |
+| --- | --- | --- |
+| <img src="docs/screenshots/demo-dengue-phone.png" width="240" alt="Phone dengue scene"> | <img src="docs/screenshots/demo-avoid-phone.png" width="240" alt="Phone heartburn scene with crossed fried food"> | <img src="docs/screenshots/samosa-example.png" width="360" alt="Samosa example: two samosas counted on screen"> |
 
 ## Safety and memory
 

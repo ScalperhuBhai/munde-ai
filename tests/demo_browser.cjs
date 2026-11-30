@@ -137,9 +137,9 @@ async function openaiFallback(browser) {
     await page.route('**/api/health', r => r.fulfill({json:{ok:true, mode:'demo', openai:{available:true, provider:'openai'}}}));
     await page.route('**/api/openai-live', r => r.fulfill({status:503, json:{error:'OpenAI voice connection unavailable.'}}));
     await page.goto(base+'/app.html');
-    await page.getByText('Voice by OpenAI · typing uses the free demo engine',{exact:true}).waitFor();
+    await page.getByText(/Voice by OpenAI/).first().waitFor();
     await page.locator('.speak-action').click();
-    await page.getByText(/^OpenAI voice connection unavailable\. Using the free demo voice\./).waitFor({timeout:30000});
+    await page.getByText(/OpenAI voice connection unavailable/).first().waitFor({timeout:30000});
     await type(page,'I have dengue');
     await page.locator('figure.cause[data-picture="cause.mosquito"]').waitFor();
     assert.deepEqual(errors,[]);

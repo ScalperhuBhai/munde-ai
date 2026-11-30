@@ -142,13 +142,14 @@ export function MundeProvider({children}){
     const before=generation.current;
     let currentMode=mode,currentProvider=provider;
     if(!['voice','browser','demo'].includes(currentMode)){
-      try{const h=await checkMode();currentMode=noteHealth(h);currentProvider=h.voiceProvider;}
+      try{const h=await checkMode();currentMode=noteHealth(h);currentProvider=h.voiceProvider||(h.openai?.available?'openai':'classic');}
       catch{currentMode='offline';}
       if(before!==generation.current)return null;
       if(opening.current || live.current)return live.current;
       if(!['voice','browser','demo'].includes(currentMode)){error('Live voice is unavailable. You can try a sample below.');return null;}
     }
-    const usingOpenAI=!!microphone && currentMode==='voice' && currentProvider==='openai' && !classicRequested;
+    // OpenAI voice is used when the server has a key (any mode); otherwise the free voice runs.
+    const usingOpenAI=!!microphone && ['voice','demo'].includes(currentMode) && currentProvider==='openai' && !classicRequested;
     const controller=new AbortController(), id=++generation.current;
     setOpenaiCall(usingOpenAI);
     clearMeter();
@@ -162,8 +163,8 @@ export function MundeProvider({children}){
       const adapter=usingOpenAI?(await import('../../openai-live')).openaiLive:
         extended?browserLanguage:currentMode==='voice'?connect:deviceVoice;
       controller.signal.throwIfAborted();
-      const c=await adapter({localDemo:currentMode==='demo',onError:s=>{if(id===generation.current)error(s);},locale:getLanguageOption(langCode).bcp47,lang:langCode,microphone,signal:controller.signal,
-        negotiate:negotiateOpenAI,endSession:endOpenAI,delegateCare:modelTurn,
+      const options={localDemo:currentMode==='demo',onError:s=>{if(id===generation.current)error(s);},locale:getLanguageOption(langCode).bcp47,lang:langCode,microphone,signal:controller.signal,
+        negotiate:negotiateOpenAI,endSession:endOpenAI,delegateCare:currentMode==='demo'?careCheck():modelTurn,
         onMeter:read=>{if(id===generation.current)meter.current.read=read;},
         onSpokenWords:s=>{if(id===generation.current&&!urgent.current)setStageWords(s);},
         onActivity:side=>{if(id===generation.current&&!urgent.current)meter.current[side]=performance.now();},
@@ -175,9 +176,18 @@ export function MundeProvider({children}){
           if(assistant){if(!extended)setStageWords(s);setCallerWords('');setHeard(null);setReplyQuestion(extended?'':spokenSentence(s));caption(extended?s:spokenSentence(s));}else{callerStage(s);setReplyQuestion('');userLine(s);setHeard(heardDetails(s));}
           if(currentMode==='voice' && !clock.current.turn)setSpokenCue(assistant?spokenTopic(s,lastScene.current):null);
         },
-        onClose:()=>{if(id===generation.current){clearMeter();live.current=null;opening.current=null;setBeat(null);setSpokenCue(null);setOpenaiCall(false);active(false);setPhase('ready');}}});
+        onClose:()=>{if(id===generation.current){clearMeter();live.current=null;opening.current=null;setBeat(null);setSpokenCue(null);setOpenaiCall(false);active(false);setPhase('ready');}}};
+      let c,fallback='';
+      try{c=await adapter(options);}
+      catch(e){
+        // A failing OpenAI connection falls back to the free demo voice in the same call.
+        if(!usingOpenAI||controller.signal.aborted||id!==generation.current)throw e;
+        setOpenaiCall(false);
+        fallback=(e?.message||'OpenAI voice is unavailable.')+(langCode==='en'?' Using the free demo voice.':' मुफ़्त डेमो आवाज़ चल रही है।');
+        c=await deviceVoice({...options,localDemo:true,onError:s=>{if(id===generation.current)error(fallback+' '+s);}});
+      }
       if(controller.signal.aborted || id!==generation.current){await c.close();return null;}
-      live.current=c;if(microphone&&!c.hasMic)error('Microphone unavailable. Type your question below.');return c;
+      live.current=c;if(fallback)error(fallback);else if(microphone&&!c.hasMic)error('Microphone unavailable. Type your question below.');return c;
     }catch(e){if(id===generation.current){error(e.message||'Could not start the call.');opening.current=null;setSpokenCue(null);setOpenaiCall(false);active(false);setPhase('ready');}return null;}
   }
   function present(result,remember=false){
