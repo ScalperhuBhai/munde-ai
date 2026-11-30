@@ -16,8 +16,8 @@ Deadline: submit by 30 Nov 11:59 pm. Rules: public repo, docker-compose.yml with
 - [x] Port live features since 28 Nov: 126-disease library in the keyless demo; optional OpenAI realtime voice (Nira) with "key not set" when no key
 - [x] Compose port reachable by judges (8080:8080, not loopback only)
 - [x] Deck: add dependencies + fallback slide text, team per owner bios, PDF into docs/ and linked in README
-- [ ] Video: MP4 ready (2:10); YouTube upload = owner (no YouTube login on server); README link slot
+- [ ] Video: MP4 ready (2:10, /root/aws/pdfs/Munde-AI-Demo-Video-20261130-0241.mp4); YouTube upload = owner (no YouTube login on server); README link slot
 - [x] Tests no keys green, secret scan clean
-- [ ] Fresh-clone `docker compose up` test on a temp AWS spot box (terminate after)
-- [ ] Push to github.com/ScalperhuBhai/munde-ai, re-clone from GitHub and verify
+- [x] Fresh-clone `docker compose up` test on a temp AWS spot box (terminate after) — m7i.2xlarge spot, first box reclaimed by AWS, both terminated
+- [x] Push to github.com/ScalperhuBhai/munde-ai, re-clone from GitHub and verify — af294a5; clean-cache GitHub clone: page 200, demo + key_not_set, dengue/पथरी/112 OK, browser 0 errors
       30 Nov 14:05: 22 Python tests OK; Chromium gate (Docker-built studio) all cases incl. dengue, 112, OpenAI key-not-set and OpenAI-down fallback passed; Docker fresh copy on AWS: page 200, /api/health demo + key_not_set, diseases answer.
