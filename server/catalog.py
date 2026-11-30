@@ -60,6 +60,12 @@ AVOID_LINES = {
     "avoid.late_screen": ("Try to avoid late-night screen time.", "रात में देर तक स्क्रीन देखने से बचें।"),
     "avoid.cigarette": ("Try to avoid cigarette smoke.", "सिगरेट के धुएँ से बचें।"),
     "avoid.tobacco": ("As a general precaution, avoid chewing tobacco.", "सामान्य सावधानी के तौर पर तंबाकू चबाने से बचें।"),
+    # Disease library. Salt and alcohol stay out so the reviewed BP and fever answers keep their lines.
+    "avoid.coffee": ("Try to limit coffee and strong tea.", "कॉफ़ी और कड़क चाय कम लें।"),
+    "avoid.fast_food": ("For now, try to avoid outside fast food.", "फ़िलहाल बाहर का फ़ास्ट फ़ूड खाने से बचें।"),
+    "avoid.processed_meat": ("Try to limit processed meat.", "प्रोसेस्ड मीट कम लें।"),
+    "avoid.heavy_lifting": ("For now, avoid lifting heavy things.", "फ़िलहाल भारी चीज़ें उठाने से बचें।"),
+    "avoid.shared_towel": ("Avoid sharing towels with others.", "दूसरों के साथ तौलिया साझा करने से बचें।"),
 }
 
 def topics(text):

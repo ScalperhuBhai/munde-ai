@@ -3,6 +3,7 @@ import re
 from dataclasses import dataclass
 
 from shared.triage import EMERGENCY, bp_reading, danger
+from . import diseases
 from .catalog import AVOID_LINES, OPEN_AVOID, candidates, entries, readings_for, regions_for
 
 
@@ -67,6 +68,25 @@ MEASURE = {
     "pressure": ("obj.bp_cuff", ("Sit quietly for five minutes, support your arm and recheck your BP.", "पाँच मिनट शांत बैठें, हाथ को सहारा दें और बीपी फिर नापें।", "पाँच मिनट शांति से बैठें, हाथ को सपोर्ट दें और बीपी रीचेक करें।")),
     "sugar": ("obj.glucometer", ("Use your meter as your clinician showed you.", "डॉक्टर के बताए तरीके से ग्लूकोमीटर इस्तेमाल करें।", "डॉक्टर के बताए तरीके से ग्लूकोमीटर यूज़ करें।")),
 }
+MEASURE_ITEM = {item: copy for item, copy in MEASURE.values()}
+MEASURE_ITEM["obj.scale"] = ("Check your weight on a scale now and then.", "समय-समय पर वज़न मशीन पर अपना वज़न देखें।", "समय-समय पर वज़न मशीन पर वेट चेक करें।")
+# Care level lines for the disease library. Emergency rows never get here: they take the 112 path.
+CARE = {
+    "self": ("Self-care is usually enough at first. See a doctor if it does not improve or gets worse.",
+             "शुरुआत में घर पर देखभाल अक्सर काफ़ी होती है। आराम न मिले या तकलीफ़ बढ़े तो डॉक्टर से मिलें।",
+             "शुरू में होम केयर अक्सर काफ़ी होती है। ठीक न हो या बढ़े तो डॉक्टर से मिलें।"),
+    "doctor": ("Please see a doctor soon for a proper check.", "सही जाँच के लिए जल्द डॉक्टर से मिलें।",
+               "प्रॉपर चेकअप के लिए जल्दी डॉक्टर से मिलें।"),
+    "urgent": ("Please see a doctor or go to a hospital today.", "आज ही डॉक्टर से मिलें या अस्पताल जाएँ।",
+               "आज ही डॉक्टर से मिलें या हॉस्पिटल जाएँ।"),
+}
+TELE_MANAS = (" Free, private support is on Tele-MANAS: 14416.", " मुफ़्त और गोपनीय सहायता के लिए टेली-मानस 14416 पर कॉल करें।",
+              " फ्री और प्राइवेट सपोर्ट के लिए टेली-मानस 14416 पर कॉल करें।")
+REGION_HI = {"head": "सिर", "brain": "दिमाग", "eyes": "आँखों", "throat": "गले", "chest": "सीने", "heart": "दिल",
+             "lungs": "फेफड़ों", "stomach": "पेट", "liver": "लिवर", "kidneys": "गुर्दों", "intestines": "आंतों",
+             "bladder": "मूत्राशय", "back": "पीठ", "spine": "रीढ़", "arteries": "धमनियों", "veins": "नसों", "nerves": "नसों",
+             "skin": "त्वचा", "whole_body": "पूरे शरीर", "shoulder": "कंधे", "arm": "बाँह", "hand": "हाथ", "knee": "घुटने",
+             "calf": "पिंडली", "foot": "पैर"}
 FOLLOW_UP = ("Seek medical advice if symptoms persist or worsen.", "तकलीफ़ बनी रहे या बढ़े तो डॉक्टर से मिलें।", "तकलीफ़ बनी रहे या बढ़े तो डॉक्टर से बात करें।")
 
 
@@ -74,6 +94,69 @@ def emergency(lang):
     message = EMERGENCY[lang]
     return {"v": 2, "action": "red_flag", "beats": [], "speech": message,
             "events": [{"type": "red_flag", "message": message}]}
+
+
+def _join(labels, lang):
+    if lang != "en":
+        return ", ".join(labels[:-1]) + " और " + labels[-1] if len(labels) > 1 else labels[0]
+    labels = [s if s[1:2].isupper() else s[:1].lower() + s[1:] for s in labels]
+    return ", ".join(labels[:-1]) + " and " + labels[-1] if len(labels) > 1 else labels[0]
+
+
+def disease_scene(row, text, lang):
+    """Picture story for a named condition: body, possible cause, measure, care, one reviewed avoid, care level."""
+    language = {"en": 0, "hi": 1, "hinglish": 2}[lang]
+    key = "en" if lang == "en" else "hi"
+    catalog = entries()
+    region, effect = row["region"], row["effect"]
+    name = row[key].split(" (")[0]
+    label = row[key]
+    part = region if region == "whole_body" else region.split("_")[0]
+    beats, steps = [], []
+
+    def cards(say, ids, mode):
+        if not ids or any(i not in catalog for i in ids):
+            raise ValueError("Unknown disease picture")
+        if mode == "avoid" and any(i not in AVOID_LINES for i in ids):
+            raise ValueError("Unreviewed avoid item")
+        beats.append({"say": say, "show": [{"t": "arrow", "from": "region:" + region, "to": "cards"},
+                                            {"t": "cards", "mode": mode, "items": list(ids)}]})
+        if mode != "cause":
+            steps.extend({"picture": i, "mode": mode, "label": catalog[i][key], "icon": "food_plate"} for i in ids)
+
+    def names(ids):
+        return _join([catalog[i][key] for i in ids], lang)
+
+    if lang == "en":
+        opening = f"Let's look at {name}. The main area involved is the {part.replace('_', ' ')}."
+    else:
+        opening = f"आइए {name} को समझें। इसका असर मुख्य रूप से {REGION_HI.get(part, 'शरीर')} पर दिखता है।"
+    beats.append({"say": opening, "show": [{"t": "body", "region": region, "effect": effect, "camera": "focus"}]})
+    if row["cause"]:
+        ids = row["cause"][:2]
+        cards(f"One possible cause: {names(ids)}." if lang == "en" else f"एक संभावित कारण: {names(ids)}।", ids, "cause")
+    measure = [i for i in row["measure"] if i in MEASURE_ITEM][:1]
+    if measure:
+        cards(MEASURE_ITEM[measure[0]][language], measure, "measure")
+    # The care level beat already shows the doctor or hospital card.
+    care = [i for i in row["do"] if i not in ("obj.doctor", "obj.hospital")][:4] or row["do"][:1]
+    cards(f"What can help: {names(care)}." if lang == "en" else f"इनसे मदद मिल सकती है: {names(care)}।", care, "do")
+    if OPEN_AVOID.search(text) or row["avoid"]:
+        # Only reviewed avoid sentences are spoken; salt, alcohol and chilli stay with their curated stories.
+        avoid = next((i for i in row["avoid"] if i in AVOID_LINES), None)
+        if avoid is None and OPEN_AVOID.search(text):
+            avoid = "avoid.tobacco"
+        if avoid:
+            cards(AVOID_LINES[avoid][language != 0], [avoid], "avoid")
+    level = CARE[row["care"]][language] + (TELE_MANAS[language] if row["id"] in diseases.MENTAL else "")
+    cards(level, ["obj.hospital" if row["care"] == "urgent" else "obj.doctor"], "do")
+    readings = readings_for(text)
+    scene = {"type": "scene", "beat_compat": True, "regions": [region], "focus": region, "effect": effect,
+             "cause": {"label": label}, "steps": steps, "care": row["care"]}
+    note = {"complaint": label, "regions": [region], "readings": readings}
+    return {"v": 2, "action": "scene", "topic": "disease:" + row["id"], "disease": row["id"], "care": row["care"],
+            "beats": beats, "readings": readings, "speech": " ".join(b["say"] for b in beats),
+            "events": [scene, {"type": "remember", "note": note}]}
 
 
 def reply(text, lang="en", previous_topic=None):
@@ -84,6 +167,16 @@ def reply(text, lang="en", previous_topic=None):
     severe = bool(values and (values[0] >= 180 or len(values) == 2 and values[1] >= 120))
     if severe and re.search(r"headache|confus|vision|सिरदर्द|भ्रम", text, re.I):
         return emergency(lang)
+    named = diseases.find(text, limit=4)
+    # A named emergency condition (heart attack, stroke, snake bite...) takes the 112 path first.
+    if any(row["care"] == "emergency" for row in named):
+        return emergency(lang)
+    if not named and isinstance(previous_topic, str) and previous_topic.startswith("disease:") and OPEN_AVOID.search(text) \
+            and not regions_for(text):
+        named = [row] if (row := diseases.by_id(previous_topic[8:])) else []
+    # A reported BP number keeps the reviewed pressure story with its gauge.
+    if named and not reading:
+        return disease_scene(named[0], text, lang)
 
     language = {"en": 0, "hi": 1, "hinglish": 2}[lang]
     source = text

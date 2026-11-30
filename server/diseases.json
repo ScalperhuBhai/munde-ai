@@ -1,0 +1,3926 @@
+[
+ {
+  "id": "malaria",
+  "en": "Malaria",
+  "hi": "मलेरिया",
+  "aliases": [
+   "malaria",
+   "maleria",
+   "malariya",
+   "मलेरिया"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "fever",
+  "cause": [
+   "cause.mosquito"
+  ],
+  "do": [
+   "obj.mosquito_net",
+   "obj.repellent",
+   "drink.water",
+   "act.rest",
+   "obj.blood_test"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "dengue",
+  "en": "Dengue",
+  "hi": "डेंगू",
+  "aliases": [
+   "dengue",
+   "dengu",
+   "dengi",
+   "dengue fever",
+   "डेंगू",
+   "डेंगी",
+   "डेंगु"
+  ],
+  "heard": [
+   "dandy fever",
+   "dang d"
+  ],
+  "region": "whole_body",
+  "effect": "fever",
+  "cause": [
+   "cause.mosquito"
+  ],
+  "do": [
+   "obj.covered_jar",
+   "obj.mosquito_net",
+   "drink.coconut_water",
+   "drink.water",
+   "act.rest",
+   "obj.blood_test"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "chikungunya",
+  "en": "Chikungunya",
+  "hi": "चिकनगुनिया",
+  "aliases": [
+   "chikungunya",
+   "chikungunia",
+   "chikangunia",
+   "chikungun",
+   "chikungunya fever",
+   "चिकनगुनिया",
+   "चिकुनगुनिया"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "inflammation",
+  "cause": [
+   "cause.mosquito"
+  ],
+  "do": [
+   "obj.mosquito_net",
+   "obj.repellent",
+   "act.rest",
+   "drink.water",
+   "obj.ice_pack"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "typhoid",
+  "en": "Typhoid",
+  "hi": "टाइफाइड",
+  "aliases": [
+   "typhoid",
+   "taifoid",
+   "tyfoid",
+   "typhoid fever",
+   "miyadi bukhar",
+   "मियादी बुखार",
+   "टाइफाइड",
+   "टायफाइड"
+  ],
+  "heard": [],
+  "region": "intestines",
+  "effect": "fever",
+  "cause": [
+   "cause.unsafe_water",
+   "cause.flies"
+  ],
+  "do": [
+   "obj.boiled_water",
+   "act.wash_hands",
+   "food.khichdi",
+   "drink.water",
+   "obj.vaccine"
+  ],
+  "avoid": [
+   "avoid.fast_food"
+  ],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "cholera",
+  "en": "Cholera",
+  "hi": "हैजा",
+  "aliases": [
+   "cholera",
+   "haija",
+   "haiza",
+   "हैजा",
+   "कॉलरा"
+  ],
+  "heard": [],
+  "region": "intestines",
+  "effect": "dehydration",
+  "cause": [
+   "cause.unsafe_water",
+   "cause.flies"
+  ],
+  "do": [
+   "drink.ors",
+   "obj.boiled_water",
+   "act.wash_hands",
+   "obj.hospital"
+  ],
+  "avoid": [
+   "avoid.fast_food"
+  ],
+  "measure": [],
+  "care": "urgent"
+ },
+ {
+  "id": "tuberculosis",
+  "en": "Tuberculosis (TB)",
+  "hi": "टीबी",
+  "aliases": [
+   "tuberculosis",
+   "tb",
+   "t b",
+   "t.b.",
+   "tibi",
+   "tapedik",
+   "kshay rog",
+   "टीबी",
+   "तपेदिक",
+   "क्षय रोग"
+  ],
+  "heard": [],
+  "region": "lungs",
+  "effect": "infection",
+  "cause": [
+   "cause.sneeze",
+   "cause.germs"
+  ],
+  "do": [
+   "obj.mask",
+   "obj.window",
+   "obj.prescription",
+   "food.egg",
+   "food.dal"
+  ],
+  "avoid": [
+   "avoid.cigarette",
+   "avoid.alcohol"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "common_cold",
+  "en": "Common cold",
+  "hi": "सर्दी-ज़ुकाम",
+  "aliases": [
+   "common cold",
+   "a cold",
+   "cold and cough",
+   "runny nose",
+   "running nose",
+   "blocked nose",
+   "nose is blocked",
+   "zukam",
+   "jukam",
+   "zukaam",
+   "nazla",
+   "sardi zukam",
+   "sardi jukam",
+   "सर्दी ज़ुकाम",
+   "सर्दी जुकाम",
+   "ज़ुकाम",
+   "जुकाम",
+   "नज़ला",
+   "बहती नाक"
+  ],
+  "heard": [],
+  "region": "throat",
+  "effect": "inflammation",
+  "cause": [
+   "cause.germs",
+   "cause.sneeze"
+  ],
+  "do": [
+   "drink.warm_water",
+   "drink.ginger_tea",
+   "obj.tissue",
+   "act.rest",
+   "act.wash_hands"
+  ],
+  "avoid": [
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "flu",
+  "en": "Flu (influenza)",
+  "hi": "फ़्लू",
+  "aliases": [
+   "flu",
+   "influenza",
+   "viral fever",
+   "viral",
+   "flu fever",
+   "फ्लू",
+   "फ़्लू",
+   "वायरल बुखार",
+   "वायरल"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "fever",
+  "cause": [
+   "cause.germs",
+   "cause.sneeze"
+  ],
+  "do": [
+   "act.rest",
+   "drink.water",
+   "drink.warm_water",
+   "obj.mask",
+   "obj.vaccine"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "self"
+ },
+ {
+  "id": "covid",
+  "en": "COVID-19",
+  "hi": "कोविड",
+  "aliases": [
+   "covid",
+   "covid-19",
+   "covid 19",
+   "corona",
+   "coronavirus",
+   "कोविड",
+   "कोरोना",
+   "covid nineteen"
+  ],
+  "heard": [
+   "covered nineteen",
+   "covered in nineteen"
+  ],
+  "region": "lungs",
+  "effect": "breathing",
+  "cause": [
+   "cause.germs",
+   "cause.sneeze"
+  ],
+  "do": [
+   "obj.mask",
+   "act.wash_hands",
+   "act.rest",
+   "obj.vaccine",
+   "drink.water"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "pneumonia",
+  "en": "Pneumonia",
+  "hi": "निमोनिया",
+  "aliases": [
+   "pneumonia",
+   "numonia",
+   "nimonia",
+   "निमोनिया"
+  ],
+  "heard": [],
+  "region": "lungs",
+  "effect": "infection",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.doctor",
+   "act.rest",
+   "drink.warm_water",
+   "obj.vaccine"
+  ],
+  "avoid": [
+   "avoid.cigarette"
+  ],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "urgent"
+ },
+ {
+  "id": "bronchitis",
+  "en": "Bronchitis",
+  "hi": "ब्रोंकाइटिस",
+  "aliases": [
+   "bronchitis",
+   "bronkaitis",
+   "ब्रोंकाइटिस"
+  ],
+  "heard": [],
+  "region": "lungs",
+  "effect": "inflammation",
+  "cause": [
+   "cause.germs",
+   "cause.smoke_dust"
+  ],
+  "do": [
+   "drink.warm_water",
+   "act.rest",
+   "obj.mask",
+   "act.deep_breathing"
+  ],
+  "avoid": [
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "whooping_cough",
+  "en": "Whooping cough",
+  "hi": "काली खांसी",
+  "aliases": [
+   "whooping cough",
+   "kali khansi",
+   "kaali khansi",
+   "काली खांसी",
+   "काली खाँसी"
+  ],
+  "heard": [],
+  "region": "lungs",
+  "effect": "breathing",
+  "cause": [
+   "cause.sneeze"
+  ],
+  "do": [
+   "obj.vaccine",
+   "obj.doctor",
+   "drink.water",
+   "act.rest"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "sinusitis",
+  "en": "Sinusitis",
+  "hi": "साइनस",
+  "aliases": [
+   "sinusitis",
+   "sinus",
+   "sinus problem",
+   "sinus infection",
+   "sinas",
+   "साइनस",
+   "साइनसाइटिस"
+  ],
+  "heard": [
+   "seen you situs"
+  ],
+  "region": "head",
+  "effect": "pressure",
+  "cause": [
+   "cause.germs",
+   "cause.pollen"
+  ],
+  "do": [
+   "drink.warm_water",
+   "drink.ginger_tea",
+   "obj.tissue",
+   "act.rest"
+  ],
+  "avoid": [
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "tonsillitis",
+  "en": "Tonsillitis",
+  "hi": "टॉन्सिल",
+  "aliases": [
+   "tonsillitis",
+   "tonsil",
+   "tonsils",
+   "swollen tonsils",
+   "टॉन्सिल",
+   "टांसिल"
+  ],
+  "heard": [],
+  "region": "throat",
+  "effect": "inflammation",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "drink.warm_water",
+   "food.soup",
+   "act.rest",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.cigarette"
+  ],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "ear_infection",
+  "en": "Ear infection",
+  "hi": "कान का इन्फेक्शन",
+  "aliases": [
+   "ear infection",
+   "ear pain",
+   "earache",
+   "ear ache",
+   "ear discharge",
+   "kaan dard",
+   "kan dard",
+   "kaan mein dard",
+   "kan me dard",
+   "कान दर्द",
+   "कान में दर्द",
+   "कान बहना",
+   "कान का इन्फेक्शन",
+   "कान का इंफेक्शन",
+   "कान में इंफेक्शन"
+  ],
+  "heard": [],
+  "region": "head",
+  "effect": "infection",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.ear_check",
+   "act.rest",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "conjunctivitis",
+  "en": "Conjunctivitis (eye flu)",
+  "hi": "आँख आना",
+  "aliases": [
+   "conjunctivitis",
+   "pink eye",
+   "eye flu",
+   "eye infection",
+   "red eyes",
+   "aankh aana",
+   "aankh aa gayi",
+   "aankh aayi",
+   "आँख आना",
+   "आंख आना",
+   "आँख आ गई",
+   "आंख आ गई"
+  ],
+  "heard": [
+   "can jump to vitesse"
+  ],
+  "region": "eyes",
+  "effect": "infection",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "act.wash_hands",
+   "obj.towel",
+   "obj.sunglasses",
+   "obj.eye_check"
+  ],
+  "avoid": [
+   "avoid.shared_towel"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "chickenpox",
+  "en": "Chickenpox",
+  "hi": "चिकनपॉक्स (छोटी माता)",
+  "aliases": [
+   "chickenpox",
+   "chicken pox",
+   "chhoti mata",
+   "choti mata",
+   "छोटी माता",
+   "चिकनपॉक्स",
+   "चिकन पॉक्स"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "infection",
+  "cause": [
+   "cause.germs",
+   "cause.sneeze"
+  ],
+  "do": [
+   "act.rest",
+   "obj.vaccine",
+   "drink.water",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "measles",
+  "en": "Measles",
+  "hi": "खसरा",
+  "aliases": [
+   "measles",
+   "khasra",
+   "khasara",
+   "खसरा"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "fever",
+  "cause": [
+   "cause.sneeze"
+  ],
+  "do": [
+   "obj.vaccine",
+   "act.rest",
+   "drink.water",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "mumps",
+  "en": "Mumps",
+  "hi": "गलसुआ",
+  "aliases": [
+   "mumps",
+   "galsua",
+   "kanpede",
+   "गलसुआ",
+   "कनपेड़े"
+  ],
+  "heard": [],
+  "region": "throat",
+  "effect": "swelling",
+  "cause": [
+   "cause.sneeze"
+  ],
+  "do": [
+   "obj.vaccine",
+   "act.rest",
+   "food.soup",
+   "drink.water"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "jaundice",
+  "en": "Jaundice (hepatitis A/E)",
+  "hi": "पीलिया",
+  "aliases": [
+   "jaundice",
+   "jondis",
+   "jaundis",
+   "piliya",
+   "peeliya",
+   "pilia",
+   "hepatitis",
+   "hepatitis a",
+   "hepatitis e",
+   "पीलिया",
+   "हेपेटाइटिस",
+   "पी लिया हो गया"
+  ],
+  "heard": [],
+  "region": "liver",
+  "effect": "inflammation",
+  "cause": [
+   "cause.unsafe_water",
+   "cause.flies"
+  ],
+  "do": [
+   "obj.boiled_water",
+   "act.rest",
+   "food.khichdi",
+   "drink.water",
+   "obj.blood_test"
+  ],
+  "avoid": [
+   "avoid.alcohol",
+   "avoid.fried"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "hepatitis_b",
+  "en": "Hepatitis B",
+  "hi": "हेपेटाइटिस बी",
+  "aliases": [
+   "hepatitis b",
+   "hep b",
+   "hepatitis c",
+   "hep c",
+   "हेपेटाइटिस बी",
+   "हेपेटाइटिस सी"
+  ],
+  "heard": [],
+  "region": "liver",
+  "effect": "infection",
+  "cause": [
+   "cause.blood"
+  ],
+  "do": [
+   "obj.vaccine",
+   "obj.blood_test",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.alcohol"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "hiv",
+  "en": "HIV",
+  "hi": "एचआईवी",
+  "aliases": [
+   "hiv",
+   "h i v",
+   "aids",
+   "एचआईवी",
+   "एड्स"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "infection",
+  "cause": [
+   "cause.blood"
+  ],
+  "do": [
+   "obj.blood_test",
+   "obj.prescription",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "uti",
+  "en": "Urine infection (UTI)",
+  "hi": "पेशाब का इन्फेक्शन",
+  "aliases": [
+   "uti",
+   "urinary infection",
+   "urine infection",
+   "urinary tract infection",
+   "burning urine",
+   "burning urination",
+   "burning while peeing",
+   "peshab mein jalan",
+   "peshab me jalan",
+   "पेशाब में जलन",
+   "यूरिन इन्फेक्शन",
+   "पेशाब का इन्फेक्शन",
+   "पेशाब का इंफेक्शन",
+   "यूरिन इंफेक्शन",
+   "पेशाब में इंफेक्शन"
+  ],
+  "heard": [
+   "your in infection",
+   "youre in infection"
+  ],
+  "region": "bladder",
+  "effect": "infection",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "drink.water",
+   "obj.toilet",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.cola",
+   "avoid.coffee"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "food_poisoning",
+  "en": "Food poisoning",
+  "hi": "फ़ूड पॉइज़निंग",
+  "aliases": [
+   "food poisoning",
+   "stale food",
+   "ate bad food",
+   "khana kharab",
+   "फूड पॉइजनिंग",
+   "बासी खाना",
+   "फूड प्वाइजनिंग",
+   "फूड पॉइज़निंग",
+   "फ़ूड पॉइज़निंग"
+  ],
+  "heard": [],
+  "region": "stomach",
+  "effect": "infection",
+  "cause": [
+   "cause.flies",
+   "cause.germs"
+  ],
+  "do": [
+   "drink.ors",
+   "drink.water",
+   "food.khichdi",
+   "act.rest",
+   "act.wash_hands"
+  ],
+  "avoid": [
+   "avoid.fast_food",
+   "avoid.fried"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "gastroenteritis",
+  "en": "Stomach infection (gastroenteritis)",
+  "hi": "पेट का इन्फेक्शन",
+  "aliases": [
+   "gastroenteritis",
+   "stomach infection",
+   "stomach flu",
+   "pet ka infection",
+   "पेट का इन्फेक्शन",
+   "पेट में इन्फेक्शन",
+   "पेट का इंफेक्शन",
+   "पेट में इंफेक्शन"
+  ],
+  "heard": [],
+  "region": "intestines",
+  "effect": "dehydration",
+  "cause": [
+   "cause.unsafe_water",
+   "cause.germs"
+  ],
+  "do": [
+   "drink.ors",
+   "food.khichdi",
+   "food.banana",
+   "act.wash_hands"
+  ],
+  "avoid": [
+   "avoid.cola",
+   "avoid.fried"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "worms",
+  "en": "Stomach worms",
+  "hi": "पेट के कीड़े",
+  "aliases": [
+   "worms",
+   "stomach worms",
+   "intestinal worms",
+   "worm infection",
+   "pet me keede",
+   "pet mein keede",
+   "pet ke kide",
+   "पेट में कीड़े",
+   "पेट के कीड़े"
+  ],
+  "heard": [],
+  "region": "intestines",
+  "effect": "infection",
+  "cause": [
+   "cause.worm",
+   "cause.unsafe_water"
+  ],
+  "do": [
+   "act.wash_hands",
+   "obj.boots",
+   "obj.toilet",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "scabies",
+  "en": "Scabies",
+  "hi": "खाज",
+  "aliases": [
+   "scabies",
+   "khaj",
+   "khaaj",
+   "खाज"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "infection",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.shower",
+   "obj.towel",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.shared_towel"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "ringworm",
+  "en": "Ringworm (fungal infection)",
+  "hi": "दाद",
+  "aliases": [
+   "ringworm",
+   "fungal infection",
+   "fungus",
+   "fungal",
+   "daad",
+   "दाद",
+   "फंगल इन्फेक्शन",
+   "फंगस"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "infection",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.shower",
+   "obj.towel",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.shared_towel"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "boils",
+  "en": "Boils",
+  "hi": "फोड़ा",
+  "aliases": [
+   "boil",
+   "boils",
+   "phoda",
+   "foda",
+   "phunsi",
+   "फोड़ा",
+   "फुंसी"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "infection",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.hot_water_bag",
+   "obj.soap",
+   "obj.bandage",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "dog_bite",
+  "en": "Dog bite (rabies risk)",
+  "hi": "कुत्ते का काटना (रेबीज़)",
+  "aliases": [
+   "dog bite",
+   "dog bit",
+   "rabies",
+   "bitten by a dog",
+   "monkey bite",
+   "cat bite",
+   "kutte ne kata",
+   "kutte ne kaata",
+   "kutta kaat",
+   "रेबीज",
+   "रेबीज़",
+   "कुत्ते ने काटा",
+   "कुत्ते के काटने",
+   "कुत्ते का काटना",
+   "कुत्ते ने काट लिया",
+   "kutte ne kaat liya"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "nerve",
+  "cause": [
+   "cause.dog"
+  ],
+  "do": [
+   "obj.soap",
+   "obj.clean_tap",
+   "obj.vaccine",
+   "obj.hospital"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "urgent"
+ },
+ {
+  "id": "tetanus",
+  "en": "Tetanus",
+  "hi": "टिटनेस",
+  "aliases": [
+   "tetanus",
+   "titnes",
+   "tt injection",
+   "टिटनेस",
+   "धनुर्वात",
+   "टेटनस",
+   "टिटनस"
+  ],
+  "heard": [],
+  "region": "nerves",
+  "effect": "spasm",
+  "cause": [
+   "cause.injury"
+  ],
+  "do": [
+   "obj.vaccine",
+   "obj.bandage",
+   "obj.soap",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "urgent"
+ },
+ {
+  "id": "leptospirosis",
+  "en": "Leptospirosis (rat fever)",
+  "hi": "लेप्टोस्पायरोसिस",
+  "aliases": [
+   "leptospirosis",
+   "lepto",
+   "rat fever",
+   "लेप्टोस्पायरोसिस"
+  ],
+  "heard": [],
+  "region": "kidneys",
+  "effect": "fever",
+  "cause": [
+   "cause.rat"
+  ],
+  "do": [
+   "obj.boots",
+   "obj.bandage",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "urgent"
+ },
+ {
+  "id": "filariasis",
+  "en": "Filariasis (elephant leg)",
+  "hi": "हाथीपाँव (फाइलेरिया)",
+  "aliases": [
+   "filaria",
+   "filariasis",
+   "elephantiasis",
+   "hathipaon",
+   "hathi paon",
+   "hathi pao",
+   "हाथीपाँव",
+   "हाथी पांव",
+   "फाइलेरिया"
+  ],
+  "heard": [],
+  "region": "calf_left",
+  "effect": "swelling",
+  "cause": [
+   "cause.mosquito"
+  ],
+  "do": [
+   "obj.mosquito_net",
+   "obj.soap",
+   "act.leg_raise",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "encephalitis",
+  "en": "Brain fever (encephalitis)",
+  "hi": "दिमागी बुखार",
+  "aliases": [
+   "brain fever",
+   "encephalitis",
+   "japanese encephalitis",
+   "dimagi bukhar",
+   "दिमागी बुखार"
+  ],
+  "heard": [],
+  "region": "brain",
+  "effect": "fever",
+  "cause": [
+   "cause.mosquito"
+  ],
+  "do": [
+   "obj.hospital",
+   "obj.vaccine",
+   "obj.mosquito_net"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "urgent"
+ },
+ {
+  "id": "meningitis",
+  "en": "Meningitis",
+  "hi": "मेनिनजाइटिस",
+  "aliases": [
+   "meningitis",
+   "मेनिनजाइटिस"
+  ],
+  "heard": [
+   "many judges"
+  ],
+  "region": "brain",
+  "effect": "infection",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.phone_112",
+   "obj.hospital",
+   "obj.vaccine"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "emergency"
+ },
+ {
+  "id": "leprosy",
+  "en": "Leprosy",
+  "hi": "कुष्ठ रोग",
+  "aliases": [
+   "leprosy",
+   "kodh",
+   "kushth",
+   "कोढ़",
+   "कुष्ठ रोग",
+   "कुष्ठ"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "nerve",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.prescription",
+   "obj.doctor",
+   "obj.shoes"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "mouth_ulcer",
+  "en": "Mouth ulcers",
+  "hi": "मुँह के छाले",
+  "aliases": [
+   "mouth ulcer",
+   "mouth ulcers",
+   "ulcers in mouth",
+   "ulcer in my mouth",
+   "chhale",
+   "munh me chhale",
+   "munh mein chhale",
+   "मुंह में छाले",
+   "मुँह के छाले",
+   "छाले"
+  ],
+  "heard": [],
+  "region": "head",
+  "effect": "inflammation",
+  "cause": [],
+  "do": [
+   "drink.water",
+   "food.curd",
+   "obj.toothbrush",
+   "food.light_meal"
+  ],
+  "avoid": [
+   "food.chilli"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "diabetes",
+  "en": "Diabetes",
+  "hi": "डायबिटीज़ (मधुमेह)",
+  "aliases": [
+   "diabetes",
+   "diabetic",
+   "type 2 diabetes",
+   "type 1 diabetes",
+   "sugar ki bimari",
+   "madhumeh",
+   "sugar patient",
+   "डायबिटीज",
+   "डायबिटीज़",
+   "मधुमेह",
+   "शुगर की बीमारी"
+  ],
+  "heard": [],
+  "region": "arteries",
+  "effect": "sugar",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "act.walk",
+   "food.millet",
+   "food.salad",
+   "food.dal",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.sweets",
+   "avoid.cola"
+  ],
+  "measure": [
+   "obj.glucometer"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "hypertension",
+  "en": "High blood pressure",
+  "hi": "हाई बीपी",
+  "aliases": [
+   "hypertension",
+   "high blood pressure",
+   "high bp",
+   "bp high",
+   "hi bp",
+   "high pressure",
+   "उच्च रक्तचाप",
+   "हाई बीपी",
+   "बीपी हाई"
+  ],
+  "heard": [],
+  "region": "heart",
+  "effect": "pressure",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "act.walk",
+   "food.palak",
+   "act.deep_breathing",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.salt",
+   "avoid.pickle"
+  ],
+  "measure": [
+   "obj.bp_cuff"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "low_bp",
+  "en": "Low blood pressure",
+  "hi": "लो बीपी",
+  "aliases": [
+   "low bp",
+   "low blood pressure",
+   "hypotension",
+   "bp low",
+   "लो बीपी",
+   "बीपी लो"
+  ],
+  "heard": [],
+  "region": "heart",
+  "effect": "slow_flow",
+  "cause": [
+   "cause.heat"
+  ],
+  "do": [
+   "drink.water",
+   "act.sit_upright",
+   "act.leg_raise",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.bp_cuff"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "cholesterol",
+  "en": "High cholesterol",
+  "hi": "हाई कोलेस्ट्रॉल",
+  "aliases": [
+   "cholesterol",
+   "high cholesterol",
+   "cholestrol",
+   "कोलेस्ट्रॉल",
+   "कोलेस्ट्रोल"
+  ],
+  "heard": [],
+  "region": "arteries",
+  "effect": "blockage",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "act.walk",
+   "food.oats",
+   "food.nuts",
+   "food.salad",
+   "obj.blood_test"
+  ],
+  "avoid": [
+   "avoid.fried",
+   "avoid.processed_meat"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "heart_disease",
+  "en": "Heart disease (blocked arteries)",
+  "hi": "दिल की बीमारी",
+  "aliases": [
+   "heart disease",
+   "heart blockage",
+   "blocked arteries",
+   "angina",
+   "heart problem",
+   "dil ki bimari",
+   "dil ki beemari",
+   "दिल की बीमारी",
+   "हार्ट ब्लॉकेज"
+  ],
+  "heard": [],
+  "region": "heart",
+  "effect": "blockage",
+  "cause": [
+   "cause.genes",
+   "cause.ageing"
+  ],
+  "do": [
+   "act.walk",
+   "food.salad",
+   "food.oats",
+   "obj.prescription",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.cigarette",
+   "avoid.fried"
+  ],
+  "measure": [
+   "obj.bp_cuff"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "heart_attack",
+  "en": "Heart attack",
+  "hi": "दिल का दौरा",
+  "aliases": [
+   "heart attack",
+   "cardiac arrest",
+   "dil ka daura",
+   "दिल का दौरा",
+   "हार्ट अटैक"
+  ],
+  "heard": [],
+  "region": "heart",
+  "effect": "blockage",
+  "cause": [],
+  "do": [
+   "obj.phone_112",
+   "obj.hospital"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "emergency"
+ },
+ {
+  "id": "heart_failure",
+  "en": "Heart failure",
+  "hi": "हार्ट फेलियर",
+  "aliases": [
+   "heart failure",
+   "weak heart",
+   "हार्ट फेलियर",
+   "कमज़ोर दिल"
+  ],
+  "heard": [],
+  "region": "heart",
+  "effect": "slow_flow",
+  "cause": [
+   "cause.ageing"
+  ],
+  "do": [
+   "obj.scale",
+   "act.track",
+   "obj.prescription",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.salt"
+  ],
+  "measure": [
+   "obj.bp_cuff"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "palpitations",
+  "en": "Palpitations (racing heart)",
+  "hi": "धड़कन तेज़",
+  "aliases": [
+   "palpitations",
+   "palpitation",
+   "heart racing",
+   "racing heart",
+   "fast heartbeat",
+   "heart beating fast",
+   "dhadkan tez",
+   "धड़कन तेज़",
+   "धड़कन तेज"
+  ],
+  "heard": [],
+  "region": "heart",
+  "effect": "fast_heartbeat",
+  "cause": [],
+  "do": [
+   "act.deep_breathing",
+   "act.rest",
+   "drink.water",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.coffee",
+   "avoid.alcohol"
+  ],
+  "measure": [
+   "obj.bp_cuff"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "stroke",
+  "en": "Stroke (paralysis)",
+  "hi": "लकवा (स्ट्रोक)",
+  "aliases": [
+   "stroke",
+   "paralysis",
+   "lakwa",
+   "lakva",
+   "brain attack",
+   "लकवा",
+   "स्ट्रोक",
+   "पैरालिसिस"
+  ],
+  "heard": [],
+  "region": "brain",
+  "effect": "blockage",
+  "cause": [],
+  "do": [
+   "obj.phone_112",
+   "obj.hospital"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "emergency"
+ },
+ {
+  "id": "asthma",
+  "en": "Asthma",
+  "hi": "दमा (अस्थमा)",
+  "aliases": [
+   "asthma",
+   "asthama",
+   "asma",
+   "dama",
+   "दमा",
+   "अस्थमा"
+  ],
+  "heard": [],
+  "region": "lungs",
+  "effect": "breathing",
+  "cause": [
+   "cause.smoke_dust",
+   "cause.pollen"
+  ],
+  "do": [
+   "obj.inhaler",
+   "obj.mask",
+   "act.deep_breathing",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "copd",
+  "en": "COPD (smoker's lungs)",
+  "hi": "सीओपीडी",
+  "aliases": [
+   "copd",
+   "chronic bronchitis",
+   "emphysema",
+   "सीओपीडी"
+  ],
+  "heard": [
+   "copped"
+  ],
+  "region": "lungs",
+  "effect": "breathing",
+  "cause": [
+   "cause.smoke_dust",
+   "cause.pollution"
+  ],
+  "do": [
+   "obj.inhaler",
+   "act.walk",
+   "obj.vaccine",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "nose_allergy",
+  "en": "Nose allergy (allergic rhinitis)",
+  "hi": "नाक की एलर्जी",
+  "aliases": [
+   "allergic rhinitis",
+   "nose allergy",
+   "dust allergy",
+   "hay fever",
+   "sneezing",
+   "dust se allergy",
+   "chheenk",
+   "छींक",
+   "डस्ट एलर्जी",
+   "नाक की एलर्जी",
+   "nasal allergy"
+  ],
+  "heard": [
+   "knows allergy"
+  ],
+  "region": "head",
+  "effect": "inflammation",
+  "cause": [
+   "cause.pollen",
+   "cause.smoke_dust"
+  ],
+  "do": [
+   "obj.mask",
+   "drink.warm_water",
+   "act.wash_hands",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "hives",
+  "en": "Hives (skin allergy)",
+  "hi": "पित्ती",
+  "aliases": [
+   "hives",
+   "urticaria",
+   "skin allergy",
+   "allergic rash",
+   "pitti",
+   "पित्ती",
+   "त्वचा की एलर्जी",
+   "चकत्ते"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "inflammation",
+  "cause": [
+   "cause.pollen"
+  ],
+  "do": [
+   "obj.ice_pack",
+   "obj.shower",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "hypothyroid",
+  "en": "Underactive thyroid",
+  "hi": "थायराइड (कम)",
+  "aliases": [
+   "thyroid",
+   "hypothyroid",
+   "hypothyroidism",
+   "thyroid problem",
+   "thairoid",
+   "thyroid ki bimari",
+   "थायराइड",
+   "थाइरॉइड",
+   "थायरॉइड"
+  ],
+  "heard": [
+   "fireweed"
+  ],
+  "region": "throat",
+  "effect": "slow_flow",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "obj.prescription",
+   "obj.blood_test",
+   "act.walk",
+   "act.sleep"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "hyperthyroid",
+  "en": "Overactive thyroid",
+  "hi": "हाइपरथायराइड (थायराइड ज़्यादा)",
+  "aliases": [
+   "hyperthyroid",
+   "hyperthyroidism",
+   "overactive thyroid",
+   "हाइपरथायराइड"
+  ],
+  "heard": [],
+  "region": "throat",
+  "effect": "fast_heartbeat",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "obj.blood_test",
+   "obj.doctor",
+   "act.rest"
+  ],
+  "avoid": [
+   "avoid.coffee"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "goitre",
+  "en": "Goitre (neck swelling)",
+  "hi": "घेंघा",
+  "aliases": [
+   "goitre",
+   "goiter",
+   "ghengha",
+   "घेंघा"
+  ],
+  "heard": [],
+  "region": "throat",
+  "effect": "swelling",
+  "cause": [],
+  "do": [
+   "obj.blood_test",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "obesity",
+  "en": "Overweight (obesity)",
+  "hi": "मोटापा",
+  "aliases": [
+   "obesity",
+   "overweight",
+   "obese",
+   "weight gain",
+   "motapa",
+   "motaapa",
+   "wazan badhna",
+   "मोटापा",
+   "वज़न बढ़ना",
+   "वजन बढ़ना"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "highlight",
+  "cause": [
+   "cause.screen"
+  ],
+  "do": [
+   "act.walk",
+   "food.salad",
+   "act.cycle",
+   "act.sleep"
+  ],
+  "avoid": [
+   "avoid.sweets",
+   "avoid.fast_food"
+  ],
+  "measure": [
+   "obj.scale"
+  ],
+  "care": "self"
+ },
+ {
+  "id": "pcos",
+  "en": "PCOS / PCOD",
+  "hi": "पीसीओएस",
+  "aliases": [
+   "pcos",
+   "pcod",
+   "polycystic",
+   "polycystic ovary",
+   "पीसीओएस",
+   "पीसीओडी"
+  ],
+  "heard": [],
+  "region": "bladder",
+  "effect": "highlight",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "act.walk",
+   "food.salad",
+   "act.yoga",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.sweets",
+   "avoid.fast_food"
+  ],
+  "measure": [
+   "obj.scale"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "anaemia",
+  "en": "Anaemia (low blood)",
+  "hi": "खून की कमी (एनीमिया)",
+  "aliases": [
+   "anemia",
+   "anaemia",
+   "anemic",
+   "low hemoglobin",
+   "low haemoglobin",
+   "low hb",
+   "khoon ki kami",
+   "khun ki kami",
+   "खून की कमी",
+   "एनीमिया"
+  ],
+  "heard": [
+   "any me"
+  ],
+  "region": "arteries",
+  "effect": "slow_flow",
+  "cause": [
+   "cause.worm"
+  ],
+  "do": [
+   "food.palak",
+   "food.dal",
+   "food.egg",
+   "food.orange",
+   "obj.blood_test"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "vitamin_d",
+  "en": "Vitamin D deficiency",
+  "hi": "विटामिन डी की कमी",
+  "aliases": [
+   "vitamin d",
+   "vitamin d deficiency",
+   "low vitamin d",
+   "vit d",
+   "विटामिन डी",
+   "vitamin d3"
+  ],
+  "heard": [
+   "written in d deficiency",
+   "v to mean d"
+  ],
+  "region": "spine",
+  "effect": "highlight",
+  "cause": [
+   "cause.bone"
+  ],
+  "do": [
+   "act.sunlight",
+   "food.egg",
+   "drink.milk",
+   "obj.blood_test"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "vitamin_b12",
+  "en": "Vitamin B12 deficiency",
+  "hi": "बी12 की कमी",
+  "aliases": [
+   "b12",
+   "vitamin b12",
+   "b 12",
+   "b twelve",
+   "बी12",
+   "बी 12",
+   "बी बारह",
+   "बी बारह की कमी",
+   "विटामिन बी बारह",
+   "vitamin b twelve"
+  ],
+  "heard": [],
+  "region": "nerves",
+  "effect": "nerve",
+  "cause": [],
+  "do": [
+   "food.egg",
+   "drink.milk",
+   "food.curd",
+   "obj.blood_test"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "osteoarthritis",
+  "en": "Osteoarthritis (joint wear)",
+  "hi": "गठिया (जोड़ों का दर्द)",
+  "aliases": [
+   "arthritis",
+   "osteoarthritis",
+   "joint pain",
+   "joints pain",
+   "jodon ka dard",
+   "jodo me dard",
+   "jodon mein dard",
+   "gathiya",
+   "gathia",
+   "गठिया",
+   "जोड़ों का दर्द",
+   "जोड़ों में दर्द"
+  ],
+  "heard": [],
+  "region": "knee_left",
+  "effect": "pain",
+  "cause": [
+   "cause.ageing"
+  ],
+  "do": [
+   "act.walk",
+   "obj.hot_water_bag",
+   "act.stretch",
+   "act.swim"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.scale"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "rheumatoid",
+  "en": "Rheumatoid arthritis",
+  "hi": "रूमेटाइड आर्थराइटिस",
+  "aliases": [
+   "rheumatoid",
+   "rheumatoid arthritis",
+   "ra factor",
+   "आमवात",
+   "रूमेटाइड"
+  ],
+  "heard": [],
+  "region": "hand_left",
+  "effect": "inflammation",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "act.stretch",
+   "obj.hot_water_bag",
+   "obj.prescription",
+   "obj.blood_test"
+  ],
+  "avoid": [
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "gout",
+  "en": "Gout (uric acid)",
+  "hi": "गाउट (यूरिक एसिड)",
+  "aliases": [
+   "gout",
+   "uric acid",
+   "high uric acid",
+   "गाउट",
+   "यूरिक एसिड"
+  ],
+  "heard": [],
+  "region": "foot_left",
+  "effect": "inflammation",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "drink.water",
+   "obj.ice_pack",
+   "act.rest",
+   "obj.blood_test"
+  ],
+  "avoid": [
+   "avoid.alcohol",
+   "avoid.processed_meat"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "osteoporosis",
+  "en": "Weak bones (osteoporosis)",
+  "hi": "हड्डियाँ कमज़ोर",
+  "aliases": [
+   "osteoporosis",
+   "weak bones",
+   "bone loss",
+   "haddi kamzor",
+   "haddiyan kamzor",
+   "हड्डी कमजोर",
+   "हड्डियाँ कमज़ोर",
+   "हड्डियां कमजोर"
+  ],
+  "heard": [],
+  "region": "spine",
+  "effect": "highlight",
+  "cause": [
+   "cause.bone",
+   "cause.ageing"
+  ],
+  "do": [
+   "drink.milk",
+   "act.sunlight",
+   "act.walk",
+   "food.curd"
+  ],
+  "avoid": [
+   "avoid.cigarette",
+   "avoid.alcohol"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "sciatica",
+  "en": "Sciatica",
+  "hi": "साइटिका",
+  "aliases": [
+   "sciatica",
+   "sciatic",
+   "sciatic nerve",
+   "साइटिका"
+  ],
+  "heard": [
+   "say attica",
+   "sigh attica"
+  ],
+  "region": "spine",
+  "effect": "nerve",
+  "cause": [
+   "cause.screen"
+  ],
+  "do": [
+   "act.walk",
+   "act.stretch",
+   "obj.hot_water_bag",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.heavy_lifting"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "slipped_disc",
+  "en": "Slipped disc",
+  "hi": "स्लिप डिस्क",
+  "aliases": [
+   "slip disc",
+   "slipped disc",
+   "disc problem",
+   "disc bulge",
+   "स्लिप डिस्क"
+  ],
+  "heard": [],
+  "region": "spine",
+  "effect": "nerve",
+  "cause": [
+   "cause.injury"
+  ],
+  "do": [
+   "act.rest",
+   "act.walk",
+   "obj.hot_water_bag",
+   "obj.xray"
+  ],
+  "avoid": [
+   "avoid.heavy_lifting"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "cervical_spondylosis",
+  "en": "Neck pain (cervical spondylosis)",
+  "hi": "गर्दन का दर्द (सर्वाइकल)",
+  "aliases": [
+   "cervical",
+   "cervical spondylosis",
+   "spondylosis",
+   "neck pain",
+   "stiff neck",
+   "gardan dard",
+   "gardan mein dard",
+   "गर्दन में दर्द",
+   "गर्दन का दर्द",
+   "सर्वाइकल"
+  ],
+  "heard": [],
+  "region": "spine",
+  "effect": "pain",
+  "cause": [
+   "cause.screen",
+   "cause.ageing"
+  ],
+  "do": [
+   "act.stretch",
+   "act.take_break",
+   "obj.pillow",
+   "obj.hot_water_bag"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "frozen_shoulder",
+  "en": "Frozen shoulder",
+  "hi": "फ्रोज़न शोल्डर",
+  "aliases": [
+   "frozen shoulder",
+   "shoulder pain",
+   "stiff shoulder",
+   "kandhe me dard",
+   "kandhe mein dard",
+   "कंधे में दर्द",
+   "फ्रोजन शोल्डर"
+  ],
+  "heard": [],
+  "region": "shoulder_left",
+  "effect": "pain",
+  "cause": [
+   "cause.ageing"
+  ],
+  "do": [
+   "act.stretch",
+   "obj.hot_water_bag",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "carpal_tunnel",
+  "en": "Carpal tunnel (wrist tingling)",
+  "hi": "कलाई की नस दबना",
+  "aliases": [
+   "carpal tunnel",
+   "wrist pain",
+   "numb hand",
+   "hand numbness",
+   "tingling in hand",
+   "tingling hands",
+   "kalai me dard",
+   "कलाई में दर्द",
+   "कलाई की नस",
+   "कलाई की नस दबना"
+  ],
+  "heard": [],
+  "region": "hand_left",
+  "effect": "nerve",
+  "cause": [
+   "cause.screen"
+  ],
+  "do": [
+   "act.take_break",
+   "act.stretch",
+   "obj.ice_pack",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "heel_pain",
+  "en": "Heel pain (plantar fasciitis)",
+  "hi": "एड़ी का दर्द",
+  "aliases": [
+   "heel pain",
+   "plantar fasciitis",
+   "edi me dard",
+   "edi mein dard",
+   "एड़ी में दर्द",
+   "एड़ी का दर्द",
+   "heel ache"
+  ],
+  "heard": [
+   "hell pain"
+  ],
+  "region": "foot_left",
+  "effect": "pain",
+  "cause": [],
+  "do": [
+   "obj.shoes",
+   "act.stretch",
+   "obj.ice_pack",
+   "act.rest"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "sprain",
+  "en": "Sprain",
+  "hi": "मोच",
+  "aliases": [
+   "sprain",
+   "sprained",
+   "twisted ankle",
+   "twisted my ankle",
+   "moch",
+   "मोच"
+  ],
+  "heard": [],
+  "region": "foot_left",
+  "effect": "swelling",
+  "cause": [
+   "cause.injury"
+  ],
+  "do": [
+   "obj.ice_pack",
+   "act.rest",
+   "act.leg_raise",
+   "obj.bandage"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "fracture",
+  "en": "Fracture (broken bone)",
+  "hi": "हड्डी टूटना (फ्रैक्चर)",
+  "aliases": [
+   "fracture",
+   "broken bone",
+   "broke my",
+   "bone broken",
+   "haddi toot",
+   "haddi tut",
+   "हड्डी टूट",
+   "फ्रैक्चर",
+   "हड्डी टूटना",
+   "हड्डी टूट गई",
+   "हड्डी टूटी"
+  ],
+  "heard": [],
+  "region": "arm_left",
+  "effect": "pain",
+  "cause": [
+   "cause.injury"
+  ],
+  "do": [
+   "obj.hospital",
+   "obj.xray",
+   "obj.ice_pack",
+   "act.rest"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "urgent"
+ },
+ {
+  "id": "muscle_cramps",
+  "en": "Muscle cramps",
+  "hi": "नस चढ़ना (ऐंठन)",
+  "aliases": [
+   "cramp",
+   "cramps",
+   "muscle cramp",
+   "muscle cramps",
+   "nas chadhna",
+   "nas chadh gayi",
+   "nas chad gayi",
+   "नस चढ़ना",
+   "नस चढ़ गई",
+   "ऐंठन",
+   "नस चढ़ना है",
+   "cramping"
+  ],
+  "heard": [],
+  "region": "calf_left",
+  "effect": "cramp",
+  "cause": [
+   "cause.heat"
+  ],
+  "do": [
+   "drink.water",
+   "drink.coconut_water",
+   "act.stretch",
+   "obj.hot_water_bag"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "varicose_veins",
+  "en": "Varicose veins",
+  "hi": "वैरिकोज़ वेन्स (नसें फूलना)",
+  "aliases": [
+   "varicose",
+   "varicose veins",
+   "swollen veins",
+   "nasen phoolna",
+   "नसें फूलना",
+   "वैरिकोज",
+   "वैरिकाज़ वेन्स",
+   "वैरिकोज़ वेन्स",
+   "वेरीकोज"
+  ],
+  "heard": [],
+  "region": "veins",
+  "effect": "swelling",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "act.leg_raise",
+   "act.walk",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "dvt",
+  "en": "Clot in the leg (DVT)",
+  "hi": "पैर में खून का थक्का",
+  "aliases": [
+   "dvt",
+   "blood clot",
+   "clot in leg",
+   "clot in my leg",
+   "deep vein thrombosis",
+   "खून का थक्का"
+  ],
+  "heard": [],
+  "region": "calf_left",
+  "effect": "swelling",
+  "cause": [],
+  "do": [
+   "obj.hospital",
+   "obj.phone_112"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "urgent"
+ },
+ {
+  "id": "kidney_stone",
+  "en": "Kidney stones",
+  "hi": "पथरी",
+  "aliases": [
+   "kidney stone",
+   "kidney stones",
+   "stone",
+   "stones",
+   "pathri",
+   "pathari",
+   "gurde ki pathri",
+   "पथरी",
+   "गुर्दे की पथरी",
+   "किडनी स्टोन"
+  ],
+  "heard": [],
+  "region": "kidneys",
+  "effect": "blockage",
+  "cause": [
+   "cause.stone",
+   "cause.heat"
+  ],
+  "do": [
+   "drink.water",
+   "drink.lemon_water",
+   "obj.xray",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.salt",
+   "avoid.cola"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "kidney_disease",
+  "en": "Kidney disease",
+  "hi": "किडनी की बीमारी",
+  "aliases": [
+   "kidney disease",
+   "kidney failure",
+   "ckd",
+   "weak kidney",
+   "weak kidneys",
+   "kidney problem",
+   "kidney damage",
+   "gurde ki bimari",
+   "गुर्दे की बीमारी",
+   "किडनी फेल",
+   "किडनी की बीमारी"
+  ],
+  "heard": [],
+  "region": "kidneys",
+  "effect": "slow_flow",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "obj.blood_test",
+   "obj.doctor",
+   "drink.water"
+  ],
+  "avoid": [
+   "avoid.salt",
+   "avoid.pickle"
+  ],
+  "measure": [
+   "obj.bp_cuff"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "fatty_liver",
+  "en": "Fatty liver",
+  "hi": "फैटी लिवर",
+  "aliases": [
+   "fatty liver",
+   "liver fat",
+   "fatty liver disease",
+   "फैटी लिवर",
+   "फैटी लीवर"
+  ],
+  "heard": [],
+  "region": "liver",
+  "effect": "swelling",
+  "cause": [
+   "cause.screen"
+  ],
+  "do": [
+   "act.walk",
+   "food.salad",
+   "food.oats",
+   "obj.blood_test"
+  ],
+  "avoid": [
+   "avoid.alcohol",
+   "avoid.sweets"
+  ],
+  "measure": [
+   "obj.scale"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "cirrhosis",
+  "en": "Liver cirrhosis",
+  "hi": "लिवर सिरोसिस",
+  "aliases": [
+   "cirrhosis",
+   "liver cirrhosis",
+   "liver damage",
+   "liver failure",
+   "सिरोसिस",
+   "लिवर सिरोसिस"
+  ],
+  "heard": [],
+  "region": "liver",
+  "effect": "blockage",
+  "cause": [],
+  "do": [
+   "obj.doctor",
+   "obj.blood_test",
+   "obj.prescription"
+  ],
+  "avoid": [
+   "avoid.alcohol",
+   "avoid.salt"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "gallstones",
+  "en": "Gallstones",
+  "hi": "पित्त की पथरी",
+  "aliases": [
+   "gallstone",
+   "gallstones",
+   "gall stone",
+   "gall bladder stone",
+   "gallbladder stone",
+   "pitt ki pathri",
+   "pitte ki pathri",
+   "पित्त की पथरी",
+   "पित्ताशय की पथरी"
+  ],
+  "heard": [],
+  "region": "liver",
+  "effect": "blockage",
+  "cause": [
+   "cause.stone"
+  ],
+  "do": [
+   "food.light_meal",
+   "food.salad",
+   "obj.xray",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.fried",
+   "avoid.fast_food"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "acidity",
+  "en": "Acidity (acid reflux / GERD)",
+  "hi": "एसिडिटी",
+  "aliases": [
+   "acidity",
+   "acid reflux",
+   "reflux",
+   "gerd",
+   "heartburn",
+   "heart burn",
+   "एसिडिटी"
+  ],
+  "heard": [],
+  "region": "stomach",
+  "effect": "acid",
+  "cause": [],
+  "do": [
+   "food.light_meal",
+   "food.banana",
+   "drink.water",
+   "act.sit_upright"
+  ],
+  "avoid": [
+   "avoid.fried",
+   "food.chilli",
+   "act.lie_after_meal"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "gastritis",
+  "en": "Gastritis (gas)",
+  "hi": "गैस्ट्राइटिस (गैस)",
+  "aliases": [
+   "gastritis",
+   "gastric",
+   "gastric problem",
+   "gas problem",
+   "gas trouble",
+   "bloating",
+   "pet me gas",
+   "pet mein gas",
+   "पेट में गैस",
+   "गैस्ट्राइटिस",
+   "गैस की समस्या"
+  ],
+  "heard": [
+   "cost righteous"
+  ],
+  "region": "stomach",
+  "effect": "inflammation",
+  "cause": [],
+  "do": [
+   "food.light_meal",
+   "food.curd",
+   "drink.buttermilk",
+   "obj.clock"
+  ],
+  "avoid": [
+   "avoid.fried",
+   "food.chilli",
+   "avoid.alcohol"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "stomach_ulcer",
+  "en": "Stomach ulcer",
+  "hi": "पेट का अल्सर",
+  "aliases": [
+   "ulcer",
+   "stomach ulcer",
+   "peptic ulcer",
+   "pet ka ulcer",
+   "पेट में अल्सर",
+   "पेट का अल्सर",
+   "अल्सर"
+  ],
+  "heard": [],
+  "region": "stomach",
+  "effect": "acid",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "food.light_meal",
+   "obj.clock",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.cigarette",
+   "avoid.alcohol",
+   "food.chilli"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "ibs",
+  "en": "IBS (irritable bowel)",
+  "hi": "आईबीएस",
+  "aliases": [
+   "ibs",
+   "irritable bowel",
+   "irritable bowel syndrome",
+   "आईबीएस"
+  ],
+  "heard": [],
+  "region": "intestines",
+  "effect": "cramp",
+  "cause": [],
+  "do": [
+   "food.curd",
+   "act.walk",
+   "act.deep_breathing",
+   "drink.water"
+  ],
+  "avoid": [
+   "avoid.fried",
+   "avoid.coffee"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "constipation",
+  "en": "Constipation",
+  "hi": "कब्ज़",
+  "aliases": [
+   "constipation",
+   "constipated",
+   "kabj",
+   "kabz",
+   "qabz",
+   "kabji",
+   "कब्ज",
+   "कब्ज़",
+   "कब्जियत",
+   "कब्ज़ियत"
+  ],
+  "heard": [],
+  "region": "intestines",
+  "effect": "blockage",
+  "cause": [],
+  "do": [
+   "drink.water",
+   "food.papaya",
+   "food.salad",
+   "act.walk",
+   "food.oats"
+  ],
+  "avoid": [
+   "avoid.fast_food"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "piles",
+  "en": "Piles (haemorrhoids)",
+  "hi": "बवासीर",
+  "aliases": [
+   "piles",
+   "hemorrhoids",
+   "haemorrhoids",
+   "bawasir",
+   "bavasir",
+   "bawaseer",
+   "बवासीर",
+   "पाइल्स"
+  ],
+  "heard": [],
+  "region": "intestines",
+  "effect": "swelling",
+  "cause": [],
+  "do": [
+   "drink.water",
+   "food.papaya",
+   "food.salad",
+   "act.walk"
+  ],
+  "avoid": [
+   "avoid.fast_food",
+   "food.chilli"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "fissure",
+  "en": "Anal fissure",
+  "hi": "फिशर",
+  "aliases": [
+   "fissure",
+   "anal fissure",
+   "fisher",
+   "फिशर"
+  ],
+  "heard": [],
+  "region": "intestines",
+  "effect": "pain",
+  "cause": [],
+  "do": [
+   "drink.water",
+   "food.papaya",
+   "food.salad"
+  ],
+  "avoid": [
+   "avoid.fast_food",
+   "food.chilli"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "hernia",
+  "en": "Hernia",
+  "hi": "हर्निया",
+  "aliases": [
+   "hernia",
+   "harniya",
+   "harnia",
+   "हर्निया",
+   "हर निया"
+  ],
+  "heard": [],
+  "region": "intestines",
+  "effect": "swelling",
+  "cause": [],
+  "do": [
+   "obj.doctor",
+   "act.walk"
+  ],
+  "avoid": [
+   "avoid.heavy_lifting"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "appendicitis",
+  "en": "Appendicitis",
+  "hi": "अपेंडिक्स",
+  "aliases": [
+   "appendicitis",
+   "appendix",
+   "appendix pain",
+   "अपेंडिक्स",
+   "अपेंडिसाइटिस"
+  ],
+  "heard": [],
+  "region": "intestines",
+  "effect": "inflammation",
+  "cause": [],
+  "do": [
+   "obj.hospital"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "urgent"
+ },
+ {
+  "id": "migraine",
+  "en": "Migraine",
+  "hi": "माइग्रेन",
+  "aliases": [
+   "migraine",
+   "migrane",
+   "maigren",
+   "migraine attack",
+   "माइग्रेन",
+   "आधासीसी"
+  ],
+  "heard": [],
+  "region": "head",
+  "effect": "pain",
+  "cause": [
+   "cause.sun",
+   "cause.screen"
+  ],
+  "do": [
+   "act.sleep",
+   "act.rest",
+   "drink.water",
+   "obj.light"
+  ],
+  "avoid": [
+   "avoid.late_screen",
+   "avoid.coffee"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "epilepsy",
+  "en": "Epilepsy (fits)",
+  "hi": "मिर्गी",
+  "aliases": [
+   "epilepsy",
+   "epileptic",
+   "fits",
+   "mirgi",
+   "mirgee",
+   "मिर्गी"
+  ],
+  "heard": [],
+  "region": "brain",
+  "effect": "nerve",
+  "cause": [],
+  "do": [
+   "obj.prescription",
+   "act.sleep",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.alcohol"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "parkinsons",
+  "en": "Parkinson's disease",
+  "hi": "पार्किंसन",
+  "aliases": [
+   "parkinson",
+   "parkinsons",
+   "parkinson's",
+   "shaking hands",
+   "hand tremor",
+   "tremor",
+   "haath kaampna",
+   "हाथ कांपना",
+   "पार्किंसन",
+   "पार्किन्सन",
+   "पार्किंसंस"
+  ],
+  "heard": [],
+  "region": "brain",
+  "effect": "nerve",
+  "cause": [
+   "cause.ageing"
+  ],
+  "do": [
+   "act.walk",
+   "act.stretch",
+   "obj.prescription",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "dementia",
+  "en": "Dementia (memory loss)",
+  "hi": "भूलने की बीमारी",
+  "aliases": [
+   "dementia",
+   "alzheimer",
+   "alzheimers",
+   "alzheimer's",
+   "memory loss",
+   "forgetting things",
+   "bhoolne ki bimari",
+   "भूलने की बीमारी",
+   "याददाश्त कमज़ोर",
+   "याददाश्त कमजोर"
+  ],
+  "heard": [],
+  "region": "brain",
+  "effect": "slow_flow",
+  "cause": [
+   "cause.ageing"
+  ],
+  "do": [
+   "act.read",
+   "act.walk",
+   "obj.calendar",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "depression",
+  "en": "Depression",
+  "hi": "डिप्रेशन (अवसाद)",
+  "aliases": [
+   "depression",
+   "depressed",
+   "feeling low",
+   "sad all the time",
+   "udaas",
+   "udas",
+   "dipression",
+   "डिप्रेशन",
+   "अवसाद",
+   "उदास"
+  ],
+  "heard": [],
+  "region": "brain",
+  "effect": "stress",
+  "cause": [],
+  "do": [
+   "act.walk",
+   "act.sunlight",
+   "act.sleep",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.alcohol"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "anxiety",
+  "en": "Anxiety",
+  "hi": "घबराहट (एंग्ज़ायटी)",
+  "aliases": [
+   "anxiety",
+   "anxious",
+   "panic attack",
+   "panic",
+   "ghabrahat",
+   "ghabrahat hoti",
+   "bechaini",
+   "घबराहट",
+   "बेचैनी",
+   "एंग्जायटी"
+  ],
+  "heard": [],
+  "region": "brain",
+  "effect": "stress",
+  "cause": [],
+  "do": [
+   "act.deep_breathing",
+   "act.walk",
+   "act.yoga",
+   "act.meditate"
+  ],
+  "avoid": [
+   "avoid.coffee"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "insomnia",
+  "en": "Insomnia (poor sleep)",
+  "hi": "नींद न आना",
+  "aliases": [
+   "insomnia",
+   "can't sleep",
+   "cannot sleep",
+   "no sleep",
+   "neend nahi aati",
+   "neend nahi",
+   "नींद नहीं आती",
+   "नींद न आना",
+   "अनिद्रा",
+   "नींद ना आना",
+   "नींद नहीं आ रही",
+   "neend na aana"
+  ],
+  "heard": [],
+  "region": "brain",
+  "effect": "sleep",
+  "cause": [
+   "cause.screen"
+  ],
+  "do": [
+   "act.sleep",
+   "obj.clock",
+   "act.read"
+  ],
+  "avoid": [
+   "avoid.late_screen",
+   "avoid.coffee"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "sleep_apnoea",
+  "en": "Snoring (sleep apnoea)",
+  "hi": "खर्राटे",
+  "aliases": [
+   "sleep apnea",
+   "sleep apnoea",
+   "snoring",
+   "snore",
+   "kharrate",
+   "kharate",
+   "खर्राटे"
+  ],
+  "heard": [],
+  "region": "throat",
+  "effect": "breathing",
+  "cause": [],
+  "do": [
+   "act.walk",
+   "obj.pillow",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.alcohol",
+   "avoid.cigarette"
+  ],
+  "measure": [
+   "obj.scale"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "vertigo",
+  "en": "Vertigo (spinning dizziness)",
+  "hi": "चक्कर",
+  "aliases": [
+   "vertigo",
+   "dizziness",
+   "dizzy",
+   "giddiness",
+   "chakkar",
+   "chakar",
+   "चक्कर"
+  ],
+  "heard": [
+   "thirty go"
+  ],
+  "region": "head",
+  "effect": "nerve",
+  "cause": [],
+  "do": [
+   "act.sit_upright",
+   "act.rest",
+   "drink.water",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.bp_cuff"
+  ],
+  "care": "doctor"
+ },
+ {
+  "id": "eczema",
+  "en": "Eczema",
+  "hi": "एक्ज़िमा",
+  "aliases": [
+   "eczema",
+   "exema",
+   "ekzima",
+   "एक्जिमा",
+   "एक्ज़िमा"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "inflammation",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "obj.moisturiser",
+   "obj.shower",
+   "obj.towel"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "psoriasis",
+  "en": "Psoriasis",
+  "hi": "सोरायसिस",
+  "aliases": [
+   "psoriasis",
+   "sorayasis",
+   "soriasis",
+   "सोरायसिस"
+  ],
+  "heard": [
+   "sorry asses"
+  ],
+  "region": "skin",
+  "effect": "inflammation",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "obj.moisturiser",
+   "act.sunlight",
+   "act.deep_breathing",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.alcohol",
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "acne",
+  "en": "Acne (pimples)",
+  "hi": "मुँहासे",
+  "aliases": [
+   "acne",
+   "pimples",
+   "pimple",
+   "muhase",
+   "muhaase",
+   "munhase",
+   "मुंहासे",
+   "मुँहासे",
+   "कील मुंहासे",
+   "मुहासे",
+   "मुहांसे"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "inflammation",
+  "cause": [],
+  "do": [
+   "obj.soap",
+   "drink.water",
+   "act.sleep",
+   "obj.towel"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "vitiligo",
+  "en": "Vitiligo (white patches)",
+  "hi": "सफ़ेद दाग",
+  "aliases": [
+   "vitiligo",
+   "white patches",
+   "white spots on skin",
+   "safed daag",
+   "safed dag",
+   "सफेद दाग",
+   "सफ़ेद दाग"
+  ],
+  "heard": [
+   "literally go"
+  ],
+  "region": "skin",
+  "effect": "highlight",
+  "cause": [
+   "cause.genes"
+  ],
+  "do": [
+   "obj.sunscreen",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "hair_fall",
+  "en": "Hair fall",
+  "hi": "बाल झड़ना",
+  "aliases": [
+   "hair fall",
+   "hair loss",
+   "hairfall",
+   "losing hair",
+   "baal jhadna",
+   "baal gir rahe",
+   "बाल झड़ना",
+   "बाल गिरना",
+   "बाल झड़ रहे",
+   "बाल झड़ने"
+  ],
+  "heard": [
+   "half full"
+  ],
+  "region": "head",
+  "effect": "highlight",
+  "cause": [],
+  "do": [
+   "food.egg",
+   "food.dal",
+   "food.palak",
+   "act.sleep",
+   "obj.blood_test"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "dandruff",
+  "en": "Dandruff",
+  "hi": "रूसी",
+  "aliases": [
+   "dandruff",
+   "roosi",
+   "rusi",
+   "रूसी",
+   "डैंड्रफ"
+  ],
+  "heard": [],
+  "region": "head",
+  "effect": "inflammation",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.shower",
+   "obj.towel"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "heat_stroke",
+  "en": "Heat stroke",
+  "hi": "हीट स्ट्रोक",
+  "aliases": [
+   "heat stroke",
+   "heatstroke",
+   "sunstroke",
+   "sun stroke",
+   "हीट स्ट्रोक",
+   "लू से बेहोश"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "fever",
+  "cause": [
+   "cause.heat",
+   "cause.sun"
+  ],
+  "do": [
+   "obj.phone_112",
+   "obj.hospital",
+   "drink.water"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "emergency"
+ },
+ {
+  "id": "heat_exhaustion",
+  "en": "Heat exhaustion (loo)",
+  "hi": "लू लगना",
+  "aliases": [
+   "heat exhaustion",
+   "heat sickness",
+   "loo lagna",
+   "loo lag gayi",
+   "loo lag gaya",
+   "lu lagna",
+   "lu lag gayi",
+   "लू लगना",
+   "लू लग गई",
+   "लू लग गया",
+   "लू"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "dehydration",
+  "cause": [
+   "cause.heat",
+   "cause.sun"
+  ],
+  "do": [
+   "drink.ors",
+   "drink.water",
+   "obj.cap",
+   "obj.umbrella",
+   "act.rest"
+  ],
+  "avoid": [],
+  "measure": [
+   "obj.thermometer"
+  ],
+  "care": "urgent"
+ },
+ {
+  "id": "dehydration",
+  "en": "Dehydration",
+  "hi": "पानी की कमी",
+  "aliases": [
+   "dehydration",
+   "dehydrated",
+   "paani ki kami",
+   "pani ki kami",
+   "पानी की कमी",
+   "डिहाइड्रेशन"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "dehydration",
+  "cause": [
+   "cause.heat"
+  ],
+  "do": [
+   "drink.ors",
+   "drink.water",
+   "drink.coconut_water",
+   "obj.water_bottle"
+  ],
+  "avoid": [
+   "avoid.alcohol",
+   "avoid.cola"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "cataract",
+  "en": "Cataract",
+  "hi": "मोतियाबिंद",
+  "aliases": [
+   "cataract",
+   "motiyabind",
+   "motiyabindu",
+   "मोतियाबिंद",
+   "मोतियाबिन्द"
+  ],
+  "heard": [],
+  "region": "eyes",
+  "effect": "highlight",
+  "cause": [
+   "cause.ageing",
+   "cause.sun"
+  ],
+  "do": [
+   "obj.eye_check",
+   "obj.sunglasses",
+   "obj.light"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "glaucoma",
+  "en": "Glaucoma",
+  "hi": "काला मोतिया",
+  "aliases": [
+   "glaucoma",
+   "kala motiya",
+   "काला मोतिया",
+   "ग्लूकोमा"
+  ],
+  "heard": [],
+  "region": "eyes",
+  "effect": "pressure",
+  "cause": [
+   "cause.genes",
+   "cause.ageing"
+  ],
+  "do": [
+   "obj.eye_check",
+   "obj.prescription"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "eye_strain",
+  "en": "Dry eyes (eye strain)",
+  "hi": "आँखों में सूखापन",
+  "aliases": [
+   "dry eyes",
+   "dry eye",
+   "eye strain",
+   "tired eyes",
+   "burning eyes",
+   "aankhon mein jalan",
+   "आंखों में सूखापन",
+   "आँखों में जलन",
+   "आंखों में जलन"
+  ],
+  "heard": [
+   "trial eyes"
+  ],
+  "region": "eyes",
+  "effect": "inflammation",
+  "cause": [
+   "cause.screen"
+  ],
+  "do": [
+   "act.take_break",
+   "obj.glasses",
+   "drink.water",
+   "act.sleep"
+  ],
+  "avoid": [
+   "avoid.late_screen"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "weak_eyesight",
+  "en": "Weak eyesight",
+  "hi": "कमज़ोर नज़र",
+  "aliases": [
+   "weak eyesight",
+   "weak eyes",
+   "blurry vision",
+   "blurred vision",
+   "nazar kamzor",
+   "nazar kamjor",
+   "नज़र कमज़ोर",
+   "नजर कमजोर",
+   "धुंधला दिखना",
+   "कमजोर नजर",
+   "कमज़ोर नज़र",
+   "आंखें कमजोर",
+   "आँखें कमज़ोर"
+  ],
+  "heard": [],
+  "region": "eyes",
+  "effect": "highlight",
+  "cause": [
+   "cause.screen"
+  ],
+  "do": [
+   "obj.eye_check",
+   "obj.glasses",
+   "obj.light",
+   "act.take_break"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "tooth_decay",
+  "en": "Toothache (tooth decay)",
+  "hi": "दाँत दर्द",
+  "aliases": [
+   "toothache",
+   "tooth ache",
+   "tooth pain",
+   "tooth decay",
+   "cavity",
+   "cavities",
+   "daant dard",
+   "dant dard",
+   "daant me keeda",
+   "दांत दर्द",
+   "दाँत दर्द",
+   "दांत में कीड़ा"
+  ],
+  "heard": [],
+  "region": "head",
+  "effect": "pain",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.toothbrush",
+   "obj.dentist",
+   "drink.water"
+  ],
+  "avoid": [
+   "avoid.sweets",
+   "avoid.cola"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "gum_disease",
+  "en": "Bleeding gums (gum disease)",
+  "hi": "मसूड़ों से खून",
+  "aliases": [
+   "bleeding gums",
+   "gum disease",
+   "gum bleeding",
+   "pyorrhea",
+   "pyria",
+   "masoodon se khoon",
+   "मसूड़ों से खून",
+   "पायरिया"
+  ],
+  "heard": [],
+  "region": "head",
+  "effect": "inflammation",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.toothbrush",
+   "obj.dentist"
+  ],
+  "avoid": [
+   "avoid.tobacco",
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "hearing_loss",
+  "en": "Hearing loss",
+  "hi": "कम सुनाई देना",
+  "aliases": [
+   "hearing loss",
+   "hard of hearing",
+   "can't hear properly",
+   "kam sunai",
+   "kam sunai deta",
+   "बहरापन",
+   "कम सुनाई"
+  ],
+  "heard": [],
+  "region": "head",
+  "effect": "highlight",
+  "cause": [
+   "cause.loud_noise",
+   "cause.ageing"
+  ],
+  "do": [
+   "obj.ear_check",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "prostate",
+  "en": "Enlarged prostate",
+  "hi": "प्रोस्टेट बढ़ना",
+  "aliases": [
+   "prostate",
+   "enlarged prostate",
+   "bph",
+   "prostate problem",
+   "प्रोस्टेट"
+  ],
+  "heard": [],
+  "region": "bladder",
+  "effect": "swelling",
+  "cause": [
+   "cause.ageing"
+  ],
+  "do": [
+   "obj.doctor",
+   "obj.blood_test",
+   "act.walk"
+  ],
+  "avoid": [
+   "avoid.coffee",
+   "avoid.alcohol"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "period_pain",
+  "en": "Period pain",
+  "hi": "माहवारी का दर्द",
+  "aliases": [
+   "period pain",
+   "period cramps",
+   "menstrual cramps",
+   "menstrual pain",
+   "painful periods",
+   "periods pain",
+   "mahwari dard",
+   "पीरियड दर्द",
+   "पीरियड में दर्द",
+   "माहवारी में दर्द",
+   "माहवारी का दर्द"
+  ],
+  "heard": [],
+  "region": "bladder",
+  "effect": "cramp",
+  "cause": [],
+  "do": [
+   "obj.hot_water_bag",
+   "act.walk",
+   "act.yoga",
+   "drink.warm_water"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "irregular_periods",
+  "en": "Irregular periods",
+  "hi": "अनियमित माहवारी",
+  "aliases": [
+   "irregular periods",
+   "irregular period",
+   "periods not coming",
+   "missed periods",
+   "late periods",
+   "अनियमित माहवारी",
+   "पीरियड्स नहीं आते",
+   "पीरियड्स अनियमित"
+  ],
+  "heard": [],
+  "region": "bladder",
+  "effect": "highlight",
+  "cause": [],
+  "do": [
+   "obj.calendar",
+   "act.track",
+   "act.walk",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "menopause",
+  "en": "Menopause",
+  "hi": "रजोनिवृत्ति (मेनोपॉज़)",
+  "aliases": [
+   "menopause",
+   "hot flashes",
+   "hot flushes",
+   "मेनोपॉज",
+   "रजोनिवृत्ति"
+  ],
+  "heard": [
+   "men a pause"
+  ],
+  "region": "whole_body",
+  "effect": "highlight",
+  "cause": [
+   "cause.ageing"
+  ],
+  "do": [
+   "act.walk",
+   "drink.milk",
+   "act.sunlight",
+   "act.sleep"
+  ],
+  "avoid": [
+   "avoid.coffee",
+   "avoid.alcohol"
+  ],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "morning_sickness",
+  "en": "Morning sickness (pregnancy)",
+  "hi": "गर्भावस्था में उल्टी",
+  "aliases": [
+   "morning sickness",
+   "pregnancy nausea",
+   "pregnancy vomiting",
+   "vomiting in pregnancy",
+   "प्रेगनेंसी में उल्टी",
+   "गर्भावस्था में उल्टी"
+  ],
+  "heard": [],
+  "region": "stomach",
+  "effect": "highlight",
+  "cause": [],
+  "do": [
+   "food.light_meal",
+   "drink.water",
+   "food.banana",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.fried"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "breast_cancer",
+  "en": "Breast cancer (breast lump)",
+  "hi": "स्तन कैंसर",
+  "aliases": [
+   "breast cancer",
+   "breast lump",
+   "lump in breast",
+   "lump in my breast",
+   "स्तन कैंसर",
+   "स्तन में गांठ"
+  ],
+  "heard": [],
+  "region": "chest",
+  "effect": "swelling",
+  "cause": [
+   "cause.genes",
+   "cause.ageing"
+  ],
+  "do": [
+   "obj.doctor",
+   "obj.xray"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "cervical_cancer",
+  "en": "Cervical cancer",
+  "hi": "सर्वाइकल कैंसर",
+  "aliases": [
+   "cervical cancer",
+   "hpv",
+   "cancer of the cervix",
+   "सर्वाइकल कैंसर",
+   "बच्चेदानी का कैंसर"
+  ],
+  "heard": [],
+  "region": "bladder",
+  "effect": "swelling",
+  "cause": [
+   "cause.germs"
+  ],
+  "do": [
+   "obj.vaccine",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "mouth_cancer",
+  "en": "Mouth cancer",
+  "hi": "मुँह का कैंसर",
+  "aliases": [
+   "mouth cancer",
+   "oral cancer",
+   "munh ka cancer",
+   "मुंह का कैंसर",
+   "मुँह का कैंसर"
+  ],
+  "heard": [],
+  "region": "head",
+  "effect": "swelling",
+  "cause": [],
+  "do": [
+   "obj.dentist",
+   "obj.doctor"
+  ],
+  "avoid": [
+   "avoid.tobacco",
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "lung_cancer",
+  "en": "Lung cancer",
+  "hi": "फेफड़ों का कैंसर",
+  "aliases": [
+   "lung cancer",
+   "फेफड़ों का कैंसर",
+   "फेफड़े का कैंसर"
+  ],
+  "heard": [],
+  "region": "lungs",
+  "effect": "blockage",
+  "cause": [
+   "cause.smoke_dust"
+  ],
+  "do": [
+   "obj.doctor",
+   "obj.xray"
+  ],
+  "avoid": [
+   "avoid.cigarette"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "cancer",
+  "en": "Cancer",
+  "hi": "कैंसर",
+  "aliases": [
+   "cancer",
+   "kainsar",
+   "tumour",
+   "tumor",
+   "कैंसर",
+   "ट्यूमर"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "highlight",
+  "cause": [],
+  "do": [
+   "obj.doctor",
+   "obj.hospital"
+  ],
+  "avoid": [
+   "avoid.tobacco"
+  ],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "snake_bite",
+  "en": "Snake bite",
+  "hi": "साँप का काटना",
+  "aliases": [
+   "snake bite",
+   "snakebite",
+   "bitten by a snake",
+   "saanp ne kata",
+   "saap ne kata",
+   "saanp ne kaata",
+   "सांप ने काटा",
+   "साँप ने काटा",
+   "साँप का काटना"
+  ],
+  "heard": [],
+  "region": "whole_body",
+  "effect": "nerve",
+  "cause": [
+   "cause.snake"
+  ],
+  "do": [
+   "obj.phone_112",
+   "obj.hospital"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "emergency"
+ },
+ {
+  "id": "burns",
+  "en": "Burns",
+  "hi": "जलना",
+  "aliases": [
+   "burn",
+   "burns",
+   "burnt my",
+   "burned my",
+   "jal gaya",
+   "jal gayi",
+   "जल गया",
+   "जल गई",
+   "जलने का घाव",
+   "जलना",
+   "जल गया हूं",
+   "जल गया हूँ"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "inflammation",
+  "cause": [
+   "cause.heat"
+  ],
+  "do": [
+   "obj.clean_tap",
+   "obj.bandage",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "doctor"
+ },
+ {
+  "id": "wounds",
+  "en": "Cuts and wounds",
+  "hi": "घाव",
+  "aliases": [
+   "wound",
+   "wounds",
+   "deep cut",
+   "cut my",
+   "cut myself",
+   "ghav",
+   "ghaav",
+   "घाव",
+   "कट गया"
+  ],
+  "heard": [],
+  "region": "skin",
+  "effect": "pain",
+  "cause": [
+   "cause.injury"
+  ],
+  "do": [
+   "obj.soap",
+   "obj.clean_tap",
+   "obj.bandage",
+   "obj.vaccine"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ },
+ {
+  "id": "nosebleed",
+  "en": "Nosebleed",
+  "hi": "नकसीर",
+  "aliases": [
+   "nosebleed",
+   "nose bleed",
+   "nose bleeding",
+   "bleeding nose",
+   "naksir",
+   "nakseer",
+   "naak se khoon",
+   "नकसीर",
+   "नाक से खून"
+  ],
+  "heard": [
+   "no splayed"
+  ],
+  "region": "head",
+  "effect": "highlight",
+  "cause": [
+   "cause.heat"
+  ],
+  "do": [
+   "act.sit_upright",
+   "obj.ice_pack",
+   "obj.doctor"
+  ],
+  "avoid": [],
+  "measure": [],
+  "care": "self"
+ }
+]

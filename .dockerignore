@@ -1,6 +1,7 @@
 **
 !server/
 !server/*.py
+!server/diseases.json
 !server/requirements.txt
 !worker/
 !worker/*.py
