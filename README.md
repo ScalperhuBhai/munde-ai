@@ -87,4 +87,7 @@ The Chromium gate in `tests/demo_browser.cjs` runs against a built studio and th
 
 ## Team
 
-[Owner fills]
+VixitAI Labs, Ranchi, India.
+
+- **Shreshtha Kumar** — business and operations. IIT Patna graduate. Director of Business Operations at Propbase at 22.
+- **Yash Kumar** — product and engineering. Builds the VixitAI Clinic EMR that runs a hospital and two clinics.
