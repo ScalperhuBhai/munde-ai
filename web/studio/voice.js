@@ -17,6 +17,24 @@ async function proof(token) {
   }
   throw new Error('Connection check expired. Please try again.');
 }
+// Optional OpenAI voice: a signed challenge, then the browser's WebRTC offer goes to the same-origin API.
+export async function negotiateOpenAI({sdp,lang,signal}){
+  const challenge=await fetch(endpoint('challenge'),{signal});
+  if(!challenge.ok)throw new Error('Could not start a secure call. Try again.');
+  const {token}=await challenge.json();
+  const solution=await proof(token);
+  signal.throwIfAborted();
+  const response=await fetch(endpoint('openai-live'),{
+    method:'POST',headers:{'Content-Type':'application/json'},signal,
+    body:JSON.stringify({sdp,lang,token,solution})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||'OpenAI voice is unavailable.');
+  return result;
+}
+export function endOpenAI(room){
+  return fetch(endpoint('openai-live-close'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room}),keepalive:true}).catch(()=>{});
+}
 export async function connect({lang, microphone, signal, onEvent, onCaption, onStatus, onClose, memory}) {
   const beatOutput = audibleBeats(onEvent);
   const LK = window.LivekitClient;

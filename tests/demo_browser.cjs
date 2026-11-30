@@ -11,7 +11,9 @@ const cases = {
   fever: ['I have a fever', 'मुझे बुखार है', 'whole_body', 'fever', 'obj.thermometer', 'food.khichdi'],
   bp: ['My BP is 160', 'मेरा बीपी 160 है', 'heart', 'pressure', 'obj.bp_cuff', 'food.palak', 'avoid.pickle'],
   acid: ['I have heartburn after meals. What should I avoid?', 'खाने के बाद पेट में जलन है। किन चीज़ों से बचूँ?', 'stomach', 'acid', 'food.banana', 'avoid.fried'],
+  dengue: ['I have dengue', 'मुझे डेंगू है', 'whole_body', 'fever', 'cause.mosquito', 'obj.thermometer', 'obj.mosquito_net', 'obj.doctor'],
 };
+const keyNotSet = {en:'OpenAI voice: key not set — using the free demo voice', hi:'OpenAI आवाज़: कुंजी सेट नहीं — मुफ़्त डेमो आवाज़ चल रही है'};
 function voiceFixture() {
   window.spoken = [];
   class Utterance { constructor(text) { this.text = text; } }
@@ -56,6 +58,7 @@ async function verifyPage(browser, width, lang, renderers) {
     await page.getByText(banner,{exact:true}).waitFor();
     assert(!requests.some(url=>/renderer-|vendor\/livekit/.test(url)), 'initial load fetched 3D or room code');
     await page.locator('select').selectOption(lang);
+    await page.getByText(keyNotSet[lang],{exact:true}).waitFor();
     for (const [name, sample] of Object.entries(cases)) {
       const result=await type(page,sample[lang==='en'?0:1]);
       assert.equal(result.action,'scene');
@@ -107,8 +110,8 @@ async function verifyPage(browser, width, lang, renderers) {
     await noOverflow(page);
     assert.deepEqual(errors,[]);
     assert(requests.every(url=>url.startsWith(base+'/') || url.startsWith('data:')));
-    assert(!requests.some(url=>/\/api\/(token|turn|challenge)|\/vendor\/livekit/.test(url)));
-    console.log(width,lang,'headache, fever, BP 160, heartburn + avoid, 112, Forget passed');
+    assert(!requests.some(url=>/\/api\/(token|turn|challenge|openai-live)|\/vendor\/livekit|openai-live-/.test(url)));
+    console.log(width,lang,'headache, fever, BP 160, heartburn + avoid, dengue + cause, OpenAI key not set, 112, Forget passed');
   } finally {await page.close();}
 }
 async function silentFallback(browser) {
@@ -124,13 +127,33 @@ async function silentFallback(browser) {
     console.log('Silent timed playback and reduced-motion body passed');
   } finally {await page.close();}
 }
+// With a key the call would use OpenAI voice. A failing provider must fall back to the free demo voice.
+async function openaiFallback(browser) {
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => {if(m.type()==='error' && !/status of 503/.test(m.text()))errors.push(m.text());});
+  try {
+    await page.route('**/api/health', r => r.fulfill({json:{ok:true, mode:'demo', openai:{available:true, provider:'openai'}}}));
+    await page.route('**/api/openai-live', r => r.fulfill({status:503, json:{error:'OpenAI voice connection unavailable.'}}));
+    await page.goto(base);
+    await page.getByText('Voice by OpenAI · typing uses the free demo engine',{exact:true}).waitFor();
+    await page.locator('.speak-action').click();
+    await page.getByText('OpenAI voice connection unavailable. Using the free demo voice.',{exact:true}).waitFor({timeout:30000});
+    await type(page,'I have dengue');
+    await page.locator('figure.cause[data-picture="cause.mosquito"]').waitFor();
+    assert.deepEqual(errors,[]);
+    console.log('OpenAI voice failure falls back to the demo voice passed');
+  } finally {await page.close();}
+}
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
-    args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+    args:['--no-sandbox','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try {
     const renderers=new Set();
     for (const width of [1440,390]) for (const lang of ['en','hi']) await verifyPage(browser,width,lang,renderers);
     assert(renderers.has('3d'),'no WebGL body seen');
     await silentFallback(browser);
+    await openaiFallback(browser);
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

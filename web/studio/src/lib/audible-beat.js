@@ -1,7 +1,9 @@
 // A reliable data packet can overtake the same turn's WebRTC jitter buffer.
 // Use only the assistant's received audio. No microphone or persistence.
+import {displayLevel} from './voice-level.js';
+
 export function audibleBeats(deliver) {
-  let ctx, source, analyser, samples, pending, timer;
+  let ctx, source, analyser, samples, pending, timer, microphone, micAnalyser, micSamples;
   function cancel() {
     clearTimeout(timer);
     pending = null;
@@ -11,17 +13,32 @@ export function audibleBeats(deliver) {
     cancel();
     for (const event of batch || []) deliver(event);
   }
-  function attach(stream) {
+  function attach(stream,side='output') {
+    const input=side==='input';
+    if(input){microphone?.disconnect();micAnalyser?.disconnect();microphone=micAnalyser=null;}
+    else {
+      // An old track can disappear while its diagram is waiting for playout.
+      cancel();source?.disconnect();analyser?.disconnect();source=analyser=null;
+    }
     if (!stream || !window.AudioContext) return;
     try {
-      ctx = new AudioContext();
-      analyser = ctx.createAnalyser();
-      analyser.fftSize = 512;
-      samples = new Float32Array(analyser.fftSize);
-      source = ctx.createMediaStreamSource(stream);
-      source.connect(analyser);
+      ctx ||= new AudioContext();
+      const meter=ctx.createAnalyser();
+      meter.fftSize=512;
+      const node=ctx.createMediaStreamSource(stream);
+      node.connect(meter);
+      const buffer=new Float32Array(meter.fftSize);
+      if(input){microphone=node;micAnalyser=meter;micSamples=buffer;}
+      else {source=node;analyser=meter;samples=buffer;}
       ctx.resume().catch(()=>{});
-    } catch { analyser = null; }
+    } catch { /* Playback and the SDK speaker-state fallback still work. */ }
+  }
+  function level(side){
+    const meter=side==='input'?micAnalyser:analyser;
+    const buffer=side==='input'?micSamples:samples;
+    if(!meter || ctx?.state!=='running')return null;
+    meter.getFloatTimeDomainData(buffer);
+    return displayLevel(buffer);
   }
   function event(msg) {
     if (msg.type === 'beat' && analyser && ctx.state === 'running') {
@@ -44,8 +61,8 @@ export function audibleBeats(deliver) {
   }
   function close() {
     cancel();
-    source?.disconnect();
+    attach(null,'input');attach(null);
     ctx?.close().catch(()=>{});
   }
-  return {attach,event,close};
+  return {attach,event,close,level};
 }

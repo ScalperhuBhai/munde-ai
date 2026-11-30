@@ -7,7 +7,8 @@ import {spokenTopic} from '../components/SpokenDiagram';
 import {deviceVoice} from '../../device-voice';
 import {createContext,useContext,useEffect,useRef,useState} from 'react';
 import {getLanguageOption,getUiCopy} from '../../src/lib/lexicon';
-import {connect,checkMode,demoReply} from '../../voice';
+import {connect,checkMode,demoReply,negotiateOpenAI,endOpenAI} from '../../voice';
+import {careEvents} from '../../src/lib/care-events.mjs';
 import examples from '../../examples.json';
 
 const Ctx=createContext(null);
@@ -24,6 +25,15 @@ function visual(event){
   return {...empty,body:event.regions?.length?{region:event.focus||event.regions[0],effect:event.effect||'highlight',camera:event.focus==='whole_body'?'wide':'focus'}:null,regions,focus,effect:effects.has(event.effect)?event.effect:null,
     causeCaption:event.cause?.label||'',steps:(event.steps||[]).map(s=>({icon:iconMap[s.icon]||s.icon,sourceIcon:s.icon,picture:s.picture,mode:s.mode,caption:s.label})),
     reading:bp?{label:'BP',type:'bp',unit:'mmHg',value:bp,secondaryValue:diastolic||undefined}:null};
+}
+// OpenAI voice delegates each care question back to Munde's keyless, checked engine.
+function careCheck(){
+  let topic,turn=0;
+  return async(text,lang,_history,signal)=>{
+    const result=await demoReply(text,lang,topic,signal);
+    if(result.topic)topic=result.topic;
+    return {...result,events:careEvents(result,++turn)};
+  };
 }
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}}
 function readRows(key,valid){
@@ -49,12 +59,13 @@ export function MundeProvider({children}){
   const [spokenCue,setSpokenCue]=useState(null);
   const [phase,setPhase]=useState('home'),[scene,setScene]=useState(empty),[liveUserLine,userLine]=useState(''),[mundeCaption,caption]=useState('');
   const [input,setInput]=useState(''),[errorBanner,error]=useState(''),[mode,setMode]=useState('loading'),[callActive,active]=useState(false);
+  const [openai,setOpenai]=useState({available:false}),[openaiCall,setOpenaiCall]=useState(false),openaiReady=useRef(false);
   const [visits,setVisits]=useState(readVisits),[reminders,setReminders]=useState(()=>readRows('munde.studio.care',r=>typeof r.title==='string'));
   const sending=useRef(null), [isSending,setSending]=useState(false);
   const live=useRef(null),opening=useRef(null),generation=useRef(0),urgent=useRef(false),lastScene=useRef(null),lastNotes=useRef([]),listening=useRef(null);
   const navigate=p=>{location.hash=p;setRoute(p);};
   useEffect(()=>{const change=()=>setRoute(routeFromHash());addEventListener('hashchange',change);
-    checkMode().then(h=>setMode(h.resting?'resting':h.mode||'voice')).catch(()=>setMode('offline'));
+    checkMode().then(h=>{setMode(h.resting?'resting':h.mode||'voice');setOpenai(h.openai||{available:false});openaiReady.current=!!h.openai?.available;}).catch(()=>setMode('offline'));
     return ()=>{removeEventListener('hashchange',change);opening.current?.abort();};},[]);
   useEffect(()=>store('munde.studio.visits',visits),[visits]);
   useEffect(()=>store('munde.studio.care',reminders),[reminders]);
@@ -63,7 +74,7 @@ export function MundeProvider({children}){
     sending.current=null;setSending(false);setInput('');
     clock.current=new BeatClock();setBeat(null);setSpokenCue(null);generation.current++; opening.current?.abort();opening.current=null;live.current=null;urgent.current=false;
     listening.current?.abort();listening.current=null;window.speechSynthesis?.cancel();
-    active(false);setPhase('home');error('');userLine('');caption('');setScene(empty);lastScene.current=null;
+    active(false);setOpenaiCall(false);setPhase('home');error('');userLine('');caption('');setScene(empty);lastScene.current=null;
   }
   function accept(e,remember=true){
     if(e.type==='candidates' && !urgent.current && Array.isArray(e.ids)){
@@ -116,8 +127,8 @@ export function MundeProvider({children}){
         await loadVoiceSdk();
         controller.signal.throwIfAborted();
       }
-      const adapter=currentMode==='voice'?connect:deviceVoice;
-      const c=await adapter({localDemo:currentMode==='demo',onError:error,lang:langCode,microphone,signal:controller.signal,
+      const closed=()=>{if(id===generation.current){live.current=null;opening.current=null;setBeat(null);setSpokenCue(null);setOpenaiCall(false);active(false);setPhase('ready');}};
+      const callbacks={onError:error,lang:langCode,microphone,signal:controller.signal,
         memory:()=>({notes:lastNotes.current,scene:visits[0]?.raw||null}),
         onEvent:e=>{if(id===generation.current)accept(e);},
         onStatus:p=>{if(id===generation.current)setPhase(p);},
@@ -126,10 +137,33 @@ export function MundeProvider({children}){
           if(assistant)caption(spokenSentence(s));else userLine(s);
           if(currentMode==='voice' && !clock.current.turn)setSpokenCue(assistant?spokenTopic(s,lastScene.current):null);
         },
-        onClose:()=>{if(id===generation.current){live.current=null;opening.current=null;setBeat(null);setSpokenCue(null);active(false);setPhase('ready');}}});
+        onClose:closed};
+      let c=null,fallback='';
+      if(microphone && openaiReady.current){
+        // Optional OpenAI voice. Any failure falls back to the free demo voice in the same call.
+        let started=false;
+        setOpenaiCall(true);
+        try{
+          const {openaiLive}=await import('../../openai-live');
+          c=await openaiLive({...callbacks,locale:langCode==='en'?'en-IN':'hi-IN',onClose:()=>{if(started)closed();},
+            negotiate:negotiateOpenAI,endSession:endOpenAI,delegateCare:careCheck()});
+          started=true;
+        }catch(e){
+          if(controller.signal.aborted || id!==generation.current)return null;
+          setOpenaiCall(false);setPhase('thinking');
+          fallback=(e?.message||'OpenAI voice is unavailable.')+(langCode==='en'?' Using the free demo voice.':' मुफ़्त डेमो आवाज़ चल रही है।');
+        }
+      }
+      if(!c){
+        const adapter=currentMode==='voice'?connect:deviceVoice;
+        c=await adapter({...callbacks,localDemo:currentMode==='demo'});
+      }
       if(controller.signal.aborted || id!==generation.current){await c.close();return null;}
-      live.current=c;if(microphone&&!c.hasMic)error('Microphone unavailable. Type your question below.');return c;
-    }catch(e){if(id===generation.current){error(e.message||'Could not start the call.');opening.current=null;setSpokenCue(null);active(false);setPhase('ready');}return null;}
+      live.current=c;
+      if(fallback)error(fallback);
+      else if(microphone&&!c.hasMic)error('Microphone unavailable. Type your question below.');
+      return c;
+    }catch(e){if(id===generation.current){error(e.message||'Could not start the call.');opening.current=null;setSpokenCue(null);setOpenaiCall(false);active(false);setPhase('ready');}return null;}
   }
   function present(result,remember=false){
     result.events.forEach(e=>accept(e,remember));caption(result.speech);setPhase('ready');
@@ -161,7 +195,7 @@ export function MundeProvider({children}){
   }
   function changeLanguage(code){if(callActive)reset();language(code);store('munde.studio.language',code);}
   const value={beat,spokenCue,route,navigate,langCode,setLangCode:changeLanguage,langOption:getLanguageOption(langCode),uiCopy:getUiCopy(langCode),isRtl:false,
-    phase,scene,liveUserLine,mundeCaption,errorBanner,voiceLevel:0,user:null,input,setInput,sendText,isSending,callActive,mode,visits,latestMemory:visits[0],reminders,
+    phase,scene,liveUserLine,mundeCaption,errorBanner,voiceLevel:0,user:null,input,setInput,sendText,isSending,callActive,mode,openai,openaiCall,visits,latestMemory:visits[0],reminders,
     handleTalkToMunde:talk,handleResetSession:reset,dismissRedFlag:reset,redFlagSpoken:scene.redFlag?.message,
     handleBodyRegionTap:r=>{if(urgent.current)return;navigate('/');const name=labelRegion(r.replace(/^(left|right)_(.+)$/,'$2_$1'),langCode);setInput(langCode==='en'?'I have a question about my '+name.toLowerCase():name+' के बारे में मेरा एक सवाल है');setScene(visual({regions:[r]}));},
     runDemoScenario:s=>{
