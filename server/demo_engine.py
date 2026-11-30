@@ -72,16 +72,18 @@ MEASURE_ITEM = {item: copy for item, copy in MEASURE.values()}
 MEASURE_ITEM["obj.scale"] = ("Check your weight on a scale now and then.", "समय-समय पर वज़न मशीन पर अपना वज़न देखें।", "समय-समय पर वज़न मशीन पर वेट चेक करें।")
 # Care level lines for the disease library. Emergency rows never get here: they take the 112 path.
 CARE = {
-    "self": ("Self-care is usually enough at first. See a doctor if it does not improve or gets worse.",
-             "शुरुआत में घर पर देखभाल अक्सर काफ़ी होती है। आराम न मिले या तकलीफ़ बढ़े तो डॉक्टर से मिलें।",
-             "शुरू में होम केयर अक्सर काफ़ी होती है। ठीक न हो या बढ़े तो डॉक्टर से मिलें।"),
+    "self": ("Self-care is usually enough at first, but see a doctor if it does not improve or gets worse.",
+             "शुरुआत में घर पर देखभाल अक्सर काफ़ी होती है, पर आराम न मिले या तकलीफ़ बढ़े तो डॉक्टर से मिलें।",
+             "शुरू में होम केयर अक्सर काफ़ी होती है, पर ठीक न हो या बढ़े तो डॉक्टर से मिलें।"),
     "doctor": ("Please see a doctor soon for a proper check.", "सही जाँच के लिए जल्द डॉक्टर से मिलें।",
                "प्रॉपर चेकअप के लिए जल्दी डॉक्टर से मिलें।"),
     "urgent": ("Please see a doctor or go to a hospital today.", "आज ही डॉक्टर से मिलें या अस्पताल जाएँ।",
                "आज ही डॉक्टर से मिलें या हॉस्पिटल जाएँ।"),
 }
-TELE_MANAS = (" Free, private support is on Tele-MANAS: 14416.", " मुफ़्त और गोपनीय सहायता के लिए टेली-मानस 14416 पर कॉल करें।",
-              " फ्री और प्राइवेट सपोर्ट के लिए टेली-मानस 14416 पर कॉल करें।")
+# Each beat is one spoken sentence, so the caption always shows the whole line.
+TELE_MANAS = ("Please see a doctor soon, and for free, private support call Tele-MANAS on 14416.",
+              "जल्द डॉक्टर से मिलें, और मुफ़्त, गोपनीय सहायता के लिए टेली-मानस 14416 पर कॉल करें।",
+              "जल्दी डॉक्टर से मिलें, और फ्री, प्राइवेट सपोर्ट के लिए टेली-मानस 14416 पर कॉल करें।")
 REGION_HI = {"head": "सिर", "brain": "दिमाग", "eyes": "आँखों", "throat": "गले", "chest": "सीने", "heart": "दिल",
              "lungs": "फेफड़ों", "stomach": "पेट", "liver": "लिवर", "kidneys": "गुर्दों", "intestines": "आंतों",
              "bladder": "मूत्राशय", "back": "पीठ", "spine": "रीढ़", "arteries": "धमनियों", "veins": "नसों", "nerves": "नसों",
@@ -128,9 +130,9 @@ def disease_scene(row, text, lang):
         return _join([catalog[i][key] for i in ids], lang)
 
     if lang == "en":
-        opening = f"Let's look at {name}. The main area involved is the {part.replace('_', ' ')}."
+        opening = f"Let's look at {name}, which mainly involves the {part.replace('_', ' ')}."
     else:
-        opening = f"आइए {name} को समझें। इसका असर मुख्य रूप से {REGION_HI.get(part, 'शरीर')} पर दिखता है।"
+        opening = f"आइए {name} को समझें, इसका असर मुख्य रूप से {REGION_HI.get(part, 'शरीर')} पर दिखता है।"
     beats.append({"say": opening, "show": [{"t": "body", "region": region, "effect": effect, "camera": "focus"}]})
     if row["cause"]:
         ids = row["cause"][:2]
@@ -148,7 +150,7 @@ def disease_scene(row, text, lang):
             avoid = "avoid.tobacco"
         if avoid:
             cards(AVOID_LINES[avoid][language != 0], [avoid], "avoid")
-    level = CARE[row["care"]][language] + (TELE_MANAS[language] if row["id"] in diseases.MENTAL else "")
+    level = (TELE_MANAS if row["id"] in diseases.MENTAL else CARE[row["care"]])[language]
     cards(level, ["obj.hospital" if row["care"] == "urgent" else "obj.doctor"], "do")
     readings = readings_for(text)
     scene = {"type": "scene", "beat_compat": True, "regions": [region], "focus": region, "effect": effect,

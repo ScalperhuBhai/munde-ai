@@ -49,6 +49,10 @@ def beats_ok(test, result, lang, row):
         test.assertRegex(result["speech"], "[अ-ह]")
     beats = result["beats"]
     test.assertTrue(2 <= len(beats) <= 6)
+    for beat in beats:
+        # The studio caption shows the last complete sentence, so each beat is exactly one.
+        test.assertRegex(beat["say"], r"[.।]$")
+        test.assertNotRegex(beat["say"][:-1], r"[.!?।](?=\s)")
     body, = beats[0]["show"]
     test.assertEqual(body, {"t": "body", "region": row["region"], "effect": row["effect"], "camera": "focus"})
     modes = []
