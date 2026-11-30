@@ -206,8 +206,9 @@ async def provider_close(remote):
                         if isinstance(event, dict) and event.get("type") == "session.closed":
                             return True
     except aiohttp.WSServerHandshakeError as error:
-        # An expired or removed session has nothing left to close.
-        return error.status in (404, 410)
+        # A session that cannot be attached (expired, removed, or ended by the provider's idle timeout) has
+        # nothing left to close. Key problems (401/403) and rate limits (429) keep the lease for retry.
+        return 400 <= error.status < 500 and error.status not in (401, 403, 429)
     except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, TypeError):
         pass
     return False

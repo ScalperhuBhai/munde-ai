@@ -56,3 +56,7 @@ Deadline: submit by 30 Nov 11:59 pm. Rules: public repo, docker-compose.yml with
 - [x] Keyless Live talk: Docker server relays the WebRTC offer to Munde's server (MUNDE_CLOUD_VOICE, default vixitai.com/munde-ai/api), which holds the key and creates the call; audio browser <-> provider. No live-site change needed.
 - [x] Tests: 25 Python tests (3 new cloud relay tests); compose/.env.example/README updated; banner says no keys needed
 - [x] Real call on a temp AWS box from a clean bundle, no key in the container: connected, heard "पेट में दर्द है", Munde replied in Hindi, call closed (live lease closed=1, 0 open). Box terminated. Pushed f053478.
+
+## 30 Nov 2026 ~23:05 IST — owner: "do all fix no issue"
+- [x] Stuck-lease fix: a call ended by the provider's idle timeout now counts as closed (live server patched + munde-token restarted; same rule here)
+- [x] Live talk visuals in the judge's Docker build (fresh GitHub clone, no key): heard 3 Hindi lines, delegated care → Headache scene, pictures per sentence (Water → Light meal → Rest → Clinician), memory, 0 errors, call closed. Box terminated.
