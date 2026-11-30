@@ -23,7 +23,7 @@ def no_network(*args, **kwargs):
 @unittest.skipUnless(aiohttp, "aiohttp is not installed (pip install -r server/requirements.txt)")
 class OpenAIVoice(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        self.env = mock.patch.dict(os.environ, {"MUNDE_ADMIT_DB": DB}, clear=False)
+        self.env = mock.patch.dict(os.environ, {"MUNDE_ADMIT_DB": DB, "MUNDE_CLOUD_VOICE": "off"}, clear=False)
         self.env.start()
         os.environ.pop("OPENAI_API_KEY", None)
         os.environ.pop("SARVAM_API_KEY", None)
@@ -116,3 +116,69 @@ class OpenAIVoice(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(aiohttp, "aiohttp is not installed (pip install -r server/requirements.txt)")
+class CloudVoice(unittest.IsolatedAsyncioTestCase):
+    """No key on this machine: calls are created by Munde's own server; no key is sent or needed here."""
+    async def asyncSetUp(self):
+        self.env = mock.patch.dict(os.environ, {"MUNDE_ADMIT_DB": DB}, clear=False)
+        self.env.start()
+        for name in ("OPENAI_API_KEY", "MUNDE_CLOUD_VOICE"):
+            os.environ.pop(name, None)
+        import server.token_server as token_server
+        self.server = importlib.reload(token_server)
+        self.live = self.server.openai_live
+        self.sent = []
+
+        async def fake_cloud(path, payload=None):
+            self.sent.append((path, payload))
+            if path == "/challenge":
+                return 200, {"token": "123.abc.mac", "difficulty": "00"}
+            if path == "/openai-live":
+                return 201, {"sdp": "v=0\r\nanswer", "room": "openai-" + "a" * 32, "deadline": 99}
+            return 202, {"ok": True}
+        self.fake = mock.patch.object(self.live, "cloud_call", side_effect=fake_cloud)
+        self.fake.start()
+        self.client = TestClient(TestServer(self.server.app))
+        await self.client.start_server()
+
+    async def asyncTearDown(self):
+        await self.client.close()
+        self.fake.stop()
+        self.env.stop()
+
+    def test_status_uses_munde_server_by_default(self):
+        self.assertEqual(self.live.cloud(), "https://vixitai.com/munde-ai/api")
+        self.assertTrue(self.live.available())
+        self.assertEqual(self.live.status()["via"], "cloud")
+        for off in ("off", "0", "", "http://insecure.example"):
+            with mock.patch.dict(os.environ, {"MUNDE_CLOUD_VOICE": off}):
+                self.assertFalse(self.live.available())
+
+    async def test_call_is_relayed_without_any_key(self):
+        ch = await (await self.client.get("/api/challenge")).json()
+        body = {"lang": "hi", "sdp": OFFER, "token": ch["token"], "solution": self.live.solve(ch["token"], ch["difficulty"])}
+        r = await self.client.post("/api/openai-live", json=body, headers=ORIGIN)
+        self.assertEqual(r.status, 201)
+        self.assertEqual(await r.json(), {"sdp": "v=0\r\nanswer", "room": "openai-" + "a" * 32, "deadline": 99})
+        path, sent = self.sent[1]
+        self.assertEqual(path, "/openai-live")
+        self.assertEqual((sent["lang"], sent["sdp"]), ("hi", OFFER))
+        self.assertTrue(__import__("hashlib").sha256(f"{sent['token']}:{sent['solution']}".encode()).hexdigest().startswith("00"))
+        self.assertNotIn("key", str(self.sent).lower().replace("token", ""))
+        r = await self.client.post("/api/openai-live-close", json={"room": "openai-" + "a" * 32}, headers=ORIGIN)
+        self.assertEqual(r.status, 202)
+        self.assertEqual(self.sent[-1], ("/openai-live-close", {"room": "openai-" + "a" * 32}))
+
+    async def test_busy_munde_server_falls_back_cleanly(self):
+        async def busy(path, payload=None):
+            return (200, {"token": "1.2.3", "difficulty": "0"}) if path == "/challenge" else (429, {"error": "x"})
+        self.fake.stop()
+        with mock.patch.object(self.live, "cloud_call", side_effect=busy):
+            ch = await (await self.client.get("/api/challenge")).json()
+            body = {"lang": "en", "sdp": OFFER, "token": ch["token"], "solution": self.live.solve(ch["token"], ch["difficulty"])}
+            r = await self.client.post("/api/openai-live", json=body, headers=ORIGIN)
+            self.assertEqual(r.status, 503)
+            self.assertIn("busy", (await r.json())["error"])
+        self.fake.start()

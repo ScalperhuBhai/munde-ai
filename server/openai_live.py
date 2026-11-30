@@ -1,4 +1,10 @@
-"""Optional OpenAI realtime voice ("Nira"). Off unless OPENAI_API_KEY is set.
+"""Live realtime voice ("Nira").
+
+With no key on this machine, calls go through Munde's own server (MUNDE_CLOUD_VOICE, default
+https://vixitai.com/munde-ai/api). That server holds the OpenAI key and creates the call session; this
+server only relays the browser's WebRTC offer and returns the answer, so no key ever ships in the repo,
+the image or the browser. Audio flows browser <-> OpenAI directly. Set MUNDE_CLOUD_VOICE=off to disable.
+With your own OPENAI_API_KEY the call is created locally instead.
 
 Without a key every route answers with clean JSON ("key not set") and no
 network call is made; the keyless demo voice keeps working. With a key the
@@ -27,20 +33,70 @@ LANGUAGES = {"en": "English", "hi": "Hindi", "hinglish": "Hinglish"}
 SERVER_EVENTS = ["session.started", "session.closed", "session.input_transcript.delta",
                  "session.output_transcript.delta", "session.delegation.created", "error"]
 KEY_NOT_SET = "OpenAI voice: key not set — using the free demo voice."
+CLOUD_DEFAULT = "https://vixitai.com/munde-ai/api"
+CLOUD_ORIGIN = "https://vixitai.com"
 
 
 def key():
     return os.getenv("OPENAI_API_KEY", "").strip()
 
 
+def cloud():
+    """Munde's own voice server, or "" when turned off. Used only when this machine has no key."""
+    value = os.getenv("MUNDE_CLOUD_VOICE", CLOUD_DEFAULT).strip()
+    if value.lower() in ("", "off", "0", "false", "no", "none") or not value.startswith("https://"):
+        return ""
+    return value.rstrip("/")
+
+
 def available():
-    return bool(key())
+    return bool(key() or cloud())
 
 
 def status():
-    if available():
+    if key():
         return {"available": True, "provider": "openai"}
+    if cloud():
+        return {"available": True, "provider": "openai", "via": "cloud",
+                "message": "Live voice through Munde's own server — no key needed on this machine."}
     return {"available": False, "reason": "key_not_set", "message": KEY_NOT_SET}
+
+
+def solve(token, difficulty):
+    """The same small proof of work the website's browser solves (difficulty "000" is ~4k hashes)."""
+    if not isinstance(difficulty, str) or not re.fullmatch(r"0{1,5}", difficulty):
+        raise ValueError()
+    for n in range(10_000_000):
+        if hashlib.sha256(f"{token}:{n}".encode()).hexdigest().startswith(difficulty):
+            return str(n)
+    raise ValueError()
+
+
+async def cloud_call(path, payload=None):
+    """POST to Munde's voice server (GET when payload is None). Returns (status, json)."""
+    timeout = aiohttp.ClientTimeout(total=20)
+    headers = {"Origin": CLOUD_ORIGIN, "User-Agent": "munde-ai-docker"}
+    async with aiohttp.ClientSession(timeout=timeout, headers=headers) as session:
+        if payload is None:
+            async with session.get(cloud() + path) as response:
+                return response.status, await response.json(content_type=None)
+        async with session.post(cloud() + path, json=payload) as response:
+            return response.status, await response.json(content_type=None)
+
+
+async def cloud_start(lang, sdp):
+    code, challenge = await cloud_call("/challenge")
+    if code != 200:
+        return 503, {"error": "Munde live voice is unavailable right now."}
+    token = challenge["token"]
+    solution = await asyncio.get_running_loop().run_in_executor(None, solve, token, challenge.get("difficulty", "000"))
+    code, result = await cloud_call("/openai-live", {"lang": lang, "sdp": sdp, "token": token, "solution": solution})
+    if code in (200, 201) and isinstance(result.get("sdp"), str) and result["sdp"].startswith("v=0") \
+            and isinstance(result.get("room"), str) and re.fullmatch(r"openai-[0-9a-f]{32}", result["room"]):
+        return 201, {"sdp": result["sdp"], "room": result["room"], "deadline": int(result.get("deadline", 0))}
+    if code in (429, 503):
+        return 503, {"error": "Munde live voice is busy or has reached today's limit."}
+    return 503, {"error": "Munde live voice is unavailable right now."}
 
 
 def _int(name, default, low, high):
@@ -181,6 +237,12 @@ def routes(app, prefix, proof_ok, db, client_id, cors, origins, hourly):
             return answer(req, {"error": "Invalid voice offer."}, 400)
         if not proof_ok(req, token, solution):
             return answer(req, {"error": "Admission check failed. Try again."}, 403)
+        if not key():
+            try:
+                code, payload = await cloud_start(lang, sdp)
+            except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, KeyError, TypeError, AttributeError):
+                code, payload = 503, {"error": "Munde live voice is unavailable right now."}
+            return answer(req, payload, code)
         grant, code = reserve(db, client_id(req), token, hourly)
         if not grant:
             return answer(req, {"error": "OpenAI voice is busy or has reached today's limit."}, code)
@@ -214,6 +276,13 @@ def routes(app, prefix, proof_ok, db, client_id, cors, origins, hourly):
                 raise ValueError()
         except (ValueError, TypeError, KeyError, web.HTTPRequestEntityTooLarge):
             return answer(req, {"error": "Invalid voice session."}, 400)
+        if not key():
+            if cloud():
+                try:
+                    await cloud_call("/openai-live-close", {"room": room})
+                except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
+                    pass  # Munde's server closes the call at its deadline anyway.
+            return answer(req, {"ok": True}, 202)
         with closing(db()) as c, c:
             tables(c)
             changed = c.execute("UPDATE openai_live_leases SET due=min(due,?) WHERE client=? AND room=? AND closed=0",
@@ -224,7 +293,7 @@ def routes(app, prefix, proof_ok, db, client_id, cors, origins, hourly):
 
     async def reap(all_sessions=False):
         """Close provider sessions that are past their deadline. Never runs without a key."""
-        if not available():
+        if not key():
             return
         now = time.time()
         with closing(db()) as c, c:
@@ -242,7 +311,7 @@ def routes(app, prefix, proof_ok, db, client_id, cors, origins, hourly):
         await asyncio.gather(*(finish(room, remote) for room, remote in due))
 
     async def lifecycle(application):
-        if not available():
+        if not key():
             yield
             return
 

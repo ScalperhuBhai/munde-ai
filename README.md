@@ -13,7 +13,7 @@
 | Pictures | 169 reviewed, licensed pictures, each shown as its sentence is spoken |
 | Body | 3D body with 35 regions (three.js), illustrated fallback |
 | Safety | Danger-sign rules run before any answer; 112 screen first |
-| Voice | Free browser voice by default; optional OpenAI realtime voice with your own key |
+| Live talk | Realtime voice works out of the box, **no key needed**: calls are created by Munde's own server, which keeps the API key private. Falls back to the free browser voice |
 
 ## Run it locally
 
@@ -25,7 +25,7 @@ cd munde-ai
 docker compose up
 ```
 
-Open [localhost:8080](http://localhost:8080). You land on the Munde AI home page (the same one as [vixitai.com/munde-ai](https://vixitai.com/munde-ai/)). Select **Start a conversation** or open [localhost:8080/app.html](http://localhost:8080/app.html) for the studio. The first start builds the images (a few minutes). The demo needs no account, keys or `.env` file. Features that need a key say "key not set" and the free demo keeps working. Stop it with `docker compose down`.
+Open [localhost:8080](http://localhost:8080). You land on the Munde AI home page (the same one as [vixitai.com/munde-ai](https://vixitai.com/munde-ai/)). Select **Start a conversation** or open [localhost:8080/app.html](http://localhost:8080/app.html) for the studio. The first start builds the images (a few minutes). The demo needs no account, keys or `.env` file. Live talk works with no key too (see [Live talk](#live-talk-realtime-voice-without-any-key)); if it is unavailable, the free demo voice takes over. Stop it with `docker compose down`.
 
 ## Try a conversation
 
@@ -65,9 +65,21 @@ Recent care notes stay in browser storage. Select **Forget** to clear them. The 
 
 A Python API checks danger signs, selects a local rule and returns sentences paired with body movements and picture IDs. React renders the body with lazy-loaded three.js or SVG. Images ship with the app and include source and license information in the [asset notice](web/studio/public/NOTICE.txt). See the [architecture diagram](docs/architecture.md).
 
-## Optional OpenAI voice
+## Live talk (realtime voice) without any key
 
-Set your own `OPENAI_API_KEY` in `.env` and restart. **Talk to Munde** then uses OpenAI realtime voice for hearing and speaking, while Munde's own rules still choose the body parts, pictures and danger signs. The key stays on the server. Calls are capped per call and per day (`MUNDE_OPENAI_LIVE_*` in `.env.example`). Without a key the page shows "OpenAI voice: key not set — using the free demo voice" and everything else works.
+**Talk to Munde** works with realtime voice straight after `docker compose up`, with no `.env` and no key. Like any
+production app, the API key never ships in the repo, the image or the browser:
+
+1. Your browser makes a WebRTC offer and sends it to this app's server (`/api/openai-live`).
+2. This server passes the offer to Munde's own server (`MUNDE_CLOUD_VOICE`, default `https://vixitai.com/munde-ai/api`),
+   using the same admission check as the website. Munde's server holds the key, creates the call and returns only the answer.
+3. Audio then flows directly between your browser and the voice provider. Munde's rules still choose the body parts,
+   pictures and danger signs, using this app's own engine.
+
+Calls are capped by Munde's server (minutes per call and per day). If it is busy or unreachable, Talk falls back to the
+free browser voice and everything else keeps working. The microphone needs `http://localhost:8080` (or https) in Chrome or Edge.
+Set `MUNDE_CLOUD_VOICE=off` to stay fully local, or set your own `OPENAI_API_KEY` in `.env` to create calls on this
+machine instead (capped by `MUNDE_OPENAI_LIVE_*`).
 
 ## Optional LiveKit voice
 
