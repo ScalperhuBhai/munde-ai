@@ -30,6 +30,7 @@ Deadline: submit by 30 Nov 11:59 pm. Rules: public repo, docker-compose.yml with
       Outputs: /root/aws/pdfs/Munde-AI-What-Judges-See.pdf (15 pages) + .mp4 (2:29, 1440x900), both on Telegram; scripts /root/plans/munde-judgeview-20261130. 16 screens, 0 console errors.
 
 ## 30 Nov 2026 ~15:00 — owner: "still gonna show the old website? … check live website and compare its new theme website, new working things, live working models and improved version is serving on vixitai.com/munde-ai"
-- [ ] Screenshot live vixitai.com/munde-ai (landing + app.html) vs repo build; list every difference
-- [ ] Port the live theme/landing/studio into the repo (keyless still works, "key not set" for paid voice)
-- [ ] Re-test fresh GitHub clone on AWS, re-make judge PDF + video, Telegram
+- [x] Screenshot live vixitai.com/munde-ai (landing + app.html) vs repo build; list every difference
+- [x] Port the live theme/landing/studio into the repo (keyless still works, "key not set" for paid voice)
+- [x] Re-test fresh GitHub clone on AWS, re-make judge PDF + video, Telegram
+      Done 30 Nov ~15:45: 3-way merge (base live 2e82828) → landing at /, blue studio at /app.html, voice bubble/story stage/samosa example; repo device-voice kept (browser speech, keyless). OpenAI used whenever a key is set, falls back to demo voice. Gate on AWS Docker build: all pass. GitHub 812147c fresh clone OK. PDF v2 19 pages + video 3:09 on Telegram.
