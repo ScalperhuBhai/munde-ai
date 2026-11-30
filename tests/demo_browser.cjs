@@ -5,7 +5,7 @@ const path = require('node:path');
 const base = process.env.DEMO_URL || 'http://127.0.0.1:18481';
 const output = path.resolve(__dirname, '../docs/screenshots');
 const capture = process.argv.includes('--screenshots');
-const banner = 'Demo mode — add your own keys for live voice (see README)';
+const banner = 'No keys needed — Live talk runs through Munde’s own server (see README)';  // run the gate with MUNDE_CLOUD_VOICE=off: it checks the keyless fallback voice
 const cases = {
   headache: ['My head hurts', 'मेरे सिर में दर्द है', 'head', 'pain', 'drink.water'],
   fever: ['I have a fever', 'मुझे बुखार है', 'whole_body', 'fever', 'obj.thermometer', 'food.khichdi'],
