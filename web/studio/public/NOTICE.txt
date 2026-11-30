@@ -129,6 +129,50 @@ act.read | Google Noto Emoji contributors | Apache-2.0 | https://github.com/goog
 act.take_break | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u23f8.svg
 obj.prescription | Munde AI contributors | MIT | Original Munde vector illustration
 act.track | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f4dd.svg
+cause.mosquito | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f99f.svg
+cause.germs | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9a0.svg
+cause.flies | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fab0.svg
+cause.unsafe_water | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6b1.svg
+cause.smoke_dust | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f4a8.svg
+cause.pollution | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f3ed.svg
+cause.pollen | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f33c.svg
+cause.heat | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f975.svg
+cause.sun | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u2600.svg
+cause.genes | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9ec.svg
+cause.ageing | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9d3.svg
+cause.injury | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f915.svg
+cause.sneeze | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f927.svg
+cause.blood | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fa78.svg
+cause.dog | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f415.svg
+cause.snake | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f40d.svg
+cause.rat | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f400.svg
+cause.worm | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fab1.svg
+cause.stone | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1faa8.svg
+cause.screen | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f4bb.svg
+cause.loud_noise | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f50a.svg
+cause.bone | Munde AI contributors | MIT | Original Munde vector illustration
+obj.vaccine | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f489.svg
+obj.repellent | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9f4.svg
+obj.moisturiser | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9f4.svg
+obj.sunscreen | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9f4.svg
+obj.boiled_water | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fad6.svg
+obj.covered_jar | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fad9.svg
+obj.cap | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9e2.svg
+obj.toilet | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6bd.svg
+obj.bandage | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fa79.svg
+obj.blood_test | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9ea.svg
+obj.xray | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fa7b.svg
+obj.dentist | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9b7.svg
+obj.ear_check | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f442.svg
+obj.eye_check | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f441.svg
+obj.clean_tap | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6b0.svg
+obj.shower | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6bf.svg
+obj.boots | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f97e.svg
+act.meditate | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9d8.svg
+avoid.heavy_lifting | Google Noto Emoji contributors | Apache-2.0 | https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f3cb.svg
+avoid.shared_towel | Munde AI contributors | MIT | Original Munde vector illustration
+obj.mosquito_net | Munde AI contributors | MIT | Original Munde vector illustration
+obj.inhaler | Munde AI contributors | MIT | Original Munde vector illustration
 
 Anatomy model and visual effects: original Munde AI contributors, MIT (lib/LICENSE-Munde.txt).
 3D rendering: three.js 0.180.0, three.js authors, MIT, https://threejs.org/. License in lib/LICENSE-three.txt.

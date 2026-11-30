@@ -3,7 +3,7 @@ import {loadCatalog,preloadPictures} from '../../src/lib/beat-assets';
 import {ExplanationArt} from './ExplanationArt';
 
 const metric={'obj.bp_cuff':'bp','obj.thermometer':'temperature','obj.glucometer':'sugar'};
-const labels={en:{do:'Care steps',avoid:'Avoid',measure:'Measure'},hi:{do:'क्या करें',avoid:'इससे बचें',measure:'नापें'}};
+const labels={en:{do:'Care steps',avoid:'Avoid',measure:'Measure',cause:'Possible cause'},hi:{do:'क्या करें',avoid:'इससे बचें',measure:'नापें',cause:'संभावित कारण'}};
 const fallbackNames={brain:'head',kidneys:'back',spine:'back',intestines:'stomach',liver:'stomach',skin:'whole_body',veins:'arteries',nerves:'whole_body',bladder:'hips'};
 function anchor(zone,id){
   const box=zone.getBoundingClientRect();
@@ -56,7 +56,7 @@ export function BeatPanel({beat,zone,lang}){
   useEffect(()=>{if(beat.legacy)preloadPictures(groups.flatMap(g=>g.items));},[beat]);
   return <div className={'beat-panel'+(beat.frozen?' beat-frozen':'')} data-beat-index={beat.beat}>
     {diagram && <div className="beat-diagram"><ExplanationArt id={diagram.id}/></div>}
-    {groups.map((g,group)=><section className="care-pictures" key={(beat.beat||0)+'-'+group} aria-label={labels[language][g.mode]}>
+    {groups.map((g,group)=><section className="care-pictures" data-mode={g.mode} key={(beat.beat||0)+'-'+group} aria-label={labels[language][g.mode]}>
       <h3>{labels[language][g.mode]}</h3><div className="picture-row">
       {g.items.map((id,i)=>{
         const entry=catalog?.get(id);if(!entry?.reviewed)return null;

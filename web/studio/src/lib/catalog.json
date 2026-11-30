@@ -2702,5 +2702,1066 @@
     "source": "Original Munde vector illustration",
     "author": "Munde AI contributors",
     "reviewed": true
+  },
+  {
+    "id": "cause.mosquito",
+    "kind": "cause",
+    "en": "Mosquito bites",
+    "hi": "मच्छर का काटना",
+    "tags_en": [
+      "mosquito bites",
+      "mosquito",
+      "mosquitoes",
+      "machhar",
+      "macchar"
+    ],
+    "tags_hi": [
+      "मच्छर का काटना",
+      "मच्छर"
+    ],
+    "file": "lib/cause.mosquito.7d5ce2272da5.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f99f.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.germs",
+    "kind": "cause",
+    "en": "Germs",
+    "hi": "कीटाणु",
+    "tags_en": [
+      "germs",
+      "germ",
+      "bacteria",
+      "virus",
+      "infection",
+      "keetanu"
+    ],
+    "tags_hi": [
+      "कीटाणु",
+      "वायरस",
+      "बैक्टीरिया"
+    ],
+    "file": "lib/cause.germs.a8307b6492d1.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9a0.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.flies",
+    "kind": "cause",
+    "en": "Flies on food",
+    "hi": "खाने पर मक्खियाँ",
+    "tags_en": [
+      "flies on food",
+      "flies",
+      "fly",
+      "makkhi"
+    ],
+    "tags_hi": [
+      "खाने पर मक्खियाँ",
+      "मक्खी",
+      "मक्खियाँ"
+    ],
+    "file": "lib/cause.flies.15132fafa1ce.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fab0.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.unsafe_water",
+    "kind": "cause",
+    "en": "Unsafe water",
+    "hi": "गंदा पानी",
+    "tags_en": [
+      "unsafe water",
+      "dirty",
+      "water",
+      "unsafe",
+      "contaminated",
+      "ganda",
+      "paani"
+    ],
+    "tags_hi": [
+      "गंदा पानी",
+      "गंदा",
+      "पानी"
+    ],
+    "file": "lib/cause.unsafe_water.f6f92a7788ea.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6b1.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.smoke_dust",
+    "kind": "cause",
+    "en": "Dust and smoke",
+    "hi": "धूल और धुआँ",
+    "tags_en": [
+      "dust and smoke",
+      "dust",
+      "smoke",
+      "dhool",
+      "dhuan"
+    ],
+    "tags_hi": [
+      "धूल और धुआँ",
+      "धूल",
+      "धुआँ",
+      "धुआं"
+    ],
+    "file": "lib/cause.smoke_dust.d4120e92ffe5.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f4a8.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.pollution",
+    "kind": "cause",
+    "en": "Air pollution",
+    "hi": "वायु प्रदूषण",
+    "tags_en": [
+      "air pollution",
+      "pollution",
+      "smog",
+      "pradushan"
+    ],
+    "tags_hi": [
+      "वायु प्रदूषण",
+      "प्रदूषण"
+    ],
+    "file": "lib/cause.pollution.0922e1153c40.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f3ed.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.pollen",
+    "kind": "cause",
+    "en": "Pollen and allergens",
+    "hi": "पराग और एलर्जी के कण",
+    "tags_en": [
+      "pollen and allergens",
+      "pollen",
+      "allergen",
+      "allergens"
+    ],
+    "tags_hi": [
+      "पराग और एलर्जी के कण",
+      "पराग"
+    ],
+    "file": "lib/cause.pollen.eeb10cdf2d49.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f33c.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.heat",
+    "kind": "cause",
+    "en": "Too much heat",
+    "hi": "ज़्यादा गर्मी",
+    "tags_en": [
+      "too much heat",
+      "heat",
+      "hot",
+      "weather",
+      "garmi"
+    ],
+    "tags_hi": [
+      "ज़्यादा गर्मी",
+      "गर्मी"
+    ],
+    "file": "lib/cause.heat.baf3d9c6d900.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f975.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.sun",
+    "kind": "cause",
+    "en": "Strong sun",
+    "hi": "तेज़ धूप",
+    "tags_en": [
+      "strong sun",
+      "sun",
+      "sunlight",
+      "strong",
+      "dhoop"
+    ],
+    "tags_hi": [
+      "तेज़ धूप",
+      "धूप"
+    ],
+    "file": "lib/cause.sun.0b57eb921dfb.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u2600.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.genes",
+    "kind": "cause",
+    "en": "Runs in families",
+    "hi": "परिवार में चलता है",
+    "tags_en": [
+      "runs in families",
+      "genes",
+      "genetic",
+      "family",
+      "history",
+      "hereditary"
+    ],
+    "tags_hi": [
+      "परिवार में चलता है",
+      "ख़ानदानी",
+      "आनुवंशिक"
+    ],
+    "file": "lib/cause.genes.1a16a664fbd1.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9ec.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.ageing",
+    "kind": "cause",
+    "en": "Growing older",
+    "hi": "बढ़ती उम्र",
+    "tags_en": [
+      "growing older",
+      "age",
+      "ageing",
+      "old",
+      "elderly",
+      "budhapa"
+    ],
+    "tags_hi": [
+      "बढ़ती उम्र",
+      "बुढ़ापा",
+      "उम्र"
+    ],
+    "file": "lib/cause.ageing.aad3d34bdc95.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9d3.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.injury",
+    "kind": "cause",
+    "en": "Injury",
+    "hi": "चोट",
+    "tags_en": [
+      "injury",
+      "chot"
+    ],
+    "tags_hi": [
+      "चोट"
+    ],
+    "file": "lib/cause.injury.12cec9cd4502.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f915.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.sneeze",
+    "kind": "cause",
+    "en": "Coughs and sneezes spread it",
+    "hi": "खाँसी-छींक से फैलता है",
+    "tags_en": [
+      "coughs and sneezes spread it",
+      "sneeze",
+      "sneezing",
+      "spread",
+      "infection",
+      "chheenk"
+    ],
+    "tags_hi": [
+      "खाँसी-छींक से फैलता है",
+      "छींक"
+    ],
+    "file": "lib/cause.sneeze.248ff5e9897a.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f927.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.blood",
+    "kind": "cause",
+    "en": "Infected blood or needles",
+    "hi": "संक्रमित खून या सुई",
+    "tags_en": [
+      "infected blood or needles",
+      "blood",
+      "needles",
+      "infected"
+    ],
+    "tags_hi": [
+      "संक्रमित खून या सुई",
+      "संक्रमित",
+      "खून"
+    ],
+    "file": "lib/cause.blood.352c458e6ef5.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fa78.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.dog",
+    "kind": "cause",
+    "en": "Animal bite",
+    "hi": "जानवर का काटना",
+    "tags_en": [
+      "animal bite",
+      "dog",
+      "animal",
+      "bite",
+      "kutta"
+    ],
+    "tags_hi": [
+      "जानवर का काटना",
+      "कुत्ता",
+      "जानवर"
+    ],
+    "file": "lib/cause.dog.1bbac25f1e8d.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f415.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.snake",
+    "kind": "cause",
+    "en": "Snake",
+    "hi": "साँप",
+    "tags_en": [
+      "snake",
+      "saanp"
+    ],
+    "tags_hi": [
+      "साँप",
+      "सांप"
+    ],
+    "file": "lib/cause.snake.93133aeb50cc.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f40d.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.rat",
+    "kind": "cause",
+    "en": "Rats and flood water",
+    "hi": "चूहे और बाढ़ का पानी",
+    "tags_en": [
+      "rats and flood water",
+      "rat",
+      "rats",
+      "chooha",
+      "flood",
+      "water"
+    ],
+    "tags_hi": [
+      "चूहे और बाढ़ का पानी",
+      "चूहा",
+      "चूहे"
+    ],
+    "file": "lib/cause.rat.e0543b0cd991.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f400.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.worm",
+    "kind": "cause",
+    "en": "Worms",
+    "hi": "कीड़े",
+    "tags_en": [
+      "worms",
+      "worm",
+      "keede"
+    ],
+    "tags_hi": [
+      "कीड़े",
+      "कृमि"
+    ],
+    "file": "lib/cause.worm.db6232591d63.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fab1.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.stone",
+    "kind": "cause",
+    "en": "Stone",
+    "hi": "पथरी",
+    "tags_en": [
+      "stone",
+      "pathri"
+    ],
+    "tags_hi": [
+      "पथरी"
+    ],
+    "file": "lib/cause.stone.d96f166918ef.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1faa8.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.screen",
+    "kind": "cause",
+    "en": "Long hours sitting at a screen",
+    "hi": "देर तक स्क्रीन पर बैठना",
+    "tags_en": [
+      "long hours sitting at a screen",
+      "desk",
+      "job",
+      "sitting",
+      "screen",
+      "laptop",
+      "computer"
+    ],
+    "tags_hi": [
+      "देर तक स्क्रीन पर बैठना",
+      "स्क्रीन",
+      "लैपटॉप"
+    ],
+    "file": "lib/cause.screen.73e8066cf207.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f4bb.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.loud_noise",
+    "kind": "cause",
+    "en": "Loud noise",
+    "hi": "तेज़ आवाज़",
+    "tags_en": [
+      "loud noise",
+      "loud",
+      "noise",
+      "music"
+    ],
+    "tags_hi": [
+      "तेज़ आवाज़",
+      "तेज़",
+      "आवाज़",
+      "शोर"
+    ],
+    "file": "lib/cause.loud_noise.f167634b8fd3.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f50a.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "cause.bone",
+    "kind": "cause",
+    "en": "Weak bones",
+    "hi": "कमज़ोर हड्डियाँ",
+    "tags_en": [
+      "weak bones",
+      "bone",
+      "bones",
+      "haddi"
+    ],
+    "tags_hi": [
+      "कमज़ोर हड्डियाँ",
+      "हड्डी",
+      "हड्डियाँ"
+    ],
+    "file": "lib/cause.bone.36cdee080e15.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.vaccine",
+    "kind": "object",
+    "en": "Vaccination",
+    "hi": "टीका",
+    "tags_en": [
+      "vaccination",
+      "vaccine",
+      "injection",
+      "teeka",
+      "tika"
+    ],
+    "tags_hi": [
+      "टीका",
+      "टीकाकरण",
+      "वैक्सीन"
+    ],
+    "file": "lib/obj.vaccine.c493ca3d0868.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f489.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.repellent",
+    "kind": "object",
+    "en": "Mosquito repellent",
+    "hi": "मच्छर भगाने की क्रीम",
+    "tags_en": [
+      "mosquito repellent",
+      "repellent",
+      "odomos",
+      "mosquito",
+      "cream"
+    ],
+    "tags_hi": [
+      "मच्छर भगाने की क्रीम",
+      "मच्छर",
+      "भगाने"
+    ],
+    "file": "lib/obj.repellent.4d9da0ff64c3.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9f4.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.moisturiser",
+    "kind": "object",
+    "en": "Moisturiser",
+    "hi": "मॉइस्चराइज़र",
+    "tags_en": [
+      "moisturiser",
+      "moisturizer",
+      "cream",
+      "lotion"
+    ],
+    "tags_hi": [
+      "मॉइस्चराइज़र",
+      "मॉइस्चराइजर",
+      "क्रीम"
+    ],
+    "file": "lib/obj.moisturiser.4d9da0ff64c3.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9f4.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.sunscreen",
+    "kind": "object",
+    "en": "Sunscreen",
+    "hi": "सनस्क्रीन",
+    "tags_en": [
+      "sunscreen",
+      "sunblock"
+    ],
+    "tags_hi": [
+      "सनस्क्रीन"
+    ],
+    "file": "lib/obj.sunscreen.4d9da0ff64c3.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9f4.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.boiled_water",
+    "kind": "object",
+    "en": "Boiled water",
+    "hi": "उबला पानी",
+    "tags_en": [
+      "boiled water",
+      "boiled",
+      "water",
+      "boil",
+      "ubla",
+      "paani"
+    ],
+    "tags_hi": [
+      "उबला पानी",
+      "उबला",
+      "पानी"
+    ],
+    "file": "lib/obj.boiled_water.74da1e6c5078.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fad6.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.covered_jar",
+    "kind": "object",
+    "en": "Cover stored water",
+    "hi": "पानी ढककर रखें",
+    "tags_en": [
+      "cover stored water",
+      "cover",
+      "water",
+      "stored",
+      "container"
+    ],
+    "tags_hi": [
+      "पानी ढककर रखें",
+      "पानी",
+      "ढककर"
+    ],
+    "file": "lib/obj.covered_jar.c6d026139d93.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fad9.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.cap",
+    "kind": "object",
+    "en": "Cap in the sun",
+    "hi": "धूप में टोपी",
+    "tags_en": [
+      "cap in the sun",
+      "cap",
+      "hat",
+      "topi"
+    ],
+    "tags_hi": [
+      "धूप में टोपी",
+      "टोपी"
+    ],
+    "file": "lib/obj.cap.44b0d48ad009.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9e2.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.toilet",
+    "kind": "object",
+    "en": "Use a clean toilet",
+    "hi": "साफ़ शौचालय",
+    "tags_en": [
+      "use a clean toilet",
+      "toilet",
+      "bathroom"
+    ],
+    "tags_hi": [
+      "साफ़ शौचालय",
+      "शौचालय",
+      "टॉयलेट"
+    ],
+    "file": "lib/obj.toilet.54d41ae8efc6.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6bd.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.bandage",
+    "kind": "object",
+    "en": "Clean and cover",
+    "hi": "साफ़ करके ढकें",
+    "tags_en": [
+      "clean and cover",
+      "bandage",
+      "dressing",
+      "plaster",
+      "patti"
+    ],
+    "tags_hi": [
+      "साफ़ करके ढकें",
+      "पट्टी"
+    ],
+    "file": "lib/obj.bandage.55ac09c39854.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fa79.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.blood_test",
+    "kind": "object",
+    "en": "Blood test",
+    "hi": "खून की जाँच",
+    "tags_en": [
+      "blood test",
+      "blood",
+      "test",
+      "lab"
+    ],
+    "tags_hi": [
+      "खून की जाँच",
+      "खून",
+      "की",
+      "जांच",
+      "जाँच"
+    ],
+    "file": "lib/obj.blood_test.ce71562b711a.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9ea.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.xray",
+    "kind": "object",
+    "en": "Scan or X-ray",
+    "hi": "एक्स-रे या स्कैन",
+    "tags_en": [
+      "scan or x-ray",
+      "x-ray",
+      "xray",
+      "scan",
+      "ultrasound"
+    ],
+    "tags_hi": [
+      "एक्स-रे या स्कैन",
+      "एक्स-रे",
+      "स्कैन"
+    ],
+    "file": "lib/obj.xray.2cba4adce800.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1fa7b.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.dentist",
+    "kind": "object",
+    "en": "Dentist check-up",
+    "hi": "दाँतों की जाँच",
+    "tags_en": [
+      "dentist check-up",
+      "dentist",
+      "teeth",
+      "tooth",
+      "dental"
+    ],
+    "tags_hi": [
+      "दाँतों की जाँच",
+      "दाँत",
+      "दांत"
+    ],
+    "file": "lib/obj.dentist.874fe8260f86.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9b7.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.ear_check",
+    "kind": "object",
+    "en": "Ear check-up",
+    "hi": "कान की जाँच",
+    "tags_en": [
+      "ear check-up",
+      "ear",
+      "ears"
+    ],
+    "tags_hi": [
+      "कान की जाँच",
+      "कान"
+    ],
+    "file": "lib/obj.ear_check.3f1c416d9c57.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f442.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.eye_check",
+    "kind": "object",
+    "en": "Eye check-up",
+    "hi": "आँखों की जाँच",
+    "tags_en": [
+      "eye check-up",
+      "eye",
+      "check",
+      "doctor",
+      "eyes"
+    ],
+    "tags_hi": [
+      "आँखों की जाँच",
+      "आँख",
+      "आंख"
+    ],
+    "file": "lib/obj.eye_check.8431235b2ded.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f441.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.clean_tap",
+    "kind": "object",
+    "en": "Clean running water",
+    "hi": "साफ़ बहता पानी",
+    "tags_en": [
+      "clean running water",
+      "tap",
+      "running",
+      "water",
+      "clean"
+    ],
+    "tags_hi": [
+      "साफ़ बहता पानी",
+      "नल",
+      "साफ़",
+      "पानी"
+    ],
+    "file": "lib/obj.clean_tap.1331b9e541ff.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6b0.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.shower",
+    "kind": "object",
+    "en": "Bathe daily",
+    "hi": "रोज़ नहाएँ",
+    "tags_en": [
+      "bathe daily",
+      "bath",
+      "shower",
+      "bathe",
+      "nahana"
+    ],
+    "tags_hi": [
+      "रोज़ नहाएँ",
+      "नहाना",
+      "नहाएँ"
+    ],
+    "file": "lib/obj.shower.89c93a031ca7.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f6bf.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.boots",
+    "kind": "object",
+    "en": "Covered shoes",
+    "hi": "बंद जूते",
+    "tags_en": [
+      "covered shoes",
+      "boots",
+      "covered",
+      "shoes",
+      "gumboots"
+    ],
+    "tags_hi": [
+      "बंद जूते",
+      "जूते"
+    ],
+    "file": "lib/obj.boots.0d0d1c40f8ee.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f97e.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "act.meditate",
+    "kind": "activity",
+    "en": "Meditation",
+    "hi": "ध्यान",
+    "tags_en": [
+      "meditation",
+      "meditate",
+      "dhyan"
+    ],
+    "tags_hi": [
+      "ध्यान",
+      "मेडिटेशन"
+    ],
+    "file": "lib/act.meditate.d211b3904ddb.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f9d8.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.heavy_lifting",
+    "kind": "avoid",
+    "en": "Heavy lifting",
+    "hi": "भारी वज़न उठाना",
+    "tags_en": [
+      "heavy lifting",
+      "heavy",
+      "lifting",
+      "weights"
+    ],
+    "tags_hi": [
+      "भारी वज़न उठाना",
+      "भारी",
+      "वज़न"
+    ],
+    "file": "lib/avoid.heavy_lifting.ee65ba01cb32.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "Apache-2.0",
+    "source": "https://github.com/googlefonts/noto-emoji/blob/22e564626297b4df0a40570ad81d6c05cc7c38bd/svg/emoji_u1f3cb.svg",
+    "author": "Google Noto Emoji contributors",
+    "reviewed": true
+  },
+  {
+    "id": "avoid.shared_towel",
+    "kind": "avoid",
+    "en": "Sharing towels",
+    "hi": "तौलिया साझा करना",
+    "tags_en": [
+      "sharing towels",
+      "sharing",
+      "towel",
+      "shared"
+    ],
+    "tags_hi": [
+      "तौलिया साझा करना",
+      "तौलिया",
+      "साझा"
+    ],
+    "file": "lib/avoid.shared_towel.ae542aee7888.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.mosquito_net",
+    "kind": "object",
+    "en": "Mosquito net",
+    "hi": "मच्छरदानी",
+    "tags_en": [
+      "mosquito net",
+      "mosquito",
+      "net",
+      "machhardani"
+    ],
+    "tags_hi": [
+      "मच्छरदानी"
+    ],
+    "file": "lib/obj.mosquito_net.03b5c53c0535.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
+  },
+  {
+    "id": "obj.inhaler",
+    "kind": "object",
+    "en": "Inhaler as prescribed",
+    "hi": "डॉक्टर का बताया इनहेलर",
+    "tags_en": [
+      "inhaler as prescribed",
+      "inhaler",
+      "pump",
+      "asthma"
+    ],
+    "tags_hi": [
+      "डॉक्टर का बताया इनहेलर",
+      "इनहेलर",
+      "पंप"
+    ],
+    "file": "lib/obj.inhaler.f818eadccb66.svg",
+    "w": 128,
+    "h": 128,
+    "licence": "MIT",
+    "source": "Original Munde vector illustration",
+    "author": "Munde AI contributors",
+    "reviewed": true
   }
 ]
