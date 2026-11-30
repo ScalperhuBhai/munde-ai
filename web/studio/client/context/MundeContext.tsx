@@ -128,7 +128,9 @@ export function MundeProvider({children}){
         controller.signal.throwIfAborted();
       }
       const closed=()=>{if(id===generation.current){live.current=null;opening.current=null;setBeat(null);setSpokenCue(null);setOpenaiCall(false);active(false);setPhase('ready');}};
-      const callbacks={onError:error,lang:langCode,microphone,signal:controller.signal,
+      // Keep the OpenAI fallback notice visible if the demo voice reports a later problem.
+      let fallbackNote='';
+      const callbacks={onError:(m:string)=>error(fallbackNote&&m?fallbackNote+' '+m:m),lang:langCode,microphone,signal:controller.signal,
         memory:()=>({notes:lastNotes.current,scene:visits[0]?.raw||null}),
         onEvent:e=>{if(id===generation.current)accept(e);},
         onStatus:p=>{if(id===generation.current)setPhase(p);},
@@ -152,6 +154,7 @@ export function MundeProvider({children}){
           if(controller.signal.aborted || id!==generation.current)return null;
           setOpenaiCall(false);setPhase('thinking');
           fallback=(e?.message||'OpenAI voice is unavailable.')+(langCode==='en'?' Using the free demo voice.':' मुफ़्त डेमो आवाज़ चल रही है।');
+          fallbackNote=fallback;
         }
       }
       if(!c){
