@@ -21,3 +21,10 @@ Deadline: submit by 30 Nov 11:59 pm. Rules: public repo, docker-compose.yml with
 - [x] Fresh-clone `docker compose up` test on a temp AWS spot box (terminate after) — m7i.2xlarge spot, first box reclaimed by AWS, both terminated
 - [x] Push to github.com/ScalperhuBhai/munde-ai, re-clone from GitHub and verify — af294a5; clean-cache GitHub clone: page 200, demo + key_not_set, dengue/पथरी/112 OK, browser 0 errors
       30 Nov 14:05: 22 Python tests OK; Chromium gate (Docker-built studio) all cases incl. dengue, 112, OpenAI key-not-set and OpenAI-down fallback passed; Docker fresh copy on AWS: page 200, /api/health demo + key_not_set, diseases answer.
+
+## 30 Nov 2026 ~14:20 — owner: "what does docker compose shows make a screen by screen pdf with screenshots … send me on tg or a video … what does the judge will see"
+- [x] Owner: "use ffmpeg and other things on aws" → fresh GitHub clone + docker compose up + Chromium capture + ffmpeg all on a temp AWS spot box (m7i.2xlarge, terminated)
+- [x] Judge walkthrough: terminal → main screen → typed questions (EN/HI) → dengue → पथरी → 112 → Body/Care/Profile → phone
+- [x] Screen-by-screen PDF with captions → Telegram
+- [x] Screen recording MP4 of the same walkthrough → Telegram
+      Outputs: /root/aws/pdfs/Munde-AI-What-Judges-See.pdf (15 pages) + .mp4 (2:29, 1440x900), both on Telegram; scripts /root/plans/munde-judgeview-20261130. 16 screens, 0 console errors.
