@@ -1,22 +1,31 @@
 # Munde AI — your first health partner
 
-Try it live: [https://vixitai.com/munde-ai/](https://vixitai.com/munde-ai/) (real voice, 10 calls at once).
+**Say it in your own language. See it on your body.** Munde is a voice health companion. You tell it a health worry in English, Hindi or Hinglish. As Munde answers, the body highlights the affected area and an arrow leads to pictures of what to eat, do and avoid. Danger signs come first: chest pain stops everything and shows "Call 112".
 
-Ask a health question in English, Hindi or Hinglish. As Munde answers, the body highlights the affected area and an arrow leads to pictures of the next step. A crossed picture marks something to avoid.
+- **Live app:** [vixitai.com/munde-ai](https://vixitai.com/munde-ai/) (real voice calls)
+- **Demo video:** [YouTube link — owner fills]
+- **Pitch deck:** [docs/Munde-AI-Pitch-Deck.pdf](docs/Munde-AI-Pitch-Deck.pdf)
 
-🎥 Demo video · [YouTube link — owner fills]
-
-Pitch deck · [PDF link — owner fills]
+| In this repo | |
+| --- | --- |
+| Starts with one command, no keys | `docker compose up` → [localhost:8080](http://localhost:8080) |
+| Disease library | 126 named diseases (dengue, typhoid, kidney stone / पथरी …) in English, Hindi and Hinglish |
+| Pictures | 169 reviewed, licensed pictures, each shown as its sentence is spoken |
+| Body | 3D body with 35 regions (three.js), illustrated fallback |
+| Safety | Danger-sign rules run before any answer; 112 screen first |
+| Voice | Free browser voice by default; optional OpenAI realtime voice with your own key |
 
 ## Run it locally
 
 From a checkout, start the keyless demo with one command.
 
 ```sh
-docker compose up --build
+git clone https://github.com/ScalperhuBhai/munde-ai.git
+cd munde-ai
+docker compose up
 ```
 
-Open [localhost:8080](http://localhost:8080). The first build downloads dependencies. The demo needs no account, keys or .env file. Stop it with `docker compose down`.
+Open [localhost:8080](http://localhost:8080). The first start builds the images (a few minutes). The demo needs no account, keys or `.env` file. Features that need a key say "key not set" and the free demo keeps working. Stop it with `docker compose down`.
 
 ## Try a conversation
 
@@ -28,6 +37,8 @@ Choose a language and select **Type instead**. The microphone also accepts quest
 | मुझे बुखार है। | The body shows fever. A thermometer appears, followed by rest, water and khichdi. |
 | Mera BP 160 hai | The heart highlights. The cuff card shows your reported 160, followed by pictures of food and a salty pickle to limit. |
 | My right knee hurts | The model focuses on the right knee and shows rest and a wrapped cold pack. |
+| I think I have dengue | The whole body shows fever. A mosquito card shows the possible cause, then a thermometer and care pictures such as a mosquito net and water. |
+| मुझे पथरी है | The kidneys light up with the Hindi answer and the care pictures for kidney stones. |
 | I have chest pain | The current explanation stops. The red screen and first spoken instruction direct you to call 112 now. |
 
 Each picture appears when its sentence starts. Browsers without a matching voice show timed captions and pictures. Reduced motion and devices without supported 3D graphics use the illustrated body.
@@ -50,7 +61,11 @@ Recent care notes stay in browser storage. Select **Forget** to clear them. The 
 
 A Python API checks danger signs, selects a local rule and returns sentences paired with body movements and picture IDs. React renders the body with lazy-loaded three.js or SVG. Images ship with the app and include source and license information in the [asset notice](web/studio/public/NOTICE.txt). See the [architecture diagram](docs/architecture.md).
 
-## Optional live voice
+## Optional OpenAI voice
+
+Set your own `OPENAI_API_KEY` in `.env` and restart. **Talk to Munde** then uses OpenAI realtime voice for hearing and speaking, while Munde's own rules still choose the body parts, pictures and danger signs. The key stays on the server. Calls are capped per call and per day (`MUNDE_OPENAI_LIVE_*` in `.env.example`). Without a key the page shows "OpenAI voice: key not set — using the free demo voice" and everything else works.
+
+## Optional LiveKit voice
 
 Copy `.env.example` to `.env`. For the local speech worker, set `MUNDE_ROOM_SPEECH=local` and provide your own `DEEPSEEK_API_KEY`. For Sarvam speech, set `MUNDE_ROOM_SPEECH=sarvam` and provide your own `SARVAM_API_KEY`. Configured external providers may charge for use.
 

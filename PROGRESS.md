@@ -10,3 +10,13 @@ The keyless evaluation passed all 45 scenarios, including the nine emergencies a
 Chromium passed English and Hindi at 390×844 and 1440×900 with zero console errors or horizontal overflow. It verified headache, fever, BP 160, heartburn, crossed food, emergency interruption, and Forget. The WebGL body and silent reduced-motion SVG both rendered. The speech fixture checked each reveal against its utterance start. A synthetic Hindi recognition result reached the same demo API. Two local voice admissions from the same IP succeeded with the provider availability check stubbed.
 
 Both Compose configurations validated with an empty environment file. The README includes three screenshots from the compiled keyless studio. The full reachable Git history passed the secret scan. Claude owns the fresh-clone Docker run and push.
+
+## 30 Nov 2026 13:30 — owner: "match the current state of project and update on github … test the github after … make me win"
+Deadline: submit by 30 Nov 11:59 pm. Rules: public repo, docker-compose.yml with a port, starts with no keys/.env, .env.example, ≥300 own lines, YouTube ≤3 min, deck PDF (words, not pictures: problem/solution, users + how many, dependencies + what if costly/down, launch plan).
+- [ ] Port live features since 28 Nov: 126-disease library in the keyless demo; optional OpenAI realtime voice (Nira) with "key not set" when no key
+- [ ] Compose port reachable by judges (8080:8080, not loopback only)
+- [ ] Deck: add dependencies + fallback slide text, team per owner bios, PDF into docs/ and linked in README
+- [ ] Video: MP4 ready (2:10); YouTube upload = owner (no YouTube login on server); README link slot
+- [ ] Tests no keys green, secret scan clean
+- [ ] Fresh-clone `docker compose up` test on a temp AWS spot box (terminate after)
+- [ ] Push to github.com/ScalperhuBhai/munde-ai, re-clone from GitHub and verify
