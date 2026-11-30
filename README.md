@@ -3,7 +3,7 @@
 **Say it in your own language. See it on your body.** Munde is a voice health companion. You tell it a health worry in English, Hindi or Hinglish. As Munde answers, the body highlights the affected area and an arrow leads to pictures of what to eat, do and avoid. Danger signs come first: chest pain stops everything and shows "Call 112".
 
 - **Live app:** [vixitai.com/munde-ai](https://vixitai.com/munde-ai/) (real voice calls)
-- **Demo video:** [YouTube link — owner fills]
+- **Demo video:** [Watch on YouTube (1:58)](https://youtu.be/4kqaFYlD_3g)
 - **Pitch deck:** [docs/Munde-AI-Pitch-Deck.pdf](docs/Munde-AI-Pitch-Deck.pdf)
 
 | In this repo | |
