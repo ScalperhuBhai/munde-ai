@@ -39,3 +39,15 @@ Deadline: submit by 30 Nov 11:59 pm. Rules: public repo, docker-compose.yml with
 - [x] Read what Talk / Live talk (?talk=1) do in keyless Docker mode (voice bubble, mic, browser speech)
 - [x] Test on AWS Docker build: click Talk + Live talk, simulated spoken question → bubble listening/speaking → scene; screenshots + short clip to Telegram
       16:20: all talk checks pass desk+phone, 0 errors; fix: typing box opens when no speech recognition (6a527cb). Clips + screens on Telegram. AWS box terminated.
+
+## 30 Nov 2026 ~17:10 — owner: "send youtube video made on tg, I'll upload" + "yes aws launches do to check final docker test"
+- [x] Demo MP4 (2:10, 1080p) sent to owner on Telegram for YouTube upload
+- [x] Final judge test on a temp AWS spot box (m7i.2xlarge): clean public clone of main (0f09ee8), no .env, `docker compose up --build`, page + health + talk and demo browser checks; terminate box
+      17:20: compose up rc=0 in 44 s; / and /app.html 200; /api/health demo + key_not_set; talk_browser all pass (desk+phone, 0 errors); demo_browser en/hi × 1440/390 all pass + OpenAI-down fallback; no errors in logs. Box terminated.
+- [ ] README YouTube link (waiting for owner's link)
+
+## 30 Nov 2026 ~17:25 — owner: "conversation got overlapped in the video … edit from 2 s directly jump to 15 s … fix overlap, remake, send" + "use Munde's own voice as guide, intro only"
+- [x] Cause: the browser recorder dropped silent gaps (Munde track 96.5 s for a 110 s call), so Munde ran up to 10 s ahead and over the caller lines
+- [x] Fix: words timed on AWS, matched to the call's transcript events, each phrase placed back on the call clock (video/retime-munde.py); every sentence within 0.6 s of its caption, no caller overlap
+- [x] Intro cut 0:02 → 0:15; Munde guide line over the title card (OpenAI TTS "marin" — Nira itself is live-call only)
+- [x] v3 1:58 1080p → Telegram; /root/aws/pdfs/Munde-AI-Demo-Video-v3-20261130.mp4
