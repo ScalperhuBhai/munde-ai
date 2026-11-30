@@ -17,6 +17,8 @@ def entries():
 TOPICS = [
     (r"acidi|acid|reflux|heartburn|sour taste|खट्ट|जलन|एसिड|khatta|jalan","stomach","acid",
      "food.light_meal food.banana food.curd drink.water food.chilli avoid.fried act.sit_upright act.lie_after_meal"),
+    (r"stomach|tummy|belly|abdom|पेट|\bpet\b|\bpait\b|samos|समोस","stomach","pain",
+     "act.rest obj.hot_water_bag drink.water food.light_meal avoid.fried"),
     (r"headache|head ache|head.{0,10}hurt|pain in (?:my )?head|head pain|migraine|sir|sar dard|सिर|माइग्रेन","head","pain",
      "drink.water act.rest avoid.late_screen obj.pillow food.light_meal act.sleep"),
     (r"fever|temperature|bukha|बुखार|तापमान|बुख़ार","whole_body","fever",
