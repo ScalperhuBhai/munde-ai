@@ -51,3 +51,8 @@ Deadline: submit by 30 Nov 11:59 pm. Rules: public repo, docker-compose.yml with
 - [x] Fix: words timed on AWS, matched to the call's transcript events, each phrase placed back on the call clock (video/retime-munde.py); every sentence within 0.6 s of its caption, no caller overlap
 - [x] Intro cut 0:02 → 0:15; Munde guide line over the title card (OpenAI TTS "marin" — Nira itself is live-call only)
 - [x] v3 1:58 1080p → Telegram; /root/aws/pdfs/Munde-AI-Demo-Video-v3-20261130.mp4
+
+## 30 Nov 2026 ~22:40 IST — owner: "judges install from docker and can use live talk … create things in our own backend, don't expose keys"
+- [x] Keyless Live talk: Docker server relays the WebRTC offer to Munde's server (MUNDE_CLOUD_VOICE, default vixitai.com/munde-ai/api), which holds the key and creates the call; audio browser <-> provider. No live-site change needed.
+- [x] Tests: 25 Python tests (3 new cloud relay tests); compose/.env.example/README updated; banner says no keys needed
+- [x] Real call on a temp AWS box from a clean bundle, no key in the container: connected, heard "पेट में दर्द है", Munde replied in Hindi, call closed (live lease closed=1, 0 open). Box terminated. Pushed f053478.
